@@ -1,6 +1,20 @@
 [gd_scene format=3 uid="uid://cesj701l1duy7"]
 
 [ext_resource type="Script" uid="uid://bao726aqlt3tk" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://pxhsadrun8ow" path="res://Pixel Sprites/Player Slime.png" id="2_onrkg"]
 
-[node name="Player" type="Node2D" unique_id=213960511]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vivr"]
+radius = 29.0
+height = 82.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1275329682 groups=["player"]]
+motion_mode = 1
 script = ExtResource("1_4flbx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=182458729]
+texture = ExtResource("2_onrkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2103367896]
+position = Vector2(0, -2)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_1vivr")

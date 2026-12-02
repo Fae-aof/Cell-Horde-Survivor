@@ -1,0 +1,49 @@
+extends Area2D
+
+@onready var sprite: Sprite2D = $Sprite2D
+
+var speed = 120
+var player
+var player_pos
+
+var attacking = false
+var attack_damage = 2
+var attack_cooldown = 1.2
+var timer
+
+func _ready() -> void:
+	player = get_tree().get_nodes_in_group("player")
+	player_pos = player[0].global_position
+	
+func _process(delta: float) -> void:
+	player_pos = player[0].global_position
+	var target_pos = (player_pos - global_position).normalized()
+	global_position += target_pos * speed * delta
+	
+	if target_pos.x > 0:
+		sprite.flip_h = false
+	elif target_pos.x < 0:
+		sprite.flip_h = true
+
+	#Attacking
+	if attacking:
+		timer += delta
+		if timer > attack_cooldown:
+			attack()
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		attacking = true
+		attack()
+		speed = 0
+
+
+func _on_body_exited(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		attacking = false
+		speed = 120
+
+func attack():
+	GameManager.lose_health(attack_damage)
+	timer = 0
+	

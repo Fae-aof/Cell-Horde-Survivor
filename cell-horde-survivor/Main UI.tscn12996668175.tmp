@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://34wv82eni2en"]
+
+[ext_resource type="Script" uid="uid://d1gjauiy03b2j" path="res://main_ui.gd" id="1_g36w7"]
+
+[node name="Main UI" type="CanvasLayer" unique_id=2130749344]
+script = ExtResource("1_g36w7")
+
+[node name="Label" type="Label" parent="." unique_id=917748251]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 159.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 48
+text = "Health: 0"
