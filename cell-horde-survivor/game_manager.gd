@@ -10,3 +10,4 @@ func lose_health(damage : int):
 
 func restart():
 	health = max_health
+	score = 0

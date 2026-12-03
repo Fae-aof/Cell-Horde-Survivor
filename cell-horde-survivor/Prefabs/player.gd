@@ -9,6 +9,8 @@ extends CharacterBody2D
 var input_direction
 var shoot_direction = Vector2(1, 0)
 var timer = 0
+var attack_speed = 1
+var damage = 2
 
 func get_input():
 	input_direction = Input.get_vector("left", "right", "up", "down")
@@ -22,14 +24,16 @@ func get_input():
 
 func shoot():	
 	var bullet = bullet_scene.instantiate()
+	bullet.global_position = global_position
+	bullet.damage = damage
 	bullet.direction = shoot_direction
-	add_child(bullet)
+	get_parent().add_child(bullet)
 
 func _physics_process(delta: float) -> void:
 	get_input()
 	move_and_slide()
 	timer += delta
-	if timer > 1:
+	if timer > attack_speed:
 		shoot()
 		timer = 0
 

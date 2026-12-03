@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://df7iak7vd4wuu"]
+
+[ext_resource type="Script" uid="uid://bsvdfsfsaikfk" path="res://UI/upgrade.gd" id="1_aqegd"]
+
+[node name="Upgrade" type="CanvasLayer" unique_id=1143983752]
+process_mode = 3
+script = ExtResource("1_aqegd")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1374722640]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="Panel" type="Panel" parent="MarginContainer" unique_id=1309265617]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel" unique_id=332913368]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -126.0
+offset_right = 150.0
+offset_bottom = 126.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 21
+
+[node name="Damage" type="Button" parent="MarginContainer/Panel/VBoxContainer" unique_id=1360762545]
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Upgrade Damage"
+
+[node name="Attack Speed" type="Button" parent="MarginContainer/Panel/VBoxContainer" unique_id=982416620]
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Upgrade Attack Speed"
+
+[node name="Speed" type="Button" parent="MarginContainer/Panel/VBoxContainer" unique_id=747695027]
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Upgrade Speed"
+
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Damage" to="." method="_on_damage_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Attack Speed" to="." method="_on_attack_speed_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Speed" to="." method="_on_speed_pressed"]
