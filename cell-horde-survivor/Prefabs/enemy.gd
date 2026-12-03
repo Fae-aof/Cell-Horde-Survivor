@@ -1,6 +1,9 @@
 extends Area2D
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var point_scene = preload("res://Prefabs/point.tscn")
+
+var health = 4
 
 var speed = 120
 var player
@@ -47,3 +50,13 @@ func attack():
 	GameManager.lose_health(attack_damage)
 	timer = 0
 	
+func take_damage(damage : int):
+	health -= damage
+	if health <= 0:
+		die()
+
+func die():
+	var point = point_scene.instantiate()
+	point.global_position = global_position
+	get_parent().add_child(point)
+	queue_free()

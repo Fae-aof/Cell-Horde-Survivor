@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://x6coix0u17hk"]
 
-[ext_resource type="PackedScene" uid="uid://cesj701l1duy7" path="res://player.tscn" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://bpceim6al0mio" path="res://game.gd" id="1_7jktm"]
+[ext_resource type="PackedScene" uid="uid://cesj701l1duy7" path="res://Prefabs/player.tscn" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://34wv82eni2en" path="res://Main UI.tscn" id="1_feb5d"]
-[ext_resource type="PackedScene" uid="uid://d3vtrwgup2ykp" path="res://Enemy.tscn" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://d3vtrwgup2ykp" path="res://Prefabs/Enemy.tscn" id="2_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://bx7jvy6gcgv1t" path="res://Prefabs/spawner.tscn" id="4_fc0e3"]
 
 [node name="Game" type="Node2D" unique_id=733820128]
+script = ExtResource("1_7jktm")
 
 [node name="Main UI" parent="." unique_id=2130749344 instance=ExtResource("1_feb5d")]
 
@@ -13,3 +16,20 @@ position = Vector2(441, 181)
 
 [node name="Player2" parent="." unique_id=1367348229 instance=ExtResource("2_e2o6t")]
 position = Vector2(812, 182)
+
+[node name="Parent Spawner" type="Node2D" parent="." unique_id=68545549]
+
+[node name="Spawner" parent="Parent Spawner" unique_id=186178033 instance=ExtResource("4_fc0e3")]
+position = Vector2(-140, 1)
+
+[node name="Spawner2" parent="Parent Spawner" unique_id=1957945984 instance=ExtResource("4_fc0e3")]
+position = Vector2(1355, 30)
+
+[node name="Spawner3" parent="Parent Spawner" unique_id=936766807 instance=ExtResource("4_fc0e3")]
+position = Vector2(275, 788)
+
+[node name="Spawner4" parent="Parent Spawner" unique_id=1805038045 instance=ExtResource("4_fc0e3")]
+position = Vector2(1161, 777)
+
+[node name="Spawner5" parent="Parent Spawner" unique_id=1911159449 instance=ExtResource("4_fc0e3")]
+position = Vector2(615, -125)

@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://cesj701l1duy7"]
 
-[ext_resource type="Script" uid="uid://bao726aqlt3tk" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://bao726aqlt3tk" path="res://Prefabs/player.gd" id="1_4flbx"]
 [ext_resource type="Texture2D" uid="uid://pxhsadrun8ow" path="res://Pixel Sprites/Player Slime.png" id="2_onrkg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vivr"]
 radius = 29.0
 height = 82.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1vivr"]
+radius = 35.22783
 
 [node name="Player" type="CharacterBody2D" unique_id=1275329682 groups=["player"]]
 motion_mode = 1
@@ -18,3 +21,10 @@ texture = ExtResource("2_onrkg")
 position = Vector2(0, -2)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_1vivr")
+
+[node name="Pick Up" type="Area2D" parent="." unique_id=1776757987]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pick Up" unique_id=1386480443]
+shape = SubResource("CircleShape2D_1vivr")
+
+[connection signal="area_entered" from="Pick Up" to="." method="_on_pick_up_area_entered"]

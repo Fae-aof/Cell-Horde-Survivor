@@ -2,6 +2,7 @@ extends CanvasLayer
 
 @onready var label: Label = $Label
 @onready var lose_panel: Panel = $"Lose Panel"
+@onready var score_label: Label = $"Score label"
 
 func _ready() -> void:
 	lose_panel.hide()
@@ -14,6 +15,7 @@ func _process(delta: float) -> void:
 		get_tree().paused = true
 
 func update_text():
+	score_label.text = "Score: " + str(GameManager.score)
 	label.text = "Health: " + str(GameManager.health)
 
 

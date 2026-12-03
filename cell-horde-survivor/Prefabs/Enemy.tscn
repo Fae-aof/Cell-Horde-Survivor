@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://d3vtrwgup2ykp"]
 
-[ext_resource type="Script" uid="uid://jdd6q102nixf" path="res://enemy.gd" id="1_s7bn3"]
+[ext_resource type="Script" uid="uid://jdd6q102nixf" path="res://Prefabs/enemy.gd" id="1_s7bn3"]
 [ext_resource type="Texture2D" uid="uid://d3e0gbi7jnkjs" path="res://Pixel Sprites/Enemy Slime.png" id="2_2hac7"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vivr"]
 radius = 29.0
 height = 82.0
 
-[node name="Enemy" type="Area2D" unique_id=851733920]
+[node name="Enemy" type="Area2D" unique_id=851733920 groups=["enemy"]]
 script = ExtResource("1_s7bn3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=182458729]
