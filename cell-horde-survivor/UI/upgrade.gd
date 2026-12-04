@@ -2,6 +2,9 @@ extends CanvasLayer
 
 @onready var player: CharacterBody2D = $"../Player"
 
+func _ready() -> void:
+	GameManager.connect("level_up", show)
+
 func _on_damage_pressed() -> void:
 	player.damage += 1
 	continue_game()
@@ -17,4 +20,8 @@ func _on_speed_pressed() -> void:
 func continue_game():
 	get_tree().paused = false
 	GameManager.score = 0
+	var increment = round(GameManager.score_milestone * 0.25)
+	if increment <= 5:
+		GameManager.score_milestone += 3
+	GameManager.score_milestone += increment
 	hide()

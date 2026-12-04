@@ -3,15 +3,16 @@ extends Area2D
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var point_scene = preload("res://Prefabs/point.tscn")
 
-var health = 2
+@export var health = 2
+@export var value = 1
 
-var speed = 120
+@export var speed = 120
 var player
 var player_pos
 
 var attacking = false
-var attack_damage = 2
-var attack_cooldown = 1.2
+@export var attack_damage = 2
+@export var attack_cooldown = 1.2
 var timer
 
 func _ready() -> void:
@@ -58,5 +59,6 @@ func take_damage(damage : int):
 
 func die():
 	var point = point_scene.instantiate()
+	point.value = value
 	get_parent().add_child(point)
 	point.global_position = global_position

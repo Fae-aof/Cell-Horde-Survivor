@@ -2,21 +2,47 @@ extends Node2D
 
 @onready var parent_spawner: Node2D = $"Parent Spawner"
 @onready var upgrade: CanvasLayer = $Upgrade
+@onready var main_ui: CanvasLayer = $"Main UI"
 
+@export var wave_list : Array[Wave]
 var spawners
 var cooldown = 2
+var cooldown_value = 2
+var enemy_list = []
+var enemy_index = 0
+
+var enemy_count = 0
+var milestone = 20
 
 func _ready() -> void:
+	update()
 	spawners = parent_spawner.get_children()
 	
 func _process(delta: float) -> void:
 	cooldown -= delta
 	if cooldown <= 0:
-		var number = randi_range(0, spawners.size()-1)
-		print(number)
-		spawners[number].spawn_enemy()
-		cooldown = 2
-	if GameManager.score >= 5:
-		upgrade.show()
-		get_tree().paused = true
-		
+		spawn_enemy()
+	#if GameManager.score >= GameManager.score_milestone:
+		#main_ui.update_text()
+		#upgrade.show()
+		#get_tree().paused = true
+
+func spawn_enemy():
+	var number = randi_range(0, spawners.size()-1)
+	var enemy_scene = enemy_list[enemy_index]
+	enemy_index += 1
+	if enemy_index >= enemy_list.size():
+		enemy_index = 0
+	spawners[number].spawn_enemy(enemy_scene)
+	
+	cooldown = cooldown_value
+	enemy_count += 1
+	if enemy_count >= milestone:
+		update()
+		enemy_count = 0
+
+func update():
+	var wave = wave_list.pop_front()
+	milestone = wave.milestone
+	cooldown_value = wave.cooldown
+	enemy_list = wave.enemies
