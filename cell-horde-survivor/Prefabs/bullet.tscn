@@ -7,6 +7,7 @@
 radius = 19.924858
 
 [node name="Bullet" type="Area2D" unique_id=196631627]
+z_index = 1
 script = ExtResource("1_m4f65")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1237355097]

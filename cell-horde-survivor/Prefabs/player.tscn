@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://cesj701l1duy7"]
 
 [ext_resource type="Script" uid="uid://bao726aqlt3tk" path="res://Prefabs/player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://deuqt6ssfnuqk" path="res://Resources/Attacks/attack.gd" id="2_2nftw"]
 [ext_resource type="Texture2D" uid="uid://pxhsadrun8ow" path="res://Pixel Sprites/Player Slime.png" id="2_onrkg"]
+[ext_resource type="Resource" uid="uid://sum2b1m1khyd" path="res://Resources/Attacks/bullet_attack.tres" id="3_knrd4"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vivr"]
 radius = 29.0
@@ -13,6 +15,7 @@ radius = 35.22783
 [node name="Player" type="CharacterBody2D" unique_id=1275329682 groups=["player"]]
 motion_mode = 1
 script = ExtResource("1_4flbx")
+attack_list = Array[ExtResource("2_2nftw")]([ExtResource("3_knrd4")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=182458729]
 texture = ExtResource("2_onrkg")

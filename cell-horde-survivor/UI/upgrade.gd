@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+@onready var aiming_bullet_res = preload("res://Resources/Attacks/aiming_bullet.tres")
+
 @onready var player: CharacterBody2D = $"../Player"
 @onready var upgrade_parent: VBoxContainer = $MarginContainer/Panel/VBoxContainer
 
@@ -7,6 +9,7 @@ extends CanvasLayer
 @export var damage_cost = 10
 @export var attack_speed_cost = 5
 @export var pick_up_cost = 8
+
 var upgrades = []
 
 var button
@@ -23,12 +26,12 @@ func _on_speed_pressed() -> void:
 	
 func _on_damage_pressed() -> void:
 	if can_buy():
-		player.damage += 1
+		player.damage_modifier += 1
 		increase_cost()
 
 func _on_attack_speed_pressed() -> void:
 	if can_buy():
-		player.attack_speed -= 0.2
+		player.cooldown_modifier += 0.2
 		increase_cost()
 
 func _on_pick_up_pressed() -> void:
@@ -39,6 +42,7 @@ func _on_pick_up_pressed() -> void:
 func continue_game():
 	get_tree().paused = false
 	var increment = round(GameManager.score_milestone * 0.25)
+	GameManager.score = 0
 	if increment <= 5:
 		GameManager.score_milestone += 3
 	GameManager.score_milestone += increment
@@ -64,5 +68,12 @@ func _on_continue_pressed() -> void:
 
 func _on_bullet_speed_pressed() -> void:
 	if can_buy():
-		player.bullet_speed += 100
+		player.bullet_speed_modifier += 100
+		increase_cost()
+
+
+func _on_new_attack_pressed() -> void:
+	if can_buy():
+		player.attack_list.append(aiming_bullet_res)
+		player.update_attack_timers()
 		increase_cost()

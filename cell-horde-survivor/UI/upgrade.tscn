@@ -28,10 +28,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -150.0
-offset_top = -171.5
-offset_right = 150.0
-offset_bottom = 171.5
+offset_left = 55.0
+offset_top = -262.5
+offset_right = 355.0
+offset_bottom = 262.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 21
@@ -52,7 +52,7 @@ cost = 5
 
 [node name="Bullet Speed" parent="MarginContainer/Panel/VBoxContainer" unique_id=316407621 instance=ExtResource("2_04pi6")]
 layout_mode = 2
-text = "Upgrade Attack Speed"
+text = "Upgrade Bullet Speed"
 cost = 10
 
 [node name="Pick Up" parent="MarginContainer/Panel/VBoxContainer" unique_id=234938512 instance=ExtResource("2_04pi6")]
@@ -66,9 +66,30 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Continue Game"
 
+[node name="New Attack" parent="MarginContainer/Panel" unique_id=1555405786 instance=ExtResource("2_04pi6")]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 159.0
+offset_right = 452.0
+offset_bottom = 270.0
+theme_override_font_sizes/font_size = 30
+text = "New Attack"
+cost = 20
+
+[node name="Label" parent="MarginContainer/Panel/New Attack" index="0" unique_id=75582757]
+offset_left = 0.0
+offset_top = 5.0
+offset_right = 0.0
+offset_bottom = 78.0
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+
 [connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Speed" to="." method="_on_speed_pressed"]
 [connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Damage" to="." method="_on_damage_pressed"]
 [connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Attack Speed" to="." method="_on_attack_speed_pressed"]
 [connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Bullet Speed" to="." method="_on_bullet_speed_pressed"]
 [connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Pick Up" to="." method="_on_pick_up_pressed"]
 [connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/New Attack" to="." method="_on_new_attack_pressed"]
+
+[editable path="MarginContainer/Panel/New Attack"]

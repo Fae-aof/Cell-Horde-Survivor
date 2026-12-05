@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Attack" format=3 uid="uid://c1gm783cwlyah"]
+
+[ext_resource type="PackedScene" uid="uid://r0xcc3cgh8v2" path="res://Prefabs/bullet.tscn" id="1_xqarv"]
+[ext_resource type="Script" uid="uid://deuqt6ssfnuqk" path="res://Resources/Attacks/attack.gd" id="2_gi1yp"]
+
+[resource]
+script = ExtResource("2_gi1yp")
+auto_aim = true
+scene = ExtResource("1_xqarv")
+cooldown = 2.0
+metadata/_custom_type_script = "uid://deuqt6ssfnuqk"

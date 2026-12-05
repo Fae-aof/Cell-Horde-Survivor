@@ -5,6 +5,7 @@ var health = 10
 
 var gold = 0
 var score_milestone = 5
+var score = 0
 
 signal level_up 
 
