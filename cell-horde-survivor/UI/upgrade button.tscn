@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c0xx0r5cfhyht"]
+
+[ext_resource type="Script" uid="uid://cm10tr2e6wklt" path="res://UI/upgrade_button.gd" id="1_38e2w"]
+
+[node name="Upgrade" type="Button" unique_id=750245947]
+custom_minimum_size = Vector2(300, 70)
+theme_override_font_sizes/font_size = 22
+text = "Upgrade Damage"
+script = ExtResource("1_38e2w")
+
+[node name="Label" type="Label" parent="." unique_id=75582757]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 324.0
+offset_top = -55.0
+offset_right = 140.0
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Cost: "

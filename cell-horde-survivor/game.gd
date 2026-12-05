@@ -1,8 +1,8 @@
 extends Node2D
 
-@onready var parent_spawner: Node2D = $"Parent Spawner"
 @onready var upgrade: CanvasLayer = $Upgrade
 @onready var main_ui: CanvasLayer = $"Main UI"
+@onready var parent_spawner: Node2D = $"Player/Parent Spawner"
 
 @export var wave_list : Array[Wave]
 var spawners
@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 	cooldown -= delta
 	if cooldown <= 0:
 		spawn_enemy()
-	#if GameManager.score >= GameManager.score_milestone:
+	#if GameManager.gold >= GameManager.score_milestone:
 		#main_ui.update_text()
 		#upgrade.show()
 		#get_tree().paused = true

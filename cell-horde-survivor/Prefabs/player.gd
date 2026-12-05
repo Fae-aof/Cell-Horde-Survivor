@@ -12,6 +12,7 @@ var shoot_direction = Vector2(1, 0)
 var timer = 0
 var attack_speed = 1
 var damage = 2
+var bullet_speed = 400
 
 var pick_up_range = 1
 
@@ -29,6 +30,7 @@ func shoot():
 	var bullet = bullet_scene.instantiate()
 	bullet.global_position = global_position
 	bullet.damage = damage
+	bullet.speed = bullet_speed
 	bullet.direction = shoot_direction
 	get_parent().add_child(bullet)
 
@@ -43,7 +45,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_pick_up_area_entered(area: Area2D) -> void:
 	if area.is_in_group("point"):
-		GameManager.score += area.value
+		GameManager.gold += area.value
 		area.queue_free()
 
 func upgrade_pick_up():

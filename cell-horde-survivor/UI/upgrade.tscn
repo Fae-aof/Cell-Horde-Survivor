@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://df7iak7vd4wuu"]
 
 [ext_resource type="Script" uid="uid://bsvdfsfsaikfk" path="res://UI/upgrade.gd" id="1_aqegd"]
+[ext_resource type="PackedScene" uid="uid://c0xx0r5cfhyht" path="res://UI/upgrade button.tscn" id="2_04pi6"]
 
 [node name="Upgrade" type="CanvasLayer" unique_id=1143983752]
 process_mode = 3
@@ -28,38 +29,46 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -150.0
-offset_top = -126.0
+offset_top = -171.5
 offset_right = 150.0
-offset_bottom = 126.0
+offset_bottom = 171.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 21
 
-[node name="Damage" type="Button" parent="MarginContainer/Panel/VBoxContainer" unique_id=1360762545]
-custom_minimum_size = Vector2(300, 70)
+[node name="Speed" parent="MarginContainer/Panel/VBoxContainer" unique_id=750245947 instance=ExtResource("2_04pi6")]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Upgrade Damage"
-
-[node name="Attack Speed" type="Button" parent="MarginContainer/Panel/VBoxContainer" unique_id=982416620]
-custom_minimum_size = Vector2(300, 70)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "Upgrade Attack Speed"
-
-[node name="Speed" type="Button" parent="MarginContainer/Panel/VBoxContainer" unique_id=747695027]
-custom_minimum_size = Vector2(300, 70)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
 text = "Upgrade Speed"
+cost = 7
 
-[node name="Pick Up" type="Button" parent="MarginContainer/Panel/VBoxContainer" unique_id=1947755183]
+[node name="Damage" parent="MarginContainer/Panel/VBoxContainer" unique_id=1825588661 instance=ExtResource("2_04pi6")]
+layout_mode = 2
+cost = 10
+
+[node name="Attack Speed" parent="MarginContainer/Panel/VBoxContainer" unique_id=1126949979 instance=ExtResource("2_04pi6")]
+layout_mode = 2
+text = "Upgrade Attack Speed"
+cost = 5
+
+[node name="Bullet Speed" parent="MarginContainer/Panel/VBoxContainer" unique_id=316407621 instance=ExtResource("2_04pi6")]
+layout_mode = 2
+text = "Upgrade Attack Speed"
+cost = 10
+
+[node name="Pick Up" parent="MarginContainer/Panel/VBoxContainer" unique_id=234938512 instance=ExtResource("2_04pi6")]
+layout_mode = 2
+text = "Upgrade Pick Up Range"
+cost = 8
+
+[node name="Continue" type="Button" parent="MarginContainer/Panel/VBoxContainer" unique_id=114464206]
 custom_minimum_size = Vector2(300, 70)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "Upgrade Pick Up Range"
+text = "Continue Game"
 
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Speed" to="." method="_on_speed_pressed"]
 [connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Damage" to="." method="_on_damage_pressed"]
 [connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Attack Speed" to="." method="_on_attack_speed_pressed"]
-[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Speed" to="." method="_on_speed_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Bullet Speed" to="." method="_on_bullet_speed_pressed"]
 [connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Pick Up" to="." method="_on_pick_up_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
