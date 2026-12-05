@@ -17,6 +17,10 @@ func _on_speed_pressed() -> void:
 	player.move_speed += 100
 	continue_game()
 
+func _on_pick_up_pressed() -> void:
+	player.upgrade_pick_up()
+	continue_game()
+
 func continue_game():
 	get_tree().paused = false
 	GameManager.score = 0

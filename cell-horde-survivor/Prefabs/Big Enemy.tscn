@@ -11,7 +11,7 @@ height = 104.0
 script = ExtResource("1_fjdm6")
 health = 5
 value = 3
-speed = 80
+speed = 70
 attack_damage = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=182458729]

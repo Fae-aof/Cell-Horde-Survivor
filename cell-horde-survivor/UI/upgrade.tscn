@@ -53,6 +53,13 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Upgrade Speed"
 
+[node name="Pick Up" type="Button" parent="MarginContainer/Panel/VBoxContainer" unique_id=1947755183]
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Upgrade Pick Up Range"
+
 [connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Damage" to="." method="_on_damage_pressed"]
 [connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Attack Speed" to="." method="_on_attack_speed_pressed"]
 [connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Speed" to="." method="_on_speed_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/Pick Up" to="." method="_on_pick_up_pressed"]

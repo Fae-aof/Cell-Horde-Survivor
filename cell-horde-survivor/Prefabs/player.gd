@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var collision: CollisionShape2D = $"Pick Up/CollisionShape2D"
 
 @onready var bullet_scene = preload("res://Prefabs/bullet.tscn")
 
@@ -11,6 +12,8 @@ var shoot_direction = Vector2(1, 0)
 var timer = 0
 var attack_speed = 1
 var damage = 2
+
+var pick_up_range = 1
 
 func get_input():
 	input_direction = Input.get_vector("left", "right", "up", "down")
@@ -42,3 +45,7 @@ func _on_pick_up_area_entered(area: Area2D) -> void:
 	if area.is_in_group("point"):
 		GameManager.score += area.value
 		area.queue_free()
+
+func upgrade_pick_up():
+	pick_up_range += 0.35
+	collision.scale = Vector2(pick_up_range, pick_up_range)
