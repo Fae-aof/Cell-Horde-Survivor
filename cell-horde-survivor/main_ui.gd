@@ -2,8 +2,11 @@ extends CanvasLayer
 
 @onready var label: Label = $Label
 @onready var lose_panel: Panel = $"Lose Panel"
+@onready var pause_panel: Panel = $"Pause Panel"
 @onready var score_label: Label = $"Score label"
 @onready var score_bar: ProgressBar = $"Score Bar"
+
+
 
 func _ready() -> void:
 	lose_panel.hide()
@@ -28,4 +31,11 @@ func _on_restart_button_pressed() -> void:
 	GameManager.restart()
 	get_tree().reload_current_scene()
 
+func _on_pause_pressed() -> void:
+	pause_panel.show()
+	get_tree().paused = true
+	
+func _on_continue_button_pressed() -> void:
+	get_tree().paused = false
+	pause_panel.hide()
 	

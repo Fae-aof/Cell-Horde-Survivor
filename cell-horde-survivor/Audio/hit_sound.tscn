@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://uq8lb8uwgsu8"]
+
+[ext_resource type="AudioStream" uid="uid://crscuvayp5yhf" path="res://Audio/Armor break.wav" id="1_onilq"]
+[ext_resource type="Script" uid="uid://bjc5h08xxebmw" path="res://Audio/play_audio.gd" id="2_mixnk"]
+
+[node name="Hit Sound" type="AudioStreamPlayer2D" unique_id=269074765]
+stream = ExtResource("1_onilq")
+volume_db = 1.5
+script = ExtResource("2_mixnk")
+audio_length = 0.75

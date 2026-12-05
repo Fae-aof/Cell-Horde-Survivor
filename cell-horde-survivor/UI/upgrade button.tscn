@@ -3,22 +3,27 @@
 [ext_resource type="Script" uid="uid://cm10tr2e6wklt" path="res://UI/upgrade_button.gd" id="1_38e2w"]
 
 [node name="Upgrade" type="Button" unique_id=750245947]
-custom_minimum_size = Vector2(300, 70)
+custom_minimum_size = Vector2(250, 70)
+offset_right = 250.0
+offset_bottom = 70.0
 theme_override_font_sizes/font_size = 22
 text = "Upgrade Damage"
 script = ExtResource("1_38e2w")
 
 [node name="Label" type="Label" parent="." unique_id=75582757]
 layout_mode = 1
-anchors_preset = 12
+anchors_preset = 7
+anchor_left = 0.5
 anchor_top = 1.0
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 324.0
-offset_top = -55.0
-offset_right = 140.0
-offset_bottom = -21.0
+offset_left = -32.0
+offset_top = 1.0
+offset_right = 32.0
+offset_bottom = 35.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_colors/font_color = Color(0.01994623, 6.317161e-07, 0.18692416, 1)
 theme_override_font_sizes/font_size = 24
 text = "Cost: "
+horizontal_alignment = 1

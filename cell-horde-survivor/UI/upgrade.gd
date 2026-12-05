@@ -1,23 +1,28 @@
 extends CanvasLayer
 
+@onready var upgrade_sound: AudioStreamPlayer2D = $"Upgrade Sound"
+
 @onready var aiming_bullet_res = preload("res://Resources/Attacks/aiming_bullet.tres")
 
 @onready var player: CharacterBody2D = $"../Player"
-@onready var upgrade_parent: VBoxContainer = $MarginContainer/Panel/VBoxContainer
 
 @export var speed_cost = 7
 @export var damage_cost = 10
 @export var attack_speed_cost = 5
 @export var pick_up_cost = 8
 
-var upgrades = []
+@onready var gold: Label = $MarginContainer/Panel/Gold
 
 var button
 
 func _ready() -> void:
 	GameManager.connect("level_up", show)
-	upgrades = upgrade_parent.get_children()
+	GameManager.connect("level_up", update_gold)
 
+func update_gold():
+	upgrade_sound.play()
+	gold.text = "Gold: " + str(GameManager.gold)
+	
 func _on_speed_pressed() -> void:
 	if can_buy():
 		player.move_speed += 100
@@ -57,9 +62,11 @@ func can_buy():
 		return false
 
 func increase_cost():
+	update_gold()
 	button.cost += 0.2 * button.cost
 	print(button.cost)
 	button.update_text()
+	
 
 
 func _on_continue_pressed() -> void:

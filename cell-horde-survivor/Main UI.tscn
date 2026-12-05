@@ -1,12 +1,30 @@
 [gd_scene format=3 uid="uid://34wv82eni2en"]
 
 [ext_resource type="Script" uid="uid://d1gjauiy03b2j" path="res://main_ui.gd" id="1_g36w7"]
+[ext_resource type="Texture2D" uid="uid://dmbn5updf47mw" path="res://Pixel Sprites/Pause.png" id="2_si0tw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jswhp"]
+bg_color = Color(0.15294118, 0.15294118, 0.15294118, 0.43137255)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qsyfl"]
+bg_color = Color(1, 1, 1, 0.85882354)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0, 0, 0, 1)
 
 [node name="Main UI" type="CanvasLayer" unique_id=2130749344]
 process_mode = 3
 script = ExtResource("1_g36w7")
 
 [node name="Label" type="Label" parent="." unique_id=917748251]
+visible = false
 offset_left = 20.0
 offset_top = 67.0
 offset_right = 228.0
@@ -15,17 +33,27 @@ theme_override_font_sizes/font_size = 48
 text = "Health: 0"
 
 [node name="Score label" type="Label" parent="." unique_id=1593471253]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -235.0
-offset_top = 68.0
-offset_right = -27.0
-offset_bottom = 135.0
-grow_horizontal = 0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -620.0
+offset_top = 64.0
+offset_right = -412.0
+offset_bottom = 131.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
 text = "Score: 0"
-horizontal_alignment = 2
+
+[node name="Score Bar" type="ProgressBar" parent="." unique_id=1009965452]
+offset_left = 101.0
+offset_top = 16.0
+offset_right = 1143.0
+offset_bottom = 55.0
+theme_override_styles/background = SubResource("StyleBoxFlat_jswhp")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qsyfl")
+step = 1.0
+show_percentage = false
 
 [node name="Lose Panel" type="Panel" parent="." unique_id=1636687371]
 process_mode = 3
@@ -52,12 +80,42 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 48
 text = "Try Again"
 
-[node name="Score Bar" type="ProgressBar" parent="." unique_id=1009965452]
-offset_left = 101.0
-offset_top = 16.0
-offset_right = 1143.0
-offset_bottom = 55.0
-step = 1.0
-show_percentage = false
+[node name="Pause Panel" type="Panel" parent="." unique_id=1072815829]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Continue Button" type="Button" parent="Pause Panel" unique_id=1394035644]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -178.5
+offset_top = -49.25
+offset_right = 178.5
+offset_bottom = 49.25
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Continue"
+
+[node name="Pause" type="Button" parent="." unique_id=2074319142]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -91.0
+offset_bottom = 101.0
+grow_horizontal = 0
+offset_transform_enabled = true
+icon = ExtResource("2_si0tw")
+flat = true
 
 [connection signal="pressed" from="Lose Panel/Restart Button" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="Pause Panel/Continue Button" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="Pause" to="." method="_on_pause_pressed"]

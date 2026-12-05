@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://deuqt6ssfnuqk" path="res://Resources/Attacks/attack.gd" id="2_2nftw"]
 [ext_resource type="Texture2D" uid="uid://pxhsadrun8ow" path="res://Pixel Sprites/Player Slime.png" id="2_onrkg"]
 [ext_resource type="Resource" uid="uid://sum2b1m1khyd" path="res://Resources/Attacks/bullet_attack.tres" id="3_knrd4"]
+[ext_resource type="StyleBox" uid="uid://coqlc7jw7hrac" path="res://Styleboxes/green bar.tres" id="5_knrd4"]
+[ext_resource type="AudioStream" uid="uid://c1pwyskux5qad" path="res://Audio/Pick Up.mp3" id="6_hck1p"]
+[ext_resource type="AudioStream" uid="uid://crscuvayp5yhf" path="res://Audio/Armor break.wav" id="7_juxdh"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vivr"]
 radius = 29.0
@@ -11,6 +14,14 @@ height = 82.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1vivr"]
 radius = 35.22783
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hck1p"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
 
 [node name="Player" type="CharacterBody2D" unique_id=1275329682 groups=["player"]]
 motion_mode = 1
@@ -29,5 +40,24 @@ shape = SubResource("CapsuleShape2D_1vivr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pick Up" unique_id=1386480443]
 shape = SubResource("CircleShape2D_1vivr")
+
+[node name="Health Bar" type="ProgressBar" parent="." unique_id=1089984658]
+offset_left = -42.0
+offset_top = 37.0
+offset_right = 47.0
+offset_bottom = 47.0
+theme_override_styles/background = SubResource("StyleBoxFlat_hck1p")
+theme_override_styles/fill = ExtResource("5_knrd4")
+max_value = 10.0
+step = 1.0
+show_percentage = false
+
+[node name="Pick Up Sound" type="AudioStreamPlayer2D" parent="." unique_id=1323261069]
+stream = ExtResource("6_hck1p")
+volume_db = -0.5
+
+[node name="Hurt Sound" type="AudioStreamPlayer2D" parent="." unique_id=815953168]
+stream = ExtResource("7_juxdh")
+volume_db = 2.0
 
 [connection signal="area_entered" from="Pick Up" to="." method="_on_pick_up_area_entered"]

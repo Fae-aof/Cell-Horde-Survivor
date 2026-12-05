@@ -1,5 +1,7 @@
 extends Area2D
 
+@onready var hit_sound = preload("res://Audio/hit_sound.tscn")
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var point_scene = preload("res://Prefabs/point.tscn")
 
@@ -48,10 +50,13 @@ func _on_body_exited(body: Node2D) -> void:
 		speed = 120
 
 func attack():
+	player[0].hurt_sound.play()
 	GameManager.lose_health(attack_damage)
 	timer = 0
 	
 func take_damage(damage : int):
+	var hit_play = hit_sound.instantiate()
+	get_parent().add_child(hit_play)
 	health -= damage
 	if health <= 0:
 		call_deferred("die")

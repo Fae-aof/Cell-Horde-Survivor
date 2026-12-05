@@ -17,6 +17,7 @@ script = ExtResource("1_7jktm")
 wave_list = Array[ExtResource("2_vef74")]([ExtResource("3_hve3p"), ExtResource("4_mfdv2"), ExtResource("5_iotsf")])
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=2080917731]
+z_index = -1
 repeat_size = Vector2(512, 512)
 repeat_times = 5
 

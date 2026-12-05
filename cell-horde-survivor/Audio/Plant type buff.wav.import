@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cxhtm7osm1rj4"
+path="res://.godot/imported/Plant type buff.wav-276b7140c160b58532b3d475e2aac09d.sample"
+
+[deps]
+
+source_file="res://Audio/Plant type buff.wav"
+dest_files=["res://.godot/imported/Plant type buff.wav-276b7140c160b58532b3d475e2aac09d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

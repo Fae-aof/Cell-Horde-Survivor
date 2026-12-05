@@ -2,12 +2,17 @@ extends CharacterBody2D
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var collision: CollisionShape2D = $"Pick Up/CollisionShape2D"
+@onready var health_bar: ProgressBar = $"Health Bar"
 
 
 @export var move_speed = 200
 
 #attack management
 @export var attack_list : Array[Attack]
+
+@onready var pick_up_sound: AudioStreamPlayer2D = $"Pick Up Sound"
+@onready var hurt_sound: AudioStreamPlayer2D = $"Hurt Sound"
+
 
 var input_direction
 var shoot_direction = Vector2(1, 0)
@@ -69,6 +74,8 @@ func get_nearest_enemy():
 func _physics_process(delta: float) -> void:
 	get_input()
 	move_and_slide()
+	health_bar.max_value = GameManager.max_health
+	health_bar.value = GameManager.health
 	for i in timers.size():
 		timers[i] += delta
 	var timer_index = 0
@@ -81,6 +88,7 @@ func _physics_process(delta: float) -> void:
 	
 func _on_pick_up_area_entered(area: Area2D) -> void:
 	if area.is_in_group("point"):
+		pick_up_sound.play()
 		GameManager.gold += area.value
 		GameManager.score += area.value
 		area.queue_free()
