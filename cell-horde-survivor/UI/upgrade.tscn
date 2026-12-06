@@ -1,21 +1,27 @@
 [gd_scene format=3 uid="uid://df7iak7vd4wuu"]
 
 [ext_resource type="Script" uid="uid://bsvdfsfsaikfk" path="res://UI/upgrade.gd" id="1_aqegd"]
+[ext_resource type="Script" uid="uid://deuqt6ssfnuqk" path="res://Resources/Attacks/attack.gd" id="2_3devg"]
 [ext_resource type="PackedScene" uid="uid://c0xx0r5cfhyht" path="res://UI/upgrade button.tscn" id="2_04pi6"]
 [ext_resource type="StyleBox" uid="uid://cei6hafdtjecc" path="res://Styleboxes/translucent grey.tres" id="2_d02xe"]
 [ext_resource type="Texture2D" uid="uid://1g5n3c5n35di" path="res://Pixel Sprites/Cell2.png" id="2_j0can"]
 [ext_resource type="Texture2D" uid="uid://bhf4lmlody3no" path="res://Pixel Sprites/Line.png" id="3_82jif"]
 [ext_resource type="StyleBox" uid="uid://d0lrfw03us3o3" path="res://Styleboxes/blue button.tres" id="3_c24c7"]
 [ext_resource type="StyleBox" uid="uid://d182vskymxg3i" path="res://Styleboxes/bright blue box.tres" id="3_d02xe"]
+[ext_resource type="Resource" uid="uid://c1gm783cwlyah" path="res://Resources/Attacks/aiming_bullet.tres" id="3_od5ot"]
 [ext_resource type="AudioStream" uid="uid://w2ksjvkffmi5" path="res://Audio/Level up Pickup (Rpg).wav" id="4_pbwc4"]
+[ext_resource type="Resource" uid="uid://bjkqfmybw0023" path="res://Resources/Attacks/bomb_attack.tres" id="4_yk6ju"]
 [ext_resource type="Texture2D" uid="uid://c6ij5ps7pvj72" path="res://Pixel Sprites/Coin.png" id="5_vgq0q"]
 [ext_resource type="PackedScene" uid="uid://cbqhusbga72s8" path="res://UI/part button.tscn" id="6_vgq0q"]
 [ext_resource type="Texture2D" uid="uid://ciq1x8n7oic1i" path="res://Pixel Sprites/Arrow.png" id="8_4jwkg"]
 [ext_resource type="Texture2D" uid="uid://b0n2nv34iykei" path="res://Pixel Sprites/ArrowR.png" id="9_82jif"]
+[ext_resource type="Script" uid="uid://cnwht20fvrwqr" path="res://UI/Option.gd" id="12_5qmi6"]
+[ext_resource type="StyleBox" uid="uid://bvuls1n3ccvvg" path="res://Styleboxes/blue card stylebox.tres" id="15_od5ot"]
 
 [node name="Upgrade" type="CanvasLayer" unique_id=1143983752]
 process_mode = 3
 script = ExtResource("1_aqegd")
+attack_options = Array[ExtResource("2_3devg")]([ExtResource("3_od5ot"), ExtResource("4_yk6ju")])
 
 [node name="Panel" type="Panel" parent="." unique_id=1844810197]
 anchors_preset = 15
@@ -179,8 +185,10 @@ offset_bottom = 92.0
 icon = ExtResource("9_82jif")
 flat = true
 icon_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Parts" type="Panel" parent="Container" unique_id=547845377]
+visible = false
 layout_mode = 2
 theme_override_styles/panel = ExtResource("3_d02xe")
 
@@ -274,7 +282,8 @@ offset_right = 1130.0
 offset_bottom = 157.0
 cost = 30
 part = "New Part"
-stat = "unlocks a new part"
+stat = "Not Available Yet"
+maxed = true
 
 [node name="Continue" type="Button" parent="Container/Parts" unique_id=814550828]
 custom_minimum_size = Vector2(230, 70)
@@ -323,12 +332,12 @@ icon = ExtResource("8_4jwkg")
 flat = true
 icon_alignment = 1
 
-[node name="Parts2" type="Panel" parent="Container" unique_id=679794884]
+[node name="Choices" type="Panel" parent="Container" unique_id=679794884]
 visible = false
 layout_mode = 2
 theme_override_styles/panel = ExtResource("2_d02xe")
 
-[node name="Button" type="Button" parent="Container/Parts2" unique_id=878637375]
+[node name="Choice1" type="Button" parent="Container/Choices" unique_id=878637375]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -336,14 +345,46 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -367.0
-offset_top = -220.5
+offset_top = -250.0
 offset_right = -33.0
 offset_bottom = 220.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/normal = ExtResource("3_d02xe")
+theme_override_styles/normal = ExtResource("15_od5ot")
+theme_override_styles/hover = ExtResource("15_od5ot")
+script = ExtResource("12_5qmi6")
 
-[node name="Button2" type="Button" parent="Container/Parts2" unique_id=64611314]
+[node name="MarginContainer" type="MarginContainer" parent="Container/Choices/Choice1" unique_id=1408340855]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 35
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Container/Choices/Choice1/MarginContainer" unique_id=998824211]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Container/Choices/Choice1/MarginContainer/VBoxContainer" unique_id=1410600372]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
+theme_override_font_sizes/font_size = 42
+text = "Name"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="Container/Choices/Choice1/MarginContainer/VBoxContainer" unique_id=1757241021]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
+theme_override_font_sizes/font_size = 24
+text = "Description:"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Choice2" type="Button" parent="Container/Choices" unique_id=64611314]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -351,12 +392,44 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = 33.0
-offset_top = -220.5
+offset_top = -250.0
 offset_right = 367.0
 offset_bottom = 220.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/normal = ExtResource("3_d02xe")
+theme_override_styles/normal = ExtResource("15_od5ot")
+theme_override_styles/hover = ExtResource("15_od5ot")
+script = ExtResource("12_5qmi6")
+
+[node name="MarginContainer" type="MarginContainer" parent="Container/Choices/Choice2" unique_id=1608262591]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 35
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Container/Choices/Choice2/MarginContainer" unique_id=645422927]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Container/Choices/Choice2/MarginContainer/VBoxContainer" unique_id=1198097509]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
+theme_override_font_sizes/font_size = 42
+text = "Name"
+horizontal_alignment = 1
+
+[node name="Desc" type="Label" parent="Container/Choices/Choice2/MarginContainer/VBoxContainer" unique_id=1852355060]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
+theme_override_font_sizes/font_size = 24
+text = "Description:"
+horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="Upgrade Sound" type="AudioStreamPlayer2D" parent="." unique_id=1229423110]
 stream = ExtResource("4_pbwc4")
@@ -373,3 +446,7 @@ volume_db = 2.0
 [connection signal="pressed" from="Container/Parts/New Part" to="." method="_on_new_part_pressed"]
 [connection signal="pressed" from="Container/Parts/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Container/Parts/Left" to="." method="_on_left_pressed"]
+[connection signal="pressed" from="Container/Choices/Choice1" to="." method="_on_choice_1_pressed"]
+[connection signal="pressed" from="Container/Choices/Choice2" to="." method="_on_choice_2_pressed"]
+
+[editable path="Container/Parts/New Part"]

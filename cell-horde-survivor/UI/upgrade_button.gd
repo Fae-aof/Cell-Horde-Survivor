@@ -8,6 +8,7 @@ extends Button
 @export var part : String
 @export var stat : String
 
+@export var maxed = false
 
 func _ready() -> void:
 	part_label.text = part
@@ -22,3 +23,7 @@ func check():
 		modulate = Color("ffffffff")
 	else:
 		modulate = Color("a9a9a991")
+
+func maxed_out():
+	maxed = true
+	cost_label.text = "MAXED OUT"

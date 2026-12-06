@@ -5,6 +5,8 @@
 
 [resource]
 script = ExtResource("2_n8fxv")
+name = "Bomb Bullet"
+desc = "Explodes on contact and damages enemies in a radius"
 auto_aim = true
 scene = ExtResource("1_ql7l6")
 cooldown = 2.1

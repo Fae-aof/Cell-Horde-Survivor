@@ -9,6 +9,7 @@ var speed = 700
 var direction
 var damage = 2
 var exploding_damage = 1
+var penetration = 0
 
 func _physics_process(delta: float) -> void:
 	position += direction * speed * delta
@@ -16,16 +17,18 @@ func _physics_process(delta: float) -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("enemy"):
-		speed = 0
-		sprite_2d.hide()
-		monitoring = false
-		explode()
 		area.take_damage(damage)
-		var radius = explosion_sprite.instantiate()
-		get_parent().add_child(radius)
-		radius.global_position = global_position
-		await get_tree().create_timer(0.1).timeout
-		queue_free()
+		if penetration <= 0:
+			speed = 0
+			sprite_2d.hide()
+			monitoring = false
+			explode()
+			var radius = explosion_sprite.instantiate()
+			get_parent().add_child(radius)
+			radius.global_position = global_position
+			await get_tree().create_timer(0.1).timeout
+			queue_free()
+		penetration -= 1
 
 func explode():
 	explosion.monitoring = true

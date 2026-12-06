@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Part" format=3 uid="uid://pj6q6jy0uiuj"]
+
+[ext_resource type="Script" uid="uid://ng8128phnq80" path="res://Resources/Parts/part_resource.gd" id="1_e2p7w"]
+
+[resource]
+script = ExtResource("1_e2p7w")
+name = "Ruby Cytoplasm"
+desc = "Increase all bullet penetration by 1"
+stat = -1
+modifier = 1.0
+metadata/_custom_type_script = "uid://ng8128phnq80"

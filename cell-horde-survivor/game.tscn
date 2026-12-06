@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://cesj701l1duy7" path="res://Prefabs/player.tscn" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://34wv82eni2en" path="res://Main UI.tscn" id="1_feb5d"]
 [ext_resource type="Script" uid="uid://bucwpodkg7wkv" path="res://Resources/Waves/waves.gd" id="2_vef74"]
-[ext_resource type="Resource" uid="uid://lx5m603kqcbf" path="res://Resources/Waves/Testing Wave.tres" id="3_7sc4i"]
 [ext_resource type="Resource" uid="uid://co70b2hnn68b2" path="res://Resources/Waves/Wave 1.tres" id="3_hve3p"]
 [ext_resource type="PackedScene" uid="uid://bx7jvy6gcgv1t" path="res://Prefabs/spawner.tscn" id="4_fc0e3"]
 [ext_resource type="Resource" uid="uid://5xbrqkbxwgwx" path="res://Resources/Waves/Wave 2.tres" id="4_mfdv2"]
@@ -19,7 +18,7 @@
 [node name="Game" type="Node2D" unique_id=733820128]
 y_sort_enabled = true
 script = ExtResource("1_7jktm")
-wave_list = Array[ExtResource("2_vef74")]([ExtResource("3_7sc4i"), ExtResource("3_hve3p"), ExtResource("4_mfdv2"), ExtResource("5_iotsf"), ExtResource("6_215e1"), ExtResource("7_7sc4i")])
+wave_list = Array[ExtResource("2_vef74")]([ExtResource("3_hve3p"), ExtResource("4_mfdv2"), ExtResource("5_iotsf"), ExtResource("6_215e1"), ExtResource("7_7sc4i")])
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=2080917731]
 z_index = -2

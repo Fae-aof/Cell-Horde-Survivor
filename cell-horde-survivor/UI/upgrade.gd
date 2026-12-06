@@ -19,6 +19,14 @@ extends CanvasLayer
 
 var button
 
+@onready var new_attack: Button = $"Container/Upgrades/Upgrade Button Parent/New Attack"
+@onready var choices: Panel = $Container/Choices
+@export var attack_options : Array[Attack]
+@onready var choice_1: Button = $Container/Choices/Choice1
+@onready var choice_2: Button = $Container/Choices/Choice2
+var option1
+var option2
+
 func _ready() -> void:
 	GameManager.connect("level_up", show)
 	GameManager.connect("level_up", update_gold)
@@ -63,7 +71,9 @@ func continue_game():
 
 func can_buy():
 	button = get_viewport().gui_get_focus_owner()
-	if GameManager.gold >= button.cost:
+	if button.maxed:
+		return false
+	elif GameManager.gold >= button.cost:
 		GameManager.gold -= button.cost
 		return true
 	else:
@@ -88,13 +98,6 @@ func _on_bullet_speed_pressed() -> void:
 		increase_cost()
 
 
-func _on_new_attack_pressed() -> void:
-	if can_buy():
-		player.attack_list.append(aiming_bullet_res)
-		player.update_attack_timers()
-		increase_cost()
-
-
 func _on_right_pressed() -> void:
 	upgrades_panel.hide()
 	parts_panel.show()
@@ -104,9 +107,47 @@ func _on_left_pressed() -> void:
 	upgrades_panel.show()
 	parts_panel.hide()
 
-
+func _on_new_attack_pressed() -> void:
+	if can_buy():
+		buying_attacks()
+		increase_cost()
+	
 func _on_new_part_pressed() -> void:
 	if can_buy():
 		player.attack_list.append(aiming_bullet_res)
 		player.update_attack_timers()
 		increase_cost()
+
+func buying_attacks():
+	if attack_options.size() > 1:
+		choices.show()
+		attack_options.shuffle()
+		option1 = attack_options.pop_front()
+		option2 = attack_options.pop_front()
+		choice_1.resource = option1
+		choice_2.resource = option2
+		choice_1.update()
+		choice_2.update()
+	else:
+		choices.show()
+		choice_2.hide()
+		option1 = attack_options.pop_front()
+		choice_1.resource = option1
+		choice_1.update()
+
+func _on_choice_1_pressed() -> void:
+	player.attack_list.append(option1)
+	if choice_2.visible:
+		attack_options.append(option2)
+	player.update_attack_timers()
+	choices.hide()
+	if attack_options.size() == 0:
+		new_attack.maxed_out()
+
+func _on_choice_2_pressed() -> void:
+	player.attack_list.append(option2)
+	attack_options.append(option1)
+	player.update_attack_timers()
+	choices.hide()
+	if attack_options.size() == 0:
+		new_attack.maxed_out()

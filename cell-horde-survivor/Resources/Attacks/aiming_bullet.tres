@@ -5,7 +5,9 @@
 
 [resource]
 script = ExtResource("2_gi1yp")
+name = "Aiming Bullet"
+desc = "Targets the nearest enemy"
 auto_aim = true
 scene = ExtResource("1_xqarv")
-cooldown = 2.0
+cooldown = 2.6
 metadata/_custom_type_script = "uid://deuqt6ssfnuqk"

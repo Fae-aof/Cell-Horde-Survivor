@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://bvuls1n3ccvvg"]
+
+[ext_resource type="Texture2D" uid="uid://7iwh2736but0" path="res://Pixel Sprites/Card2.png" id="1_77jbh"]
+
+[resource]
+texture = ExtResource("1_77jbh")
+texture_margin_left = 30.0
+texture_margin_top = 30.0
+texture_margin_right = 30.0
+texture_margin_bottom = 30.0
