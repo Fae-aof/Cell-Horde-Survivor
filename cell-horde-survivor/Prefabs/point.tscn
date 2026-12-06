@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://icrodhvrn2dw"]
 
 [ext_resource type="Script" uid="uid://h3xl7h2qwou7" path="res://Prefabs/point.gd" id="1_vfuwg"]
-[ext_resource type="Texture2D" uid="uid://kesr5mxuepnc" path="res://Pixel Sprites/Star.png" id="1_ysj84"]
+[ext_resource type="Texture2D" uid="uid://c6ij5ps7pvj72" path="res://Pixel Sprites/Coin.png" id="2_vfuwg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1vivr"]
 radius = 20.024984
@@ -10,7 +10,9 @@ radius = 20.024984
 script = ExtResource("1_vfuwg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1088229440]
-texture = ExtResource("1_ysj84")
+scale = Vector2(0.685, 0.685)
+texture = ExtResource("2_vfuwg")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1976316793]
+position = Vector2(1, 2)
 shape = SubResource("CircleShape2D_1vivr")

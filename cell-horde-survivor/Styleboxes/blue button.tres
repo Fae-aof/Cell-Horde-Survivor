@@ -1,0 +1,9 @@
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://d0lrfw03us3o3"]
+
+[resource]
+bg_color = Color(0.85497564, 0.93330425, 0.91344005, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.05564072, 0.07556643, 0.25444594, 1)

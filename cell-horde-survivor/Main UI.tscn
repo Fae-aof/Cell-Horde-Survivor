@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://34wv82eni2en"]
 
 [ext_resource type="Script" uid="uid://d1gjauiy03b2j" path="res://main_ui.gd" id="1_g36w7"]
+[ext_resource type="Texture2D" uid="uid://c6ij5ps7pvj72" path="res://Pixel Sprites/Coin.png" id="2_qo2sg"]
 [ext_resource type="Texture2D" uid="uid://dmbn5updf47mw" path="res://Pixel Sprites/Pause.png" id="2_si0tw"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jswhp"]
@@ -32,13 +33,17 @@ offset_bottom = 134.0
 theme_override_font_sizes/font_size = 48
 text = "Health: 0"
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1582226380]
+position = Vector2(46, 96)
+texture = ExtResource("2_qo2sg")
+
 [node name="Score label" type="Label" parent="." unique_id=1593471253]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -620.0
+offset_left = -534.0
 offset_top = 64.0
-offset_right = -412.0
+offset_right = -326.0
 offset_bottom = 131.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)

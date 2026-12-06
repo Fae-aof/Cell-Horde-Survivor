@@ -3,10 +3,15 @@
 [ext_resource type="Script" uid="uid://bsvdfsfsaikfk" path="res://UI/upgrade.gd" id="1_aqegd"]
 [ext_resource type="PackedScene" uid="uid://c0xx0r5cfhyht" path="res://UI/upgrade button.tscn" id="2_04pi6"]
 [ext_resource type="Texture2D" uid="uid://b30aiwxc6y8jf" path="res://Pixel Sprites/Cell thick lines.png" id="3_av4fh"]
+[ext_resource type="StyleBox" uid="uid://d0lrfw03us3o3" path="res://Styleboxes/blue button.tres" id="3_c24c7"]
 [ext_resource type="AudioStream" uid="uid://w2ksjvkffmi5" path="res://Audio/Level up Pickup (Rpg).wav" id="4_pbwc4"]
+[ext_resource type="Texture2D" uid="uid://c6ij5ps7pvj72" path="res://Pixel Sprites/Coin.png" id="5_vgq0q"]
+[ext_resource type="PackedScene" uid="uid://cbqhusbga72s8" path="res://UI/part button.tscn" id="6_vgq0q"]
+[ext_resource type="Texture2D" uid="uid://ciq1x8n7oic1i" path="res://Pixel Sprites/Arrow.png" id="8_4jwkg"]
+[ext_resource type="Texture2D" uid="uid://b0n2nv34iykei" path="res://Pixel Sprites/ArrowR.png" id="9_82jif"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rgsul"]
-bg_color = Color(0.078431375, 0.078431375, 0.078431375, 0.73333335)
+bg_color = Color(0.078431375, 0.078431375, 0.078431375, 0.77254903)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_av4fh"]
 bg_color = Color(0.6142, 0.7904366, 0.83, 1)
@@ -32,7 +37,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rgsul")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1374722640]
+[node name="Container" type="MarginContainer" parent="." unique_id=1374722640]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -43,65 +48,73 @@ theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 50
 theme_override_constants/margin_bottom = 50
 
-[node name="Panel" type="Panel" parent="MarginContainer" unique_id=1309265617]
+[node name="Upgrades" type="Panel" parent="Container" unique_id=1309265617]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_av4fh")
 
-[node name="Speed" parent="MarginContainer/Panel" unique_id=750245947 instance=ExtResource("2_04pi6")]
+[node name="Speed" parent="Container/Upgrades" unique_id=750245947 instance=ExtResource("2_04pi6")]
 layout_mode = 0
 offset_left = 41.0
 offset_top = 119.0
 offset_right = 291.0
 offset_bottom = 189.0
-text = "Upgrade Speed"
 cost = 7
+part = "Mitochondria"
+stat = "increase movement speed"
 
-[node name="Damage" parent="MarginContainer/Panel" unique_id=1825588661 instance=ExtResource("2_04pi6")]
+[node name="Damage" parent="Container/Upgrades" unique_id=1825588661 instance=ExtResource("2_04pi6")]
 layout_mode = 0
 offset_left = 47.0
 offset_top = 263.0
 offset_right = 297.0
 offset_bottom = 333.0
 cost = 10
+part = "Golgi Body"
+stat = "increase damage"
 
-[node name="Attack Speed" parent="MarginContainer/Panel" unique_id=1126949979 instance=ExtResource("2_04pi6")]
+[node name="Attack Speed" parent="Container/Upgrades" unique_id=1126949979 instance=ExtResource("2_04pi6")]
 layout_mode = 0
 offset_left = 44.0
 offset_top = 394.0
 offset_right = 294.0
 offset_bottom = 464.0
-text = "Upgrade Attack Speed"
 cost = 5
+part = "Nucleus"
+stat = "increase attack speed"
 
-[node name="Bullet Speed" parent="MarginContainer/Panel" unique_id=316407621 instance=ExtResource("2_04pi6")]
+[node name="Max Health" parent="Container/Upgrades" unique_id=316407621 instance=ExtResource("2_04pi6")]
 layout_mode = 0
 offset_left = 876.0
 offset_top = 144.0
 offset_right = 1126.0
 offset_bottom = 214.0
-text = "Upgrade Bullet Speed"
-cost = 10
+cost = 8
+part = "Cytoplasm"
+stat = "increase max health"
 
-[node name="Pick Up" parent="MarginContainer/Panel" unique_id=234938512 instance=ExtResource("2_04pi6")]
+[node name="Pick Up" parent="Container/Upgrades" unique_id=234938512 instance=ExtResource("2_04pi6")]
 layout_mode = 0
 offset_left = 873.0
 offset_top = 300.0
 offset_right = 1128.0
 offset_bottom = 370.0
-text = "Upgrade Pick Up Range"
 cost = 8
+part = "Membrane"
+stat = "increase pick up range"
 
-[node name="Continue" type="Button" parent="MarginContainer/Panel" unique_id=114464206]
+[node name="Continue" type="Button" parent="Container/Upgrades" unique_id=114464206]
 custom_minimum_size = Vector2(230, 70)
 layout_mode = 0
 offset_left = 910.0
 offset_top = 516.0
 offset_right = 1140.0
 offset_bottom = 586.0
-theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = ExtResource("3_c24c7")
 text = "Continue Game"
 
-[node name="New Attack" parent="MarginContainer/Panel" unique_id=1555405786 instance=ExtResource("2_04pi6")]
+[node name="New Attack" parent="Container/Upgrades" unique_id=1555405786 instance=ExtResource("2_04pi6")]
 visible = false
 layout_mode = 0
 offset_left = 117.0
@@ -112,14 +125,10 @@ theme_override_font_sizes/font_size = 30
 text = "New Attack"
 cost = 20
 
-[node name="Label" parent="MarginContainer/Panel/New Attack" index="0" unique_id=75582757]
-offset_left = 0.0
-offset_top = 5.0
-offset_right = 0.0
-offset_bottom = 78.0
+[node name="Part Label" parent="Container/Upgrades/New Attack/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1555405786, 625733596) index="0" unique_id=75582757]
 theme_override_font_sizes/font_size = 30
 
-[node name="Label" type="Label" parent="MarginContainer/Panel" unique_id=1514395046]
+[node name="Label" type="Label" parent="Container/Upgrades" unique_id=1514395046]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -130,18 +139,23 @@ offset_right = 278.0
 offset_bottom = 87.0
 grow_horizontal = 2
 theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 52
 text = "Upgrades"
 horizontal_alignment = 1
 
-[node name="Sprite2D" type="Sprite2D" parent="MarginContainer/Panel" unique_id=982030210]
+[node name="Sprite2D" type="Sprite2D" parent="Container/Upgrades" unique_id=982030210]
 position = Vector2(604, 338)
 scale = Vector2(0.8525, 0.8525)
 texture = ExtResource("3_av4fh")
 
-[node name="Gold" type="Label" parent="MarginContainer/Panel" unique_id=326763096]
+[node name="Sprite2D2" type="Sprite2D" parent="Container/Upgrades" unique_id=1784598162]
+position = Vector2(54, 49)
+scale = Vector2(0.8525, 0.8525)
+texture = ExtResource("5_vgq0q")
+
+[node name="Gold1" type="Label" parent="Container/Upgrades" unique_id=326763096]
 layout_mode = 1
-offset_left = 29.0
+offset_left = 91.0
 offset_top = 23.0
 offset_right = 264.0
 offset_bottom = 97.0
@@ -149,16 +163,152 @@ theme_override_colors/font_color = Color(0.13725491, 0.21176471, 0.3882353, 1)
 theme_override_font_sizes/font_size = 36
 text = "Gold: "
 
+[node name="Right" type="Button" parent="Container/Upgrades" unique_id=348175784]
+layout_mode = 0
+offset_left = 720.0
+offset_top = 24.0
+offset_right = 767.0
+offset_bottom = 92.0
+icon = ExtResource("9_82jif")
+flat = true
+icon_alignment = 1
+
+[node name="Parts" type="Panel" parent="Container" unique_id=547845377]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_av4fh")
+
+[node name="Mitochondria" parent="Container/Parts" unique_id=362563358 instance=ExtResource("6_vgq0q")]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 128.0
+offset_right = 276.0
+offset_bottom = 249.0
+part = "Basic Mitochondra"
+desc = "no effects"
+
+[node name="Golgi Body" parent="Container/Parts" unique_id=2039960627 instance=ExtResource("6_vgq0q")]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 271.0
+offset_right = 276.0
+offset_bottom = 392.0
+part = "Basic Golgi Body"
+desc = "no effects"
+
+[node name="Nucleus" parent="Container/Parts" unique_id=1280173974 instance=ExtResource("6_vgq0q")]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 421.0
+offset_right = 276.0
+offset_bottom = 542.0
+part = "Basic Nucleus"
+desc = "no effects"
+
+[node name="Cytoplasm" parent="Container/Parts" unique_id=707123477 instance=ExtResource("6_vgq0q")]
+layout_mode = 0
+offset_left = 902.0
+offset_top = 114.0
+offset_right = 1132.0
+offset_bottom = 235.0
+part = "Basic Cytoplasm"
+desc = "no effects"
+
+[node name="Membrane" parent="Container/Parts" unique_id=2055284847 instance=ExtResource("6_vgq0q")]
+layout_mode = 0
+offset_left = 902.0
+offset_top = 273.0
+offset_right = 1132.0
+offset_bottom = 394.0
+part = "Basic Membrane"
+desc = "no effects"
+
+[node name="Continue" type="Button" parent="Container/Parts" unique_id=814550828]
+custom_minimum_size = Vector2(230, 70)
+layout_mode = 0
+offset_left = 910.0
+offset_top = 516.0
+offset_right = 1140.0
+offset_bottom = 586.0
+theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = ExtResource("3_c24c7")
+text = "Continue Game"
+
+[node name="New Attack" parent="Container/Parts" unique_id=1893998223 instance=ExtResource("2_04pi6")]
+visible = false
+layout_mode = 0
+offset_left = 117.0
+offset_top = 159.0
+offset_right = 452.0
+offset_bottom = 270.0
+theme_override_font_sizes/font_size = 30
+text = "New Attack"
+cost = 20
+
+[node name="Part Label" parent="Container/Parts/New Attack/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(1893998223, 625733596) index="0" unique_id=75582757]
+theme_override_font_sizes/font_size = 30
+
+[node name="Label" type="Label" parent="Container/Parts" unique_id=1842362679]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 20.0
+offset_right = 278.0
+offset_bottom = 87.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 52
+text = "Upgrades"
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Container/Parts" unique_id=314885996]
+position = Vector2(604, 338)
+scale = Vector2(0.8525, 0.8525)
+texture = ExtResource("3_av4fh")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Container/Parts" unique_id=998269196]
+position = Vector2(54, 49)
+scale = Vector2(0.8525, 0.8525)
+texture = ExtResource("5_vgq0q")
+
+[node name="Gold2" type="Label" parent="Container/Parts" unique_id=338963974]
+layout_mode = 1
+offset_left = 91.0
+offset_top = 23.0
+offset_right = 264.0
+offset_bottom = 97.0
+theme_override_colors/font_color = Color(0.13725491, 0.21176471, 0.3882353, 1)
+theme_override_font_sizes/font_size = 36
+text = "Gold: "
+
+[node name="Left" type="Button" parent="Container/Parts" unique_id=1871006511]
+layout_mode = 0
+offset_left = 406.0
+offset_top = 24.0
+offset_right = 453.0
+offset_bottom = 92.0
+icon = ExtResource("8_4jwkg")
+flat = true
+icon_alignment = 1
+
 [node name="Upgrade Sound" type="AudioStreamPlayer2D" parent="." unique_id=1229423110]
 stream = ExtResource("4_pbwc4")
 volume_db = 2.0
 
-[connection signal="pressed" from="MarginContainer/Panel/Speed" to="." method="_on_speed_pressed"]
-[connection signal="pressed" from="MarginContainer/Panel/Damage" to="." method="_on_damage_pressed"]
-[connection signal="pressed" from="MarginContainer/Panel/Attack Speed" to="." method="_on_attack_speed_pressed"]
-[connection signal="pressed" from="MarginContainer/Panel/Bullet Speed" to="." method="_on_bullet_speed_pressed"]
-[connection signal="pressed" from="MarginContainer/Panel/Pick Up" to="." method="_on_pick_up_pressed"]
-[connection signal="pressed" from="MarginContainer/Panel/Continue" to="." method="_on_continue_pressed"]
-[connection signal="pressed" from="MarginContainer/Panel/New Attack" to="." method="_on_new_attack_pressed"]
+[connection signal="pressed" from="Container/Upgrades/Speed" to="." method="_on_speed_pressed"]
+[connection signal="pressed" from="Container/Upgrades/Damage" to="." method="_on_damage_pressed"]
+[connection signal="pressed" from="Container/Upgrades/Attack Speed" to="." method="_on_attack_speed_pressed"]
+[connection signal="pressed" from="Container/Upgrades/Max Health" to="." method="_on_bullet_speed_pressed"]
+[connection signal="pressed" from="Container/Upgrades/Pick Up" to="." method="_on_pick_up_pressed"]
+[connection signal="pressed" from="Container/Upgrades/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Container/Upgrades/New Attack" to="." method="_on_new_attack_pressed"]
+[connection signal="pressed" from="Container/Upgrades/Right" to="." method="_on_right_pressed"]
+[connection signal="pressed" from="Container/Parts/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Container/Parts/New Attack" to="." method="_on_new_attack_pressed"]
+[connection signal="pressed" from="Container/Parts/Left" to="." method="_on_left_pressed"]
 
-[editable path="MarginContainer/Panel/New Attack"]
+[editable path="Container/Upgrades/New Attack"]
+[editable path="Container/Parts/New Attack"]

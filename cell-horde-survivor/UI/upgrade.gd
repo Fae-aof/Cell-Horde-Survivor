@@ -11,7 +11,10 @@ extends CanvasLayer
 @export var attack_speed_cost = 5
 @export var pick_up_cost = 8
 
-@onready var gold: Label = $MarginContainer/Panel/Gold
+@onready var gold1: Label = $Container/Upgrades/Gold1
+@onready var gold2: Label = $Container/Parts/Gold2
+@onready var upgrades_panel: Panel = $Container/Upgrades
+@onready var parts_panel: Panel = $Container/Parts
 
 var button
 
@@ -21,7 +24,8 @@ func _ready() -> void:
 
 func update_gold():
 	upgrade_sound.play()
-	gold.text = "Gold: " + str(GameManager.gold)
+	gold1.text = "Gold: " + str(GameManager.gold)
+	gold2.text = "Gold: " + str(GameManager.gold)
 	
 func _on_speed_pressed() -> void:
 	if can_buy():
@@ -75,7 +79,8 @@ func _on_continue_pressed() -> void:
 
 func _on_bullet_speed_pressed() -> void:
 	if can_buy():
-		player.bullet_speed_modifier += 100
+		GameManager.max_health += 2
+		GameManager.health += 2
 		increase_cost()
 
 
@@ -84,3 +89,13 @@ func _on_new_attack_pressed() -> void:
 		player.attack_list.append(aiming_bullet_res)
 		player.update_attack_timers()
 		increase_cost()
+
+
+func _on_right_pressed() -> void:
+	upgrades_panel.hide()
+	parts_panel.show()
+
+
+func _on_left_pressed() -> void:
+	upgrades_panel.show()
+	parts_panel.hide()

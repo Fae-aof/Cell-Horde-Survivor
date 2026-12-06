@@ -1,11 +1,18 @@
 extends Button
 
-@onready var label: Label = $Label
+@onready var part_label: Label = $"MarginContainer/VBoxContainer/Part Label"
+@onready var stat_label: Label = $"MarginContainer/VBoxContainer/Stat Label"
+@onready var cost_label: Label = $"MarginContainer/VBoxContainer/Cost Label"
 
 @export var cost : int
+@export var part : String
+@export var stat : String
+
 
 func _ready() -> void:
+	part_label.text = part
+	stat_label.text = stat
 	update_text()
 
 func update_text():
-	label.text = "Cost: " + str(cost)
+	cost_label.text = "Cost: " + str(cost)

@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://df7iak7vd4wuu" path="res://UI/upgrade.tscn" id="5_7jktm"]
 [ext_resource type="Resource" uid="uid://b743uobkwrjdt" path="res://Resources/Waves/Wave 3.tres" id="5_iotsf"]
 [ext_resource type="Texture2D" uid="uid://dlyami3aahh2i" path="res://Pixel Sprites/Field Big.png" id="6_hve3p"]
+[ext_resource type="Texture2D" uid="uid://di4v0hu57ls5o" path="res://Pixel Sprites/Flowers2.png" id="7_iotsf"]
+[ext_resource type="Texture2D" uid="uid://bbvun3ad0w181" path="res://Pixel Sprites/Flowers.png" id="8_lc2xo"]
 
 [node name="Game" type="Node2D" unique_id=733820128]
 y_sort_enabled = true
@@ -17,13 +19,31 @@ script = ExtResource("1_7jktm")
 wave_list = Array[ExtResource("2_vef74")]([ExtResource("3_hve3p"), ExtResource("4_mfdv2"), ExtResource("5_iotsf")])
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=2080917731]
-z_index = -1
+z_index = -2
 repeat_size = Vector2(512, 512)
 repeat_times = 5
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1066595155]
 position = Vector2(522, 264)
 texture = ExtResource("6_hve3p")
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=906141971]
+z_index = -1
+repeat_size = Vector2(1024, 1024)
+repeat_times = 3
+
+[node name="Sprite2D2" type="Sprite2D" parent="Parallax2D2" unique_id=1957301891]
+position = Vector2(669, 262)
+texture = ExtResource("7_iotsf")
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=1341528366]
+z_index = -1
+repeat_size = Vector2(1024, 1024)
+repeat_times = 3
+
+[node name="Sprite2D2" type="Sprite2D" parent="Parallax2D3" unique_id=1021975597]
+position = Vector2(239, 686)
+texture = ExtResource("8_lc2xo")
 
 [node name="Main UI" parent="." unique_id=2130749344 instance=ExtResource("1_feb5d")]
 
