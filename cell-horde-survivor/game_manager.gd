@@ -3,18 +3,25 @@ extends Node
 var max_health = 10
 var health = 10
 
-var gold = 50
+var gold = 0
 var score_milestone = 5
-var score = 5
+var score = 0
 
 signal level_up 
 
+var heart_drop = 0
+
 func lose_health(damage : int):
 	health -= damage
+	
+func gain_health(damage : int):
+	health += damage
+	health = clamp(health, 0, max_health)
 
 func restart():
 	health = max_health
 	gold = 0
+	score = 0
 	score_milestone = 5
 
 func _process(delta: float) -> void:

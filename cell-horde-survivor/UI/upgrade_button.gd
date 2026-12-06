@@ -16,3 +16,9 @@ func _ready() -> void:
 
 func update_text():
 	cost_label.text = "Cost: " + str(cost)
+
+func check():
+	if GameManager.gold >= cost:
+		modulate = Color("ffffffff")
+	else:
+		modulate = Color("a9a9a991")

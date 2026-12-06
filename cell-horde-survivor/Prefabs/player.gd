@@ -13,15 +13,16 @@ extends CharacterBody2D
 @onready var pick_up_sound: AudioStreamPlayer2D = $"Pick Up Sound"
 @onready var hurt_sound: AudioStreamPlayer2D = $"Hurt Sound"
 
-
 var input_direction
 var shoot_direction = Vector2(1, 0)
 var timers = []
 var damage_modifier = 0
 var bullet_speed_modifier = 0
 var cooldown_modifier = 0
-
 var pick_up_range = 1
+
+var stats = [move_speed, GameManager.max_health, damage_modifier, cooldown_modifier, pick_up_range]
+
 
 func _ready() -> void:
 	update_attack_timers()
@@ -92,6 +93,11 @@ func _on_pick_up_area_entered(area: Area2D) -> void:
 		GameManager.gold += area.value
 		GameManager.score += area.value
 		area.queue_free()
+	if area.is_in_group("heart"):
+		pick_up_sound.play()
+		GameManager.gain_health(area.value)
+		area.queue_free()
+
 
 func upgrade_pick_up():
 	pick_up_range += 0.35

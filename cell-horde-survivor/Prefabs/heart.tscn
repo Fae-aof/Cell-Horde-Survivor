@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bccdjmvpknlu7"]
+
+[ext_resource type="Script" uid="uid://h3xl7h2qwou7" path="res://Prefabs/point.gd" id="1_3t8l8"]
+[ext_resource type="Texture2D" uid="uid://ci4mdiomqmj08" path="res://Pixel Sprites/Heart.png" id="2_3t8l8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1vivr"]
+radius = 22.0
+
+[node name="Heart" type="Area2D" unique_id=1396645679 groups=["heart"]]
+script = ExtResource("1_3t8l8")
+value = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1088229440]
+scale = Vector2(0.685, 0.685)
+texture = ExtResource("2_3t8l8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1976316793]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_1vivr")

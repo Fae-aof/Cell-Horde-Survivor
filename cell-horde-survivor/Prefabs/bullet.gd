@@ -1,6 +1,6 @@
 extends Area2D
 
-var speed = 600
+var speed = 700
 var direction
 var damage = 2
 

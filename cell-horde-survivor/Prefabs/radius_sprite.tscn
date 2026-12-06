@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bujamygq42j6w"]
+
+[ext_resource type="Texture2D" uid="uid://o2om8yggscap" path="res://Pixel Sprites/Red circle.png" id="1_xcr40"]
+[ext_resource type="Script" uid="uid://cut5skyjpcnqx" path="res://Prefabs/radius_sprite.gd" id="2_eaey1"]
+
+[node name="Radius Sprite" type="Sprite2D" unique_id=308244304]
+modulate = Color(1, 1, 1, 0.6039216)
+z_index = 1
+scale = Vector2(3.455, 3.455)
+texture = ExtResource("1_xcr40")
+script = ExtResource("2_eaey1")

@@ -15,6 +15,7 @@ extends CanvasLayer
 @onready var gold2: Label = $Container/Parts/Gold2
 @onready var upgrades_panel: Panel = $Container/Upgrades
 @onready var parts_panel: Panel = $Container/Parts
+@onready var upgrade_button_parent: Node2D = $"Container/Upgrades/Upgrade Button Parent"
 
 var button
 
@@ -26,6 +27,9 @@ func update_gold():
 	upgrade_sound.play()
 	gold1.text = "Gold: " + str(GameManager.gold)
 	gold2.text = "Gold: " + str(GameManager.gold)
+	var upgrade_buttons = upgrade_button_parent.get_children()
+	for i in upgrade_buttons:
+		i.check()
 	
 func _on_speed_pressed() -> void:
 	if can_buy():
@@ -99,3 +103,10 @@ func _on_right_pressed() -> void:
 func _on_left_pressed() -> void:
 	upgrades_panel.show()
 	parts_panel.hide()
+
+
+func _on_new_part_pressed() -> void:
+	if can_buy():
+		player.attack_list.append(aiming_bullet_res)
+		player.update_attack_timers()
+		increase_cost()

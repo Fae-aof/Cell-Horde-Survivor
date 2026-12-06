@@ -1,3 +1,3 @@
 extends Area2D
 
-var value = 1
+@export var value = 1

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Part" format=3 uid="uid://dhepy3xt3tcne"]
+
+[ext_resource type="Script" uid="uid://ng8128phnq80" path="res://Resources/Parts/part_resource.gd" id="1_vg8bg"]
+
+[resource]
+script = ExtResource("1_vg8bg")
+name = "Gold Membrane"
+desc = "have a 10% chance to double the value of a coin picked up"
+stat = -1
+modifier = 2.0
+chance = 0.1
+metadata/_custom_type_script = "uid://ng8128phnq80"

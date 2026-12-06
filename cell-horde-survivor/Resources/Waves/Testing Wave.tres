@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Wave" format=3 uid="uid://lx5m603kqcbf"]
+
+[ext_resource type="PackedScene" uid="uid://d3vtrwgup2ykp" path="res://Prefabs/Enemy.tscn" id="1_ikudf"]
+[ext_resource type="Script" uid="uid://bucwpodkg7wkv" path="res://Resources/Waves/waves.gd" id="2_ued7q"]
+
+[resource]
+script = ExtResource("2_ued7q")
+cooldown = 0.3
+milestone = 100
+enemies = Array[PackedScene]([ExtResource("1_ikudf")])
+metadata/_custom_type_script = "uid://bucwpodkg7wkv"

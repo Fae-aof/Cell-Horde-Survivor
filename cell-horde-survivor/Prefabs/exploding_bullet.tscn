@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bdgwfo8vfw0eh"]
+
+[ext_resource type="Script" uid="uid://2f0kbg4l40cf" path="res://Prefabs/exploding_bullet.gd" id="1_3hl5q"]
+[ext_resource type="Texture2D" uid="uid://orulxvgvfro5" path="res://Pixel Sprites/red star.png" id="2_3hl5q"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1vivr"]
+radius = 19.924858
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8vrlf"]
+radius = 93.62158
+
+[node name="Bullet" type="Area2D" unique_id=196631627]
+z_index = 1
+script = ExtResource("1_3hl5q")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1237355097]
+texture = ExtResource("2_3hl5q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=849436568]
+shape = SubResource("CircleShape2D_1vivr")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1226291354]
+
+[node name="Explosion" type="Area2D" parent="." unique_id=1365894330]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Explosion" unique_id=958489008]
+shape = SubResource("CircleShape2D_8vrlf")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="area_entered" from="Explosion" to="." method="_on_explosion_area_entered"]
