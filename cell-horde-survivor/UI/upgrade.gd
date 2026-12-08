@@ -20,12 +20,18 @@ extends CanvasLayer
 var button
 
 @onready var new_attack: Button = $"Container/Upgrades/Upgrade Button Parent/New Attack"
+@onready var new_part: Button = $"Container/Parts/New Part"
 @onready var choices: Panel = $Container/Choices
 @export var attack_options : Array[Attack]
+@export var part_options : Array[Part]
 @onready var choice_1: Button = $Container/Choices/Choice1
 @onready var choice_2: Button = $Container/Choices/Choice2
 var option1
 var option2
+var buying_which = 0
+
+@onready var cell: Node2D = $Container/Parts/Cell
+
 
 func _ready() -> void:
 	GameManager.connect("level_up", show)
@@ -52,7 +58,7 @@ func _on_damage_pressed() -> void:
 
 func _on_attack_speed_pressed() -> void:
 	if can_buy():
-		player.cooldown_modifier += 0.2
+		player.cooldown_modifier += 0.1
 		increase_cost()
 
 func _on_pick_up_pressed() -> void:
@@ -109,21 +115,24 @@ func _on_left_pressed() -> void:
 
 func _on_new_attack_pressed() -> void:
 	if can_buy():
-		buying_attacks()
+		buying(attack_options)
 		increase_cost()
 	
 func _on_new_part_pressed() -> void:
 	if can_buy():
-		player.attack_list.append(aiming_bullet_res)
-		player.update_attack_timers()
+		buying(part_options)
 		increase_cost()
 
-func buying_attacks():
-	if attack_options.size() > 1:
+func buying(options : Array):
+	if options == attack_options:
+		buying_which = 1
+	else:
+		buying_which = 2
+	if options.size() > 1:
 		choices.show()
-		attack_options.shuffle()
-		option1 = attack_options.pop_front()
-		option2 = attack_options.pop_front()
+		options.shuffle()
+		option1 = options.pop_front()
+		option2 = options.pop_front()
 		choice_1.resource = option1
 		choice_2.resource = option2
 		choice_1.update()
@@ -131,23 +140,40 @@ func buying_attacks():
 	else:
 		choices.show()
 		choice_2.hide()
-		option1 = attack_options.pop_front()
+		option1 = options.pop_front()
 		choice_1.resource = option1
 		choice_1.update()
 
 func _on_choice_1_pressed() -> void:
-	player.attack_list.append(option1)
-	if choice_2.visible:
-		attack_options.append(option2)
-	player.update_attack_timers()
-	choices.hide()
-	if attack_options.size() == 0:
-		new_attack.maxed_out()
+	if buying_which == 1:
+		player.attack_list.append(option1)
+		if choice_2.visible:
+			attack_options.append(option2)
+		player.update_attack_timers()
+		choices.hide()
+		if attack_options.size() == 0:
+			new_attack.maxed_out()
+	else: 
+		cell.change_part(option1.part_index, option1)
+		cell.update_sprites()
+		if choice_2.visible:
+			part_options.append(option2)
+		choices.hide()
+		if part_options.size() == 0:
+			new_part.maxed_out()
 
 func _on_choice_2_pressed() -> void:
-	player.attack_list.append(option2)
-	attack_options.append(option1)
-	player.update_attack_timers()
-	choices.hide()
-	if attack_options.size() == 0:
-		new_attack.maxed_out()
+	if buying_which == 1:
+		player.attack_list.append(option2)
+		attack_options.append(option1)
+		player.update_attack_timers()
+		choices.hide()
+		if attack_options.size() == 0:
+			new_attack.maxed_out()
+	else: 
+		cell.change_part(option2.part_index, option2)
+		cell.update_sprites()
+		part_options.append(option1)
+		choices.hide()
+		if part_options.size() == 0:
+			new_part.maxed_out()

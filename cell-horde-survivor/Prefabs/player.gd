@@ -20,8 +20,12 @@ var damage_modifier = 0
 var bullet_speed_modifier = 0
 var cooldown_modifier = 0
 var pick_up_range = 1
+var penetration_modifier = 0
 
-var stats = [move_speed, GameManager.max_health, damage_modifier, cooldown_modifier, pick_up_range]
+var gold_multiplier = 1
+
+var stats = [move_speed, GameManager.max_health, damage_modifier, cooldown_modifier, pick_up_range,
+			penetration_modifier, gold_multiplier]
 
 
 func _ready() -> void:
@@ -39,12 +43,14 @@ func get_input():
 		sprite.flip_h = true
 
 func shoot(attack : Attack):	
+	print(stats)
 	if !attack.auto_aim:
 		var bullet = attack.scene.instantiate()
 		bullet.global_position = global_position
 		bullet.damage += damage_modifier
 		bullet.speed += bullet_speed_modifier
 		bullet.direction = shoot_direction
+		bullet.penetration += penetration_modifier
 		get_parent().add_child(bullet)
 	else:
 		var enemy = get_nearest_enemy()
@@ -54,6 +60,7 @@ func shoot(attack : Attack):
 			bullet.damage += damage_modifier
 			bullet.speed += bullet_speed_modifier
 			bullet.direction = (enemy.global_position - global_position).normalized()
+			bullet.penetration += penetration_modifier
 			get_parent().add_child(bullet)
 
 func get_nearest_enemy():
@@ -81,17 +88,20 @@ func _physics_process(delta: float) -> void:
 		timers[i] += delta
 	var timer_index = 0
 	for i in attack_list:
-		if timers[timer_index] > (i.cooldown - cooldown_modifier):
+		var cooldown = i.cooldown - cooldown_modifier
+		cooldown = clamp(cooldown, 0, 100)
+		if timers[timer_index] > cooldown:
 			timers[timer_index] = 0
 			shoot(i)
-			timer_index += 1
+		timer_index += 1
 
 	
 func _on_pick_up_area_entered(area: Area2D) -> void:
+	
 	if area.is_in_group("point"):
 		pick_up_sound.play()
-		GameManager.gold += area.value
-		GameManager.score += area.value
+		GameManager.gold += area.value * stats[6]
+		GameManager.score += area.value * stats[6]
 		area.queue_free()
 	if area.is_in_group("heart"):
 		pick_up_sound.play()

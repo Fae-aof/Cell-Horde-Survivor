@@ -4,24 +4,28 @@
 [ext_resource type="Script" uid="uid://deuqt6ssfnuqk" path="res://Resources/Attacks/attack.gd" id="2_3devg"]
 [ext_resource type="PackedScene" uid="uid://c0xx0r5cfhyht" path="res://UI/upgrade button.tscn" id="2_04pi6"]
 [ext_resource type="StyleBox" uid="uid://cei6hafdtjecc" path="res://Styleboxes/translucent grey.tres" id="2_d02xe"]
-[ext_resource type="Texture2D" uid="uid://1g5n3c5n35di" path="res://Pixel Sprites/Cell2.png" id="2_j0can"]
 [ext_resource type="Texture2D" uid="uid://bhf4lmlody3no" path="res://Pixel Sprites/Line.png" id="3_82jif"]
 [ext_resource type="StyleBox" uid="uid://d0lrfw03us3o3" path="res://Styleboxes/blue button.tres" id="3_c24c7"]
 [ext_resource type="StyleBox" uid="uid://d182vskymxg3i" path="res://Styleboxes/bright blue box.tres" id="3_d02xe"]
 [ext_resource type="Resource" uid="uid://c1gm783cwlyah" path="res://Resources/Attacks/aiming_bullet.tres" id="3_od5ot"]
 [ext_resource type="AudioStream" uid="uid://w2ksjvkffmi5" path="res://Audio/Level up Pickup (Rpg).wav" id="4_pbwc4"]
 [ext_resource type="Resource" uid="uid://bjkqfmybw0023" path="res://Resources/Attacks/bomb_attack.tres" id="4_yk6ju"]
+[ext_resource type="Script" uid="uid://ng8128phnq80" path="res://Resources/Parts/part_resource.gd" id="5_if7hk"]
 [ext_resource type="Texture2D" uid="uid://c6ij5ps7pvj72" path="res://Pixel Sprites/Coin.png" id="5_vgq0q"]
+[ext_resource type="Resource" uid="uid://dhepy3xt3tcne" path="res://Resources/Parts/Gold Membrane.tres" id="6_57u15"]
 [ext_resource type="PackedScene" uid="uid://cbqhusbga72s8" path="res://UI/part button.tscn" id="6_vgq0q"]
+[ext_resource type="Resource" uid="uid://pj6q6jy0uiuj" path="res://Resources/Parts/Ruby Cytoplasm.tres" id="7_8sevy"]
 [ext_resource type="Texture2D" uid="uid://ciq1x8n7oic1i" path="res://Pixel Sprites/Arrow.png" id="8_4jwkg"]
 [ext_resource type="Texture2D" uid="uid://b0n2nv34iykei" path="res://Pixel Sprites/ArrowR.png" id="9_82jif"]
 [ext_resource type="Script" uid="uid://cnwht20fvrwqr" path="res://UI/Option.gd" id="12_5qmi6"]
+[ext_resource type="PackedScene" uid="uid://tlhwfn3a44a1" path="res://UI/Cell.tscn" id="13_yk6ju"]
 [ext_resource type="StyleBox" uid="uid://bvuls1n3ccvvg" path="res://Styleboxes/blue card stylebox.tres" id="15_od5ot"]
 
 [node name="Upgrade" type="CanvasLayer" unique_id=1143983752]
 process_mode = 3
 script = ExtResource("1_aqegd")
 attack_options = Array[ExtResource("2_3devg")]([ExtResource("3_od5ot"), ExtResource("4_yk6ju")])
+part_options = Array[ExtResource("5_if7hk")]([ExtResource("6_57u15"), ExtResource("7_8sevy")])
 
 [node name="Panel" type="Panel" parent="." unique_id=1844810197]
 anchors_preset = 15
@@ -46,10 +50,8 @@ theme_override_constants/margin_bottom = 50
 layout_mode = 2
 theme_override_styles/panel = ExtResource("3_d02xe")
 
-[node name="Sprite2D" type="Sprite2D" parent="Container/Upgrades" unique_id=982030210]
+[node name="Cell" parent="Container/Upgrades" unique_id=1161597698 instance=ExtResource("13_yk6ju")]
 position = Vector2(604, 338)
-scale = Vector2(0.8525, 0.8525)
-texture = ExtResource("2_j0can")
 
 [node name="Lines" type="Node2D" parent="Container/Upgrades" unique_id=1577495484]
 
@@ -192,10 +194,8 @@ visible = false
 layout_mode = 2
 theme_override_styles/panel = ExtResource("3_d02xe")
 
-[node name="Sprite2D" type="Sprite2D" parent="Container/Parts" unique_id=314885996]
+[node name="Cell" parent="Container/Parts" unique_id=922232597 instance=ExtResource("13_yk6ju")]
 position = Vector2(604, 338)
-scale = Vector2(0.8525, 0.8525)
-texture = ExtResource("2_j0can")
 
 [node name="Lines" type="Node2D" parent="Container/Parts" unique_id=1025759292]
 
@@ -280,10 +280,8 @@ offset_left = 875.0
 offset_top = 37.0
 offset_right = 1130.0
 offset_bottom = 157.0
-cost = 30
 part = "New Part"
 stat = "Not Available Yet"
-maxed = true
 
 [node name="Continue" type="Button" parent="Container/Parts" unique_id=814550828]
 custom_minimum_size = Vector2(230, 70)

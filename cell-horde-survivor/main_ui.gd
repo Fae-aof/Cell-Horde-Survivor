@@ -20,8 +20,8 @@ func _process(delta: float) -> void:
 		get_tree().paused = true
 
 func update_text():
-	score_label.text = "Gold: " + str(GameManager.gold)
-	label.text = "Health: " + str(GameManager.health)
+	score_label.text = "Gold: " + str(roundi(GameManager.gold))
+	label.text = "Health: " + str(roundi(GameManager.health))
 	score_bar.max_value = GameManager.score_milestone
 	score_bar.value = GameManager.score
 	

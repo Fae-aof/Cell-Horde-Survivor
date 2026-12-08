@@ -3,9 +3,9 @@ extends Node
 var max_health = 10
 var health = 10
 
-var gold = 0
+var gold = 100
 var score_milestone = 5
-var score = 0
+var score = 5
 
 signal level_up 
 

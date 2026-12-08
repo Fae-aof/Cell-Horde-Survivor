@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://tlhwfn3a44a1"]
+
+[ext_resource type="Script" uid="uid://c0e8rvxpmtkpf" path="res://UI/cell.gd" id="1_21nqg"]
+[ext_resource type="Texture2D" uid="uid://cjjlynlw30cmy" path="res://Pixel Sprites/Cell Parts/Basic Cytoplasm.png" id="1_ytwr3"]
+[ext_resource type="Texture2D" uid="uid://dbb8pryp75qy4" path="res://Pixel Sprites/Cell Parts/Basic Membrane.png" id="2_21nqg"]
+[ext_resource type="Texture2D" uid="uid://khvxiivvimji" path="res://Pixel Sprites/Cell Parts/Basic Nucleus.png" id="3_00sd3"]
+[ext_resource type="Texture2D" uid="uid://dywnsojlcg3mg" path="res://Pixel Sprites/Cell Parts/Basic Mitochondria.png" id="4_isng4"]
+[ext_resource type="Texture2D" uid="uid://cgdkybofao22f" path="res://Pixel Sprites/Cell Parts/Basic Golgi Body.png" id="5_rd3ck"]
+
+[node name="Cell" type="Node2D" unique_id=1161597698]
+scale = Vector2(0.8525, 0.8525)
+script = ExtResource("1_21nqg")
+
+[node name="Cytoplasm" type="Sprite2D" parent="." unique_id=1483794002]
+texture = ExtResource("1_ytwr3")
+
+[node name="Membrane" type="Sprite2D" parent="." unique_id=1414402293]
+texture = ExtResource("2_21nqg")
+
+[node name="Nucleus" type="Sprite2D" parent="." unique_id=1364427389]
+texture = ExtResource("3_00sd3")
+
+[node name="Mitochondria" type="Sprite2D" parent="." unique_id=677379052]
+texture = ExtResource("4_isng4")
+
+[node name="Golgi Body" type="Sprite2D" parent="." unique_id=1265260711]
+texture = ExtResource("5_rd3ck")
