@@ -7,9 +7,9 @@
 script = ExtResource("1_vg8bg")
 name = "Gold Membrane"
 desc = "have a 10% chance to double the value of a coin picked up"
-stat = 6
+event_based = true
+part = 1
 modifier = 1.0
-chance = 0.1
 sprite = ExtResource("2_dhfgh")
 part_index = 1
 metadata/_custom_type_script = "uid://ng8128phnq80"

@@ -32,6 +32,9 @@ var buying_which = 0
 
 @onready var cell: Node2D = $Container/Parts/Cell
 
+#stats
+@onready var stats = preload("res://Resources/Stats/player_stats.tres")
+
 
 func _ready() -> void:
 	GameManager.connect("level_up", show)
@@ -47,18 +50,17 @@ func update_gold():
 	
 func _on_speed_pressed() -> void:
 	if can_buy():
-		player.move_speed += 100
+		stats.stats_dict["move_speed"] += 100
 		increase_cost()
-	
 	
 func _on_damage_pressed() -> void:
 	if can_buy():
-		player.damage_modifier += 1
+		stats.stats_dict["damage"] += 1
 		increase_cost()
 
 func _on_attack_speed_pressed() -> void:
 	if can_buy():
-		player.cooldown_modifier += 0.1
+		stats.stats_dict["cooldown"] += 0.1
 		increase_cost()
 
 func _on_pick_up_pressed() -> void:

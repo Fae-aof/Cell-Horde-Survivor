@@ -9,3 +9,7 @@ extends Button
 func _ready() -> void:
 	part_label.text = part
 	description_label.text = desc
+
+func update_text():
+	part_label.text = part
+	description_label.text = desc

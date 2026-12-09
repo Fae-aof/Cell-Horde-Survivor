@@ -190,7 +190,6 @@ icon_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Parts" type="Panel" parent="Container" unique_id=547845377]
-visible = false
 layout_mode = 2
 theme_override_styles/panel = ExtResource("3_d02xe")
 
@@ -229,7 +228,7 @@ position = Vector2(53.99994, 48.99997)
 scale = Vector2(0.85250014, 0.85250014)
 texture = ExtResource("5_vgq0q")
 
-[node name="Mitochondria" parent="Container/Parts" unique_id=362563358 instance=ExtResource("6_vgq0q")]
+[node name="Mitochondria Info" parent="Container/Parts" unique_id=362563358 instance=ExtResource("6_vgq0q")]
 layout_mode = 0
 offset_left = 60.0
 offset_top = 128.0
@@ -238,7 +237,7 @@ offset_bottom = 249.0
 part = "Basic Mitochondra"
 desc = "no effects"
 
-[node name="Membrane" parent="Container/Parts" unique_id=2039960627 instance=ExtResource("6_vgq0q")]
+[node name="Membrane Info" parent="Container/Parts" unique_id=2039960627 instance=ExtResource("6_vgq0q")]
 layout_mode = 0
 offset_left = 60.0
 offset_top = 271.0
@@ -247,7 +246,7 @@ offset_bottom = 392.0
 part = "Basic Membrane"
 desc = "no effects"
 
-[node name="Golgi Body" parent="Container/Parts" unique_id=1280173974 instance=ExtResource("6_vgq0q")]
+[node name="Golgi Body Info" parent="Container/Parts" unique_id=1280173974 instance=ExtResource("6_vgq0q")]
 layout_mode = 0
 offset_left = 60.0
 offset_top = 421.0
@@ -256,7 +255,7 @@ offset_bottom = 542.0
 part = "Basic Golgi Body"
 desc = "no effects"
 
-[node name="Nucleus" parent="Container/Parts" unique_id=707123477 instance=ExtResource("6_vgq0q")]
+[node name="Nucleus Info" parent="Container/Parts" unique_id=707123477 instance=ExtResource("6_vgq0q")]
 layout_mode = 0
 offset_left = 902.0
 offset_top = 210.0
@@ -265,7 +264,7 @@ offset_bottom = 331.0
 part = "Basic Nucleus"
 desc = "no effects"
 
-[node name="Cytoplasm" parent="Container/Parts" unique_id=2055284847 instance=ExtResource("6_vgq0q")]
+[node name="Cytoplasm Info" parent="Container/Parts" unique_id=2055284847 instance=ExtResource("6_vgq0q")]
 layout_mode = 0
 offset_left = 902.0
 offset_top = 367.0
@@ -280,6 +279,7 @@ offset_left = 875.0
 offset_top = 37.0
 offset_right = 1130.0
 offset_bottom = 157.0
+cost = 30
 part = "New Part"
 stat = "Not Available Yet"
 

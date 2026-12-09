@@ -8,6 +8,7 @@ var score_milestone = 5
 var score = 5
 
 signal level_up 
+signal update_parts
 
 var heart_drop = 0
 

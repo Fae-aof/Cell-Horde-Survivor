@@ -4,8 +4,9 @@ extends CharacterBody2D
 @onready var collision: CollisionShape2D = $"Pick Up/CollisionShape2D"
 @onready var health_bar: ProgressBar = $"Health Bar"
 
+#stats
+@onready var stats = preload("res://Resources/Stats/player_stats.tres")
 
-@export var move_speed = 200
 
 #attack management
 @export var attack_list : Array[Attack]
@@ -13,20 +14,13 @@ extends CharacterBody2D
 @onready var pick_up_sound: AudioStreamPlayer2D = $"Pick Up Sound"
 @onready var hurt_sound: AudioStreamPlayer2D = $"Hurt Sound"
 
+
 var input_direction
 var shoot_direction = Vector2(1, 0)
 var timers = []
-var damage_modifier = 0
-var bullet_speed_modifier = 0
-var cooldown_modifier = 0
-var pick_up_range = 1
-var penetration_modifier = 0
 
-var gold_multiplier = 1
-
-var stats = [move_speed, GameManager.max_health, damage_modifier, cooldown_modifier, pick_up_range,
-			penetration_modifier, gold_multiplier]
-
+#signals
+signal gold_picked_up
 
 func _ready() -> void:
 	update_attack_timers()
@@ -34,7 +28,7 @@ func _ready() -> void:
 	
 func get_input():
 	input_direction = Input.get_vector("left", "right", "up", "down")
-	velocity = input_direction * move_speed
+	velocity = input_direction * stats.stats_dict["move_speed"]
 	if input_direction != Vector2(0, 0):
 		shoot_direction = input_direction
 	if velocity.x > 0:
@@ -43,24 +37,21 @@ func get_input():
 		sprite.flip_h = true
 
 func shoot(attack : Attack):	
-	print(stats)
 	if !attack.auto_aim:
 		var bullet = attack.scene.instantiate()
 		bullet.global_position = global_position
-		bullet.damage += damage_modifier
-		bullet.speed += bullet_speed_modifier
+		bullet.damage += stats.stats_dict["damage"]
 		bullet.direction = shoot_direction
-		bullet.penetration += penetration_modifier
+		bullet.penetration += stats.stats_dict["penetration"]
 		get_parent().add_child(bullet)
 	else:
 		var enemy = get_nearest_enemy()
 		if enemy != null:
 			var bullet = attack.scene.instantiate()
 			bullet.global_position = global_position
-			bullet.damage += damage_modifier
-			bullet.speed += bullet_speed_modifier
+			bullet.damage += stats.stats_dict["damage"]
 			bullet.direction = (enemy.global_position - global_position).normalized()
-			bullet.penetration += penetration_modifier
+			bullet.penetration += stats.stats_dict["penetration"]
 			get_parent().add_child(bullet)
 
 func get_nearest_enemy():
@@ -88,7 +79,7 @@ func _physics_process(delta: float) -> void:
 		timers[i] += delta
 	var timer_index = 0
 	for i in attack_list:
-		var cooldown = i.cooldown - cooldown_modifier
+		var cooldown = i.cooldown - stats.stats_dict["cooldown"]
 		cooldown = clamp(cooldown, 0, 100)
 		if timers[timer_index] > cooldown:
 			timers[timer_index] = 0
@@ -97,11 +88,11 @@ func _physics_process(delta: float) -> void:
 
 	
 func _on_pick_up_area_entered(area: Area2D) -> void:
-	
 	if area.is_in_group("point"):
 		pick_up_sound.play()
-		GameManager.gold += area.value * stats[6]
-		GameManager.score += area.value * stats[6]
+		gold_picked_up.emit(area.value)
+		GameManager.gold += area.value 
+		GameManager.score += area.value
 		area.queue_free()
 	if area.is_in_group("heart"):
 		pick_up_sound.play()
@@ -110,8 +101,8 @@ func _on_pick_up_area_entered(area: Area2D) -> void:
 
 
 func upgrade_pick_up():
-	pick_up_range += 0.35
-	collision.scale = Vector2(pick_up_range, pick_up_range)
+	stats.stats_dict["pick_up_range"] += 0.35
+	collision.scale = Vector2(stats.stats_dict["pick_up_range"], stats.stats_dict["pick_up_range"])
 
 func update_attack_timers():
 	timers.resize(attack_list.size())

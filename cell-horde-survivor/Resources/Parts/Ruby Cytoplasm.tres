@@ -7,7 +7,10 @@
 script = ExtResource("1_e2p7w")
 name = "Ruby Cytoplasm"
 desc = "Increase all bullet penetration by 1"
-stat = -1
+adjusts_stats = true
+set_num = 1
+part = "cytoplasm"
+stat = "penetration"
 modifier = 1.0
 sprite = ExtResource("2_tdkqo")
 metadata/_custom_type_script = "uid://ng8128phnq80"

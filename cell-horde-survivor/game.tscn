@@ -14,6 +14,10 @@
 [ext_resource type="Resource" uid="uid://c2813na1y8akw" path="res://Resources/Waves/Wave 5.tres" id="7_7sc4i"]
 [ext_resource type="Texture2D" uid="uid://di4v0hu57ls5o" path="res://Pixel Sprites/Flowers2.png" id="7_iotsf"]
 [ext_resource type="Texture2D" uid="uid://bbvun3ad0w181" path="res://Pixel Sprites/Flowers.png" id="8_lc2xo"]
+[ext_resource type="Script" uid="uid://dytdmavpg10m1" path="res://part_manager.gd" id="15_7sc4i"]
+[ext_resource type="Script" uid="uid://7blsvit83ibt" path="res://Resources/Parts/Part Sets/set resource.gd" id="16_rvswv"]
+[ext_resource type="Resource" uid="uid://c0kta8i2jrrdm" path="res://Resources/Parts/Part Sets/Gold Set.tres" id="17_boyg6"]
+[ext_resource type="Resource" uid="uid://ci2cx3sndlmi0" path="res://Resources/Parts/Part Sets/Ruby Set.tres" id="18_e36ub"]
 
 [node name="Game" type="Node2D" unique_id=733820128]
 y_sort_enabled = true
@@ -80,3 +84,8 @@ position = Vector2(-310, 1003)
 
 [node name="Upgrade" parent="." unique_id=1143983752 instance=ExtResource("5_7jktm")]
 visible = false
+
+[node name="Part Manager" type="Node2D" parent="." unique_id=993485657]
+position = Vector2(640, 360)
+script = ExtResource("15_7sc4i")
+sets = Array[ExtResource("16_rvswv")]([ExtResource("17_boyg6"), ExtResource("18_e36ub")])

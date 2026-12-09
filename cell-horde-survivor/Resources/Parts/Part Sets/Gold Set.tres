@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Set" format=3 uid="uid://c0kta8i2jrrdm"]
+
+[ext_resource type="Script" uid="uid://7blsvit83ibt" path="res://Resources/Parts/Part Sets/set resource.gd" id="1_600x6"]
+
+[resource]
+script = ExtResource("1_600x6")
+metadata/_custom_type_script = "uid://7blsvit83ibt"
