@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Part" format=3 uid="uid://nv7op5l7wn65"]
 
 [ext_resource type="Script" uid="uid://ng8128phnq80" path="res://Resources/Parts/part_resource.gd" id="1_f3dl7"]
+[ext_resource type="Texture2D" uid="uid://diwn8lxsu43ws" path="res://Pixel Sprites/Cell Parts/Gold (2).png" id="2_soaea"]
 
 [resource]
 script = ExtResource("1_f3dl7")
@@ -8,4 +9,5 @@ name = "Gold Cytoplasm"
 desc = "10% chance to heal 1hp when picking up gold"
 event_based = true
 part = "cytoplasm"
+sprite = ExtResource("2_soaea")
 metadata/_custom_type_script = "uid://ng8128phnq80"

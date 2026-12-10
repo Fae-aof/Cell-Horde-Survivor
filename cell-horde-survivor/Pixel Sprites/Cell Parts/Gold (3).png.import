@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cygq5tstypy01"
-path="res://.godot/imported/Ruby Cytoplasm.png-b8a36c433f497bdad60dfdb0b0613d7a.ctex"
+uid="uid://cxdcwcuyaqynm"
+path="res://.godot/imported/Gold (3).png-2cb745f6b2465a5bcdd0f6b105e42bbf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Pixel Sprites/Cell Parts/Ruby Cytoplasm.png"
-dest_files=["res://.godot/imported/Ruby Cytoplasm.png-b8a36c433f497bdad60dfdb0b0613d7a.ctex"]
+source_file="res://Pixel Sprites/Cell Parts/Gold (3).png"
+dest_files=["res://.godot/imported/Gold (3).png-2cb745f6b2465a5bcdd0f6b105e42bbf.ctex"]
 
 [params]
 

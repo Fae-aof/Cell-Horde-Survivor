@@ -1,14 +1,13 @@
 [gd_resource type="Resource" script_class="Part" format=3 uid="uid://dhepy3xt3tcne"]
 
 [ext_resource type="Script" uid="uid://ng8128phnq80" path="res://Resources/Parts/part_resource.gd" id="1_vg8bg"]
-[ext_resource type="Texture2D" uid="uid://cbof6l83qtg5l" path="res://Pixel Sprites/Cell Parts/Gold Membrane.png" id="2_dhfgh"]
+[ext_resource type="Texture2D" uid="uid://cxdcwcuyaqynm" path="res://Pixel Sprites/Cell Parts/Gold (3).png" id="2_dhfgh"]
 
 [resource]
 script = ExtResource("1_vg8bg")
 name = "Gold Membrane"
 desc = "have a 10% chance to double the value of a coin picked up"
 event_based = true
-part = 1
 modifier = 1.0
 sprite = ExtResource("2_dhfgh")
 part_index = 1

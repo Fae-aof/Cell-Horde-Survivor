@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hxkvhn3ovv54"
-path="res://.godot/imported/Amethyst Golgi Body.png-e5d25930620672b440604fd707d3e1e7.ctex"
+uid="uid://65t8cnhdtsvg"
+path="res://.godot/imported/Ruby (2).png-08a01816957a407a97e10b293b2c2ad4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Pixel Sprites/Cell Parts/Amethyst Golgi Body.png"
-dest_files=["res://.godot/imported/Amethyst Golgi Body.png-e5d25930620672b440604fd707d3e1e7.ctex"]
+source_file="res://Pixel Sprites/Cell Parts/Ruby (2).png"
+dest_files=["res://.godot/imported/Ruby (2).png-08a01816957a407a97e10b293b2c2ad4.ctex"]
 
 [params]
 

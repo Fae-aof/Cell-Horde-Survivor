@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dywnsojlcg3mg"
-path="res://.godot/imported/Basic Mitochondria.png-24f2bfcf930d8818334e2e934eaa0c5c.ctex"
+uid="uid://o16utnfydraw"
+path="res://.godot/imported/Base (3).png-3d12116d9cb484a4038aa6bef9469f9c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Pixel Sprites/Cell Parts/Basic Mitochondria.png"
-dest_files=["res://.godot/imported/Basic Mitochondria.png-24f2bfcf930d8818334e2e934eaa0c5c.ctex"]
+source_file="res://Pixel Sprites/Cell Parts/Base (3).png"
+dest_files=["res://.godot/imported/Base (3).png-3d12116d9cb484a4038aa6bef9469f9c.ctex"]
 
 [params]
 

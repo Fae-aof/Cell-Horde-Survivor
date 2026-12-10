@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Part" format=3 uid="uid://pj6q6jy0uiuj"]
 
 [ext_resource type="Script" uid="uid://ng8128phnq80" path="res://Resources/Parts/part_resource.gd" id="1_e2p7w"]
-[ext_resource type="Texture2D" uid="uid://cygq5tstypy01" path="res://Pixel Sprites/Cell Parts/Ruby Cytoplasm.png" id="2_tdkqo"]
+[ext_resource type="Texture2D" uid="uid://duiqvy16s5dug" path="res://Pixel Sprites/Cell Parts/Ruby (1).png" id="2_tdkqo"]
 
 [resource]
 script = ExtResource("1_e2p7w")

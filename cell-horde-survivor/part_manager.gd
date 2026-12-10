@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var player: CharacterBody2D = $"../Player"
 
+#gold, ruby
 @export var sets : Array[Set]
 
 var current_set 

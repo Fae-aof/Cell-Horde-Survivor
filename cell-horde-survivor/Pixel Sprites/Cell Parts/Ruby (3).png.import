@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://khvxiivvimji"
-path="res://.godot/imported/Basic Nucleus.png-6e3e1beb116e3e4fc6ed14fa39db2598.ctex"
+uid="uid://djsvod0h6ovvm"
+path="res://.godot/imported/Ruby (3).png-eebc3fafd09c85e5edceb0d3f89f3448.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Pixel Sprites/Cell Parts/Basic Nucleus.png"
-dest_files=["res://.godot/imported/Basic Nucleus.png-6e3e1beb116e3e4fc6ed14fa39db2598.ctex"]
+source_file="res://Pixel Sprites/Cell Parts/Ruby (3).png"
+dest_files=["res://.godot/imported/Ruby (3).png-eebc3fafd09c85e5edceb0d3f89f3448.ctex"]
 
 [params]
 

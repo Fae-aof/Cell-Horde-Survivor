@@ -31,14 +31,14 @@ theme_override_constants/separation = 6
 
 [node name="Part Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=75582757]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
+theme_override_colors/font_color = Color(0.15, 0.15, 0.15, 1)
 theme_override_font_sizes/font_size = 24
 text = "Membrane"
 horizontal_alignment = 1
 
 [node name="Description Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=15877465]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
+theme_override_colors/font_color = Color(0.15, 0.15, 0.15, 1)
 theme_override_font_sizes/font_size = 18
 text = "increase attack speed"
 horizontal_alignment = 1
