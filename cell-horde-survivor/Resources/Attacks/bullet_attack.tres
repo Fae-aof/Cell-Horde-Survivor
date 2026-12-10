@@ -5,6 +5,8 @@
 
 [resource]
 script = ExtResource("2_15df0")
+name = "Basic Attack"
+desc = "Shoots 1 bullet"
 scene = ExtResource("1_8bg3a")
 cooldown = 1.2
 metadata/_custom_type_script = "uid://deuqt6ssfnuqk"

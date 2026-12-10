@@ -9,23 +9,20 @@ extends Node2D
 @onready var golgi_body_sprite: Sprite2D = $"Golgi Body"
 @onready var player: CharacterBody2D = $"../../../../Player"
 
-@onready var mitochondria_info: Button = $"../../Parts/Mitochondria Info"
-@onready var membrane_info: Button = $"../../Parts/Membrane Info"
-@onready var golgi_body_info: Button = $"../../Parts/Golgi Body Info"
-@onready var nucleus_info: Button = $"../../Parts/Nucleus Info"
-@onready var cytoplasm_info: Button = $"../../Parts/Cytoplasm Info"
+@onready var mitochondria_info: Button = $"../Parts/Info Boxes/Mitochondria Info"
+@onready var membrane_info: Button = $"../Parts/Info Boxes/Membrane Info"
+@onready var golgi_body_info: Button = $"../Parts/Info Boxes/Golgi Body Info"
+@onready var nucleus_info: Button = $"../Parts/Info Boxes/Nucleus Info"
+@onready var cytoplasm_info: Button = $"../Parts/Info Boxes/Cytoplasm Info"
 
-var cytoplasm = null
-var membrane = null
-var nucleus = null
-var mitochondria = null
-var golgi_body = null
 
-var parts = [cytoplasm, membrane, nucleus, mitochondria, golgi_body]
+var parts = [null, null, null, null, null]
 @onready var part_sprites = [cytoplasm_sprite, membrane_sprite, nucleus_sprite, mitochondria_sprite, golgi_body_sprite]
 @onready var part_info = [cytoplasm_info, membrane_info, nucleus_info, mitochondria_info, golgi_body_info]
 
 func change_part(index : int, part : Part):
+	if parts[index] != null:
+		undo_parts(parts[index])
 	parts[index] = part
 	if part.adjusts_stats:
 		adjust_stats(part)
@@ -49,3 +46,7 @@ func update_sprites():
 
 func adjust_stats(part : Part):
 	stats.stats_dict[part.stat] += part.modifier
+
+func undo_parts(part : Part):
+	if part.adjusts_stats:
+		stats.stats_dict[part.stat] -= part.modifier

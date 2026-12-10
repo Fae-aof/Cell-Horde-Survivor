@@ -12,10 +12,15 @@ func _ready() -> void:
 	GameManager.connect("update_parts", update_sets)
 
 func update_sets(set_num : int, part : int):
+	for i in sets:
+		i.part_array[part] = false
 	sets[set_num].part_array[part] = true
 
 func activate(value : int):
 	current_set = sets[0]
+	if current_set.part_array[0]:
+		if chance(0.1):
+			GameManager.gain_health(1)
 	if current_set.part_array[1]:
 		if chance(0.15):
 			GameManager.gold += value

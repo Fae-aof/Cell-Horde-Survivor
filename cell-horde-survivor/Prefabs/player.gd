@@ -14,6 +14,9 @@ extends CharacterBody2D
 @onready var pick_up_sound: AudioStreamPlayer2D = $"Pick Up Sound"
 @onready var hurt_sound: AudioStreamPlayer2D = $"Hurt Sound"
 
+#arrow pointing
+@onready var arrow: Sprite2D = $Arrow
+
 
 var input_direction
 var shoot_direction = Vector2(1, 0)
@@ -31,6 +34,10 @@ func get_input():
 	velocity = input_direction * stats.stats_dict["move_speed"]
 	if input_direction != Vector2(0, 0):
 		shoot_direction = input_direction
+	var target_angle = shoot_direction.angle()
+	var shortest_path = arrow.rotation + angle_difference(arrow.rotation, target_angle)
+	var tween = create_tween()
+	tween.tween_property(arrow, "rotation", shortest_path, 0.1)
 	if velocity.x > 0:
 		sprite.flip_h = false
 	elif velocity.x < 0:

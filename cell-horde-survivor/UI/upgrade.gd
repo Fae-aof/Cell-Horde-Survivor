@@ -2,25 +2,25 @@ extends CanvasLayer
 
 @onready var upgrade_sound: AudioStreamPlayer2D = $"Upgrade Sound"
 
-@onready var aiming_bullet_res = preload("res://Resources/Attacks/aiming_bullet.tres")
-
 @onready var player: CharacterBody2D = $"../Player"
 
-@export var speed_cost = 7
-@export var damage_cost = 10
-@export var attack_speed_cost = 5
-@export var pick_up_cost = 8
+@onready var gold: Label = $"Container/Main Elements/Gold"
+@onready var upgrades: Control = $"Container/Main Elements/Upgrades"
+@onready var parts: Control = $"Container/Main Elements/Parts"
+@onready var attacks: Control = $"Container/Main Elements/Attacks"
+@onready var upgrade_button_parent: Node2D = $"Container/Main Elements/Upgrades/Upgrade Button Parent"
+@onready var panel_label: Label = $"Container/Main Elements/Panel Label"
+@onready var attack_boxes: Control = $"Container/Main Elements/Attacks/Attack Boxes"
 
-@onready var gold1: Label = $Container/Upgrades/Gold1
-@onready var gold2: Label = $Container/Parts/Gold2
-@onready var upgrades_panel: Panel = $Container/Upgrades
-@onready var parts_panel: Panel = $Container/Parts
-@onready var upgrade_button_parent: Node2D = $"Container/Upgrades/Upgrade Button Parent"
+
+@onready var panels = [attacks, upgrades, parts]
+var panel_names = ["Attacks", "Upgrades", "Parts", ]
+var current_panel = 1
 
 var button
 
-@onready var new_attack: Button = $"Container/Upgrades/Upgrade Button Parent/New Attack"
-@onready var new_part: Button = $"Container/Parts/New Part"
+@onready var new_attack: Button = $"Container/Main Elements/Attacks/New Attack"
+@onready var new_part: Button = $"Container/Main Elements/Parts/New Part"
 @onready var choices: Panel = $Container/Choices
 @export var attack_options : Array[Attack]
 @export var part_options : Array[Part]
@@ -30,7 +30,7 @@ var option1
 var option2
 var buying_which = 0
 
-@onready var cell: Node2D = $Container/Parts/Cell
+@onready var cell: Node2D = $"Container/Main Elements/Cell"
 
 #stats
 @onready var stats = preload("res://Resources/Stats/player_stats.tres")
@@ -39,15 +39,15 @@ var buying_which = 0
 func _ready() -> void:
 	GameManager.connect("level_up", show)
 	GameManager.connect("level_up", update_gold)
-
+	change_panel()
+	
 func update_gold():
 	upgrade_sound.play()
-	gold1.text = "Gold: " + str(GameManager.gold)
-	gold2.text = "Gold: " + str(GameManager.gold)
+	gold.text = "Gold: " + str(GameManager.gold)
 	var upgrade_buttons = upgrade_button_parent.get_children()
 	for i in upgrade_buttons:
 		i.check()
-	
+
 func _on_speed_pressed() -> void:
 	if can_buy():
 		stats.stats_dict["move_speed"] += 100
@@ -92,8 +92,6 @@ func increase_cost():
 	button.cost += 0.2 * button.cost
 	print(button.cost)
 	button.update_text()
-	
-
 
 func _on_continue_pressed() -> void:
 	continue_game()
@@ -105,15 +103,23 @@ func _on_bullet_speed_pressed() -> void:
 		GameManager.health += 2
 		increase_cost()
 
-
 func _on_right_pressed() -> void:
-	upgrades_panel.hide()
-	parts_panel.show()
-
+	current_panel += 1
+	if current_panel >= panels.size():
+		current_panel = 0
+	change_panel()
 
 func _on_left_pressed() -> void:
-	upgrades_panel.show()
-	parts_panel.hide()
+	if current_panel <= 0:
+		current_panel = panels.size()
+	current_panel -= 1
+	change_panel()
+	
+func change_panel():
+	for i in panels:
+		i.hide()
+	panels[current_panel].show()
+	panel_label.text = panel_names[current_panel]
 
 func _on_new_attack_pressed() -> void:
 	if can_buy():
@@ -132,6 +138,7 @@ func buying(options : Array):
 		buying_which = 2
 	if options.size() > 1:
 		choices.show()
+		choice_2.show()
 		options.shuffle()
 		option1 = options.pop_front()
 		option2 = options.pop_front()
@@ -149,6 +156,7 @@ func buying(options : Array):
 func _on_choice_1_pressed() -> void:
 	if buying_which == 1:
 		player.attack_list.append(option1)
+		update_attack_boxes()
 		if choice_2.visible:
 			attack_options.append(option2)
 		player.update_attack_timers()
@@ -167,6 +175,7 @@ func _on_choice_1_pressed() -> void:
 func _on_choice_2_pressed() -> void:
 	if buying_which == 1:
 		player.attack_list.append(option2)
+		update_attack_boxes()
 		attack_options.append(option1)
 		player.update_attack_timers()
 		choices.hide()
@@ -179,3 +188,16 @@ func _on_choice_2_pressed() -> void:
 		choices.hide()
 		if part_options.size() == 0:
 			new_part.maxed_out()
+
+
+func update_attack_boxes():
+	var boxes = attack_boxes.get_children()
+	var index = 0
+	for i in player.attack_list:
+		var box = boxes[index]
+		box.part = i.name
+		box.desc = i.desc
+		box.update_text()
+		box.disabled = false
+		index += 1
+		

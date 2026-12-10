@@ -7,6 +7,7 @@
 [ext_resource type="StyleBox" uid="uid://coqlc7jw7hrac" path="res://Styleboxes/green bar.tres" id="5_knrd4"]
 [ext_resource type="AudioStream" uid="uid://c1pwyskux5qad" path="res://Audio/Pick Up.mp3" id="6_hck1p"]
 [ext_resource type="AudioStream" uid="uid://crscuvayp5yhf" path="res://Audio/Armor break.wav" id="7_juxdh"]
+[ext_resource type="Texture2D" uid="uid://b0n2nv34iykei" path="res://Pixel Sprites/ArrowR.png" id="8_4qbli"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vivr"]
 radius = 29.0
@@ -59,5 +60,11 @@ volume_db = -0.5
 [node name="Hurt Sound" type="AudioStreamPlayer2D" parent="." unique_id=815953168]
 stream = ExtResource("7_juxdh")
 volume_db = 2.0
+
+[node name="Arrow" type="Sprite2D" parent="." unique_id=1274455924]
+position = Vector2(2.1175824e-22, -5.9604645e-08)
+scale = Vector2(0.635, 0.635)
+texture = ExtResource("8_4qbli")
+offset = Vector2(97.49607, 1.1920929e-07)
 
 [connection signal="area_entered" from="Pick Up" to="." method="_on_pick_up_area_entered"]

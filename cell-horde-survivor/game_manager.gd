@@ -3,7 +3,7 @@ extends Node
 var max_health = 10
 var health = 10
 
-var gold = 100
+var gold = 150
 var score_milestone = 5
 var score = 5
 
