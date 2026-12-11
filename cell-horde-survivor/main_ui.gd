@@ -1,9 +1,10 @@
 extends CanvasLayer
 
-@onready var label: Label = $Label
 @onready var lose_panel: Panel = $"Lose Panel"
 @onready var pause_panel: Panel = $"Pause Panel"
+@onready var gold_label: Label = $"Gold label"
 @onready var score_label: Label = $"Score label"
+@onready var wave_label: Label = $"Wave label"
 @onready var score_bar: ProgressBar = $"Score Bar"
 
 @onready var upgrade: CanvasLayer = $"../Upgrade"
@@ -20,11 +21,13 @@ func _process(delta: float) -> void:
 		get_tree().paused = true
 
 func update_text():
-	score_label.text = "Gold: " + str(roundi(GameManager.gold))
-	label.text = "Health: " + str(roundi(GameManager.health))
+	gold_label.text = "Gold: " + str(roundi(GameManager.gold))
+	score_label.text = "Score: " + str(roundi(GameManager.score))
 	#score_bar.max_value = GameManager.score_milestone
 	#score_bar.value = GameManager.score
 	
+func update_wave(wave_num : int):
+	wave_label.text = "Wave: " + str(wave_num)
 
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false

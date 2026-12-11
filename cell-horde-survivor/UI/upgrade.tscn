@@ -274,7 +274,9 @@ offset_left = 875.0
 offset_top = 37.0
 offset_right = 1130.0
 offset_bottom = 157.0
+cost = 30
 part = "New Part"
+stat = "get a new cell part"
 
 [node name="Attacks" type="Control" parent="Container/Main Elements" unique_id=1227608133]
 visible = false
@@ -372,7 +374,9 @@ offset_left = 873.0
 offset_top = 54.0
 offset_right = 1128.0
 offset_bottom = 174.0
+cost = 25
 part = "Ribosomes"
+stat = "get a new attack"
 
 [node name="Continue" type="Button" parent="Container/Main Elements" unique_id=114464206]
 custom_minimum_size = Vector2(230, 70)

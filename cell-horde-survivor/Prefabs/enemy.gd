@@ -5,6 +5,7 @@ extends Area2D
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var point_scene = preload("res://Prefabs/point.tscn")
 @onready var heart_scene = preload("res://Prefabs/heart.tscn")
+@onready var magnet_scene = preload("res://Prefabs/magnet.tscn")
 
 @export var health = 2
 @export var value = 1
@@ -69,8 +70,14 @@ func die():
 	get_parent().add_child(point)
 	point.global_position = global_position
 	GameManager.heart_drop += 1
+	GameManager.magnet_drop += 1
 	if GameManager.heart_drop >= 40:
 		var heart = heart_scene.instantiate()
 		get_parent().add_child(heart)
 		heart.global_position = global_position
 		GameManager.heart_drop = 0
+	if GameManager.magnet_drop >= 5:
+		var magnet = magnet_scene.instantiate()
+		get_parent().add_child(magnet)
+		magnet.global_position = global_position
+		GameManager.magnet_drop = 0

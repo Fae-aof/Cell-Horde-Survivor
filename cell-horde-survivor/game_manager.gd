@@ -11,6 +11,7 @@ signal level_up
 signal update_parts
 
 var heart_drop = 0
+var magnet_drop = 0
 
 func lose_health(damage : int):
 	health -= damage

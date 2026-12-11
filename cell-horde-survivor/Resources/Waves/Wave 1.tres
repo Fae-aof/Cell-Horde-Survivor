@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("2_35do8")
+number = 1
 cooldown = 2.3
 milestone = 15
 enemies = Array[PackedScene]([ExtResource("1_iqoq5")])

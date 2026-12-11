@@ -20,35 +20,66 @@ border_width_right = 6
 border_width_bottom = 6
 border_color = Color(0, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qo2sg"]
+bg_color = Color(0.86, 0.8198667, 0.25800002, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.54, 0.45000005, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [node name="Main UI" type="CanvasLayer" unique_id=2130749344]
 process_mode = 3
 script = ExtResource("1_g36w7")
 
-[node name="Label" type="Label" parent="." unique_id=917748251]
-visible = false
-offset_left = 20.0
-offset_top = 67.0
-offset_right = 228.0
-offset_bottom = 134.0
-theme_override_font_sizes/font_size = 48
-text = "Health: 0"
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1582226380]
-position = Vector2(46, 39)
+position = Vector2(57, 46)
 texture = ExtResource("2_qo2sg")
 
-[node name="Score label" type="Label" parent="." unique_id=1593471253]
+[node name="Gold label" type="Label" parent="." unique_id=1593471253]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -534.0
-offset_top = 7.0
-offset_right = -326.0
-offset_bottom = 74.0
+offset_left = -536.0
+offset_top = 14.0
+offset_right = -328.0
+offset_bottom = 81.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
 text = "Score: 0"
+
+[node name="Score label" type="Label" parent="." unique_id=1742365357]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 329.0
+offset_top = 14.0
+offset_right = 537.0
+offset_bottom = 81.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "Score: 0"
+horizontal_alignment = 2
+
+[node name="Wave label" type="Label" parent="." unique_id=1486841594]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -103.0
+offset_top = 14.0
+offset_right = 105.0
+offset_bottom = 81.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "Wave"
+horizontal_alignment = 1
 
 [node name="Score Bar" type="ProgressBar" parent="." unique_id=1009965452]
 visible = false
@@ -60,6 +91,32 @@ theme_override_styles/background = SubResource("StyleBoxFlat_jswhp")
 theme_override_styles/fill = SubResource("StyleBoxFlat_qsyfl")
 step = 1.0
 show_percentage = false
+
+[node name="Pause" type="Button" parent="." unique_id=2074319142]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -104.0
+offset_bottom = 101.0
+grow_horizontal = 0
+offset_transform_enabled = true
+icon = ExtResource("2_si0tw")
+flat = true
+
+[node name="Upgrade Button" type="Button" parent="." unique_id=1779021538]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -254.0
+offset_top = 627.0
+offset_right = -18.0
+offset_bottom = 703.0
+grow_horizontal = 0
+offset_transform_enabled = true
+theme_override_colors/font_color = Color(0.47846705, 0.3826821, 0.12121443, 1)
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("StyleBoxFlat_qo2sg")
+text = "Upgrade"
 
 [node name="Lose Panel" type="Panel" parent="." unique_id=1636687371]
 process_mode = 3
@@ -111,30 +168,7 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 48
 text = "Continue"
 
-[node name="Pause" type="Button" parent="." unique_id=2074319142]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -91.0
-offset_bottom = 101.0
-grow_horizontal = 0
-offset_transform_enabled = true
-icon = ExtResource("2_si0tw")
-flat = true
-
-[node name="Upgrade Button" type="Button" parent="." unique_id=1779021538]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -209.0
-offset_right = -105.0
-offset_bottom = 101.0
-grow_horizontal = 0
-offset_transform_enabled = true
-icon = ExtResource("2_si0tw")
-flat = true
-
-[connection signal="pressed" from="Lose Panel/Restart Button" to="." method="_on_restart_button_pressed"]
-[connection signal="pressed" from="Pause Panel/Continue Button" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="Pause" to="." method="_on_pause_pressed"]
 [connection signal="pressed" from="Upgrade Button" to="." method="_on_upgrade_button_pressed"]
+[connection signal="pressed" from="Lose Panel/Restart Button" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="Pause Panel/Continue Button" to="." method="_on_continue_button_pressed"]

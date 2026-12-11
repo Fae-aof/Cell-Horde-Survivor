@@ -44,6 +44,7 @@ func spawn_enemy():
 func update():
 	var wave = wave_list.pop_front()
 	if wave != null:
+		main_ui.update_wave(wave.number)
 		milestone = wave.milestone
 		cooldown_value = wave.cooldown
 		enemy_list = wave.enemies

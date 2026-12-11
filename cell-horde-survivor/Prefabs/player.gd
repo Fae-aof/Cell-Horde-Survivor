@@ -87,7 +87,7 @@ func _physics_process(delta: float) -> void:
 	var timer_index = 0
 	for i in attack_list:
 		var cooldown = i.cooldown - stats.stats_dict["cooldown"]
-		cooldown = clamp(cooldown, 0, 100)
+		cooldown = clamp(cooldown, 0.4, 100)
 		if timers[timer_index] > cooldown:
 			timers[timer_index] = 0
 			shoot(i)
@@ -105,7 +105,14 @@ func _on_pick_up_area_entered(area: Area2D) -> void:
 		pick_up_sound.play()
 		GameManager.gain_health(area.value)
 		area.queue_free()
-
+	if area.is_in_group("magnet"):
+		var groups = ["point", "magnet", "heart"]
+		area.queue_free()
+		for i in groups:
+			var pick_ups = get_tree().get_nodes_in_group(i)
+			for h in pick_ups:
+				h.attracted = true
+			
 
 func upgrade_pick_up():
 	stats.stats_dict["pick_up_range"] += 0.35

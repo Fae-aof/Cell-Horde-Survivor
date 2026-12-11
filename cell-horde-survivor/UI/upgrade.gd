@@ -56,7 +56,7 @@ func update_gold():
 func upgrade_pressed(upgrade : String, panel : Panel):
 	if can_buy(panel):
 		if upgrade == "speed":
-			stats.stats_dict["move_speed"] += 100
+			stats.stats_dict["move_speed"] += 50
 		elif upgrade == "damage":
 			stats.stats_dict["damage"] += 1
 		elif upgrade == "cooldown":
