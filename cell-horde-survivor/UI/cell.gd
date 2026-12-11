@@ -41,6 +41,7 @@ func update_sprites():
 		if parts[index] != null:
 			i.part = parts[index].name
 			i.desc = parts[index].desc
+			i.style_key = parts[index].style_key
 			i.update_text()
 		index += 1
 

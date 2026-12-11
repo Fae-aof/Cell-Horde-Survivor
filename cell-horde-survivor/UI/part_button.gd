@@ -5,11 +5,15 @@ extends Button
 
 @export var part : String
 @export var desc : String
+@export var style_key : String
+
+@export var stylebox_dict : Dictionary[String, StyleBox]
+
 
 func _ready() -> void:
-	part_label.text = part
-	description_label.text = desc
+	update_text()
 
 func update_text():
 	part_label.text = part
 	description_label.text = desc
+	add_theme_stylebox_override("normal", stylebox_dict[style_key])

@@ -1,18 +1,29 @@
-[gd_scene format=3 uid="uid://cbqhusbga72s8"]
+[gd_scene format=3 uid="uid://c2fprv6omiehu"]
 
-[ext_resource type="StyleBox" uid="uid://d0lrfw03us3o3" path="res://Styleboxes/blue button.tres" id="1_i2gr0"]
-[ext_resource type="Script" uid="uid://yqa4f4hrx810" path="res://UI/part_button.gd" id="2_i2gr0"]
+[ext_resource type="StyleBox" uid="uid://ddykjq0f1fyv3" path="res://Styleboxes/Ruby Part Stylebox.tres" id="1_8bd5m"]
+[ext_resource type="StyleBox" uid="uid://b7fjrtvtl35o" path="res://Styleboxes/Gold Part StyleBox.tres" id="1_cpghs"]
+[ext_resource type="StyleBox" uid="uid://chrxbjqeexfe2" path="res://Styleboxes/Basic Part Stylebox.tres" id="1_i2gr0"]
+[ext_resource type="Script" uid="uid://bhl5tacm13l67" path="res://UI/part_button.gd" id="2_i2gr0"]
 
 [node name="Upgrade" type="Button" unique_id=750245947]
-custom_minimum_size = Vector2(230, 120)
+custom_minimum_size = Vector2(230, 135)
 offset_right = 230.0
-offset_bottom = 121.0
+offset_bottom = 135.0
 theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = ExtResource("1_i2gr0")
 script = ExtResource("2_i2gr0")
+part = "Basic "
+desc = "no effects"
+style_key = "basic"
+stylebox_dict = Dictionary[String, StyleBox]({
+"basic": ExtResource("1_i2gr0"),
+"gold": ExtResource("1_cpghs"),
+"ruby": ExtResource("1_8bd5m")
+})
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=589666082]
+custom_minimum_size = Vector2(230, 135)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,14 +42,14 @@ theme_override_constants/separation = 6
 
 [node name="Part Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=75582757]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.15, 0.15, 0.15, 1)
+theme_override_colors/font_color = Color(0.9192522, 0.9192523, 0.9192521, 1)
 theme_override_font_sizes/font_size = 24
 text = "Membrane"
 horizontal_alignment = 1
 
 [node name="Description Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=15877465]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.15, 0.15, 0.15, 1)
+theme_override_colors/font_color = Color(0.9192522, 0.9192523, 0.9192521, 1)
 theme_override_font_sizes/font_size = 18
 text = "increase attack speed"
 horizontal_alignment = 1

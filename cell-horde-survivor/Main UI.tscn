@@ -34,7 +34,7 @@ theme_override_font_sizes/font_size = 48
 text = "Health: 0"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1582226380]
-position = Vector2(46, 96)
+position = Vector2(46, 39)
 texture = ExtResource("2_qo2sg")
 
 [node name="Score label" type="Label" parent="." unique_id=1593471253]
@@ -42,15 +42,16 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -534.0
-offset_top = 64.0
+offset_top = 7.0
 offset_right = -326.0
-offset_bottom = 131.0
+offset_bottom = 74.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
 text = "Score: 0"
 
 [node name="Score Bar" type="ProgressBar" parent="." unique_id=1009965452]
+visible = false
 offset_left = 101.0
 offset_top = 16.0
 offset_right = 1143.0
@@ -121,6 +122,19 @@ offset_transform_enabled = true
 icon = ExtResource("2_si0tw")
 flat = true
 
+[node name="Upgrade Button" type="Button" parent="." unique_id=1779021538]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -209.0
+offset_right = -105.0
+offset_bottom = 101.0
+grow_horizontal = 0
+offset_transform_enabled = true
+icon = ExtResource("2_si0tw")
+flat = true
+
 [connection signal="pressed" from="Lose Panel/Restart Button" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="Pause Panel/Continue Button" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="Pause" to="." method="_on_pause_pressed"]
+[connection signal="pressed" from="Upgrade Button" to="." method="_on_upgrade_button_pressed"]

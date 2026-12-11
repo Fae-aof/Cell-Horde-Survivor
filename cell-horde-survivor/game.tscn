@@ -14,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://c2813na1y8akw" path="res://Resources/Waves/Wave 5.tres" id="7_7sc4i"]
 [ext_resource type="Texture2D" uid="uid://di4v0hu57ls5o" path="res://Pixel Sprites/Flowers2.png" id="7_iotsf"]
 [ext_resource type="Texture2D" uid="uid://bbvun3ad0w181" path="res://Pixel Sprites/Flowers.png" id="8_lc2xo"]
+[ext_resource type="PackedScene" uid="uid://d3vtrwgup2ykp" path="res://Prefabs/Enemy.tscn" id="14_boyg6"]
 [ext_resource type="Script" uid="uid://dytdmavpg10m1" path="res://part_manager.gd" id="15_7sc4i"]
 [ext_resource type="Script" uid="uid://7blsvit83ibt" path="res://Resources/Parts/Part Sets/set resource.gd" id="16_rvswv"]
 [ext_resource type="Resource" uid="uid://c0kta8i2jrrdm" path="res://Resources/Parts/Part Sets/Gold Set.tres" id="17_boyg6"]
@@ -81,6 +82,12 @@ position = Vector2(361, -293)
 
 [node name="Spawner6" parent="Player/Parent Spawner" unique_id=1849375544 instance=ExtResource("4_fc0e3")]
 position = Vector2(-310, 1003)
+
+[node name="Enemy" parent="." unique_id=851733920 instance=ExtResource("14_boyg6")]
+position = Vector2(-352, 485)
+
+[node name="Enemy4" parent="." unique_id=1157539354 instance=ExtResource("14_boyg6")]
+position = Vector2(1664, 457)
 
 [node name="Upgrade" parent="." unique_id=1143983752 instance=ExtResource("5_7jktm")]
 visible = false

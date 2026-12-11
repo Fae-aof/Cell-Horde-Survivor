@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://c0xx0r5cfhyht"]
 
 [ext_resource type="Script" uid="uid://cm10tr2e6wklt" path="res://UI/upgrade_button.gd" id="1_38e2w"]
-[ext_resource type="StyleBox" uid="uid://d0lrfw03us3o3" path="res://Styleboxes/blue button.tres" id="1_dv7p5"]
+[ext_resource type="StyleBox" uid="uid://dyj7kpkdigmhr" path="res://Styleboxes/Blue Grey Stylebox.tres" id="1_dv7p5"]
+[ext_resource type="StyleBox" uid="uid://cad3qd0p8wtnm" path="res://Styleboxes/Gold Button.tres" id="3_rvud0"]
+[ext_resource type="StyleBox" uid="uid://eyqcylgluwx4" path="res://Styleboxes/Gold Button Hover.tres" id="4_ao8hs"]
 
-[node name="Upgrade" type="Button" unique_id=750245947]
-custom_minimum_size = Vector2(230, 120)
+[node name="Upgrade" type="Panel" unique_id=1794557119]
+custom_minimum_size = Vector2(230, 155)
 offset_right = 230.0
-offset_bottom = 121.0
-theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
-theme_override_font_sizes/font_size = 22
-theme_override_styles/normal = ExtResource("1_dv7p5")
+offset_bottom = 158.0
+theme_override_styles/panel = ExtResource("1_dv7p5")
 script = ExtResource("1_38e2w")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=589666082]
@@ -26,19 +26,19 @@ theme_override_constants/margin_bottom = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=625733596]
 layout_mode = 2
-size_flags_vertical = 4
+size_flags_vertical = 0
 theme_override_constants/separation = 6
 
 [node name="Part Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=75582757]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
+theme_override_colors/font_color = Color(0.9019608, 0.9019608, 0.9019608, 1)
 theme_override_font_sizes/font_size = 24
 text = "Membrane"
 horizontal_alignment = 1
 
 [node name="Stat Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=15877465]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
+theme_override_colors/font_color = Color(0.9019608, 0.9019608, 0.9019608, 1)
 theme_override_font_sizes/font_size = 18
 text = "increase attack speed"
 horizontal_alignment = 1
@@ -47,7 +47,21 @@ autowrap_mode = 2
 [node name="Cost Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1316561747]
 layout_mode = 2
 size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
+theme_override_colors/font_color = Color(0.9019608, 0.9019608, 0.9019608, 1)
 theme_override_font_sizes/font_size = 18
 text = "Cost: "
 horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer" unique_id=919251946]
+custom_minimum_size = Vector2(150, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.3882353, 0.31764707, 0.05490196, 1)
+theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = ExtResource("3_rvud0")
+theme_override_styles/pressed = ExtResource("4_ao8hs")
+theme_override_styles/hover = ExtResource("4_ao8hs")
+theme_override_styles/hover_pressed = ExtResource("4_ao8hs")
+text = "Buy"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

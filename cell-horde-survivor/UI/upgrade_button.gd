@@ -1,4 +1,4 @@
-extends Button
+extends Panel
 
 @onready var part_label: Label = $"MarginContainer/VBoxContainer/Part Label"
 @onready var stat_label: Label = $"MarginContainer/VBoxContainer/Stat Label"
@@ -9,6 +9,10 @@ extends Button
 @export var stat : String
 
 @export var maxed = false
+
+@export var signal_var : String
+
+signal upgrade_signal
 
 func _ready() -> void:
 	part_label.text = part
@@ -27,3 +31,7 @@ func check():
 func maxed_out():
 	maxed = true
 	cost_label.text = "MAXED OUT"
+
+
+func _on_button_pressed() -> void:
+	upgrade_signal.emit(signal_var, self)

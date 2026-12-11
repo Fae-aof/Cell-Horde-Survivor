@@ -11,6 +11,7 @@ extends CanvasLayer
 @onready var upgrade_button_parent: Node2D = $"Container/Main Elements/Upgrades/Upgrade Button Parent"
 @onready var panel_label: Label = $"Container/Main Elements/Panel Label"
 @onready var attack_boxes: Control = $"Container/Main Elements/Attacks/Attack Boxes"
+@onready var continue_button: Button = $"Container/Main Elements/Continue"
 
 
 @onready var panels = [attacks, upgrades, parts]
@@ -19,8 +20,8 @@ var current_panel = 1
 
 var button
 
-@onready var new_attack: Button = $"Container/Main Elements/Attacks/New Attack"
-@onready var new_part: Button = $"Container/Main Elements/Parts/New Part"
+@onready var new_attack: Panel = $"Container/Main Elements/Attacks/New Attack"
+@onready var new_part: Panel = $"Container/Main Elements/Parts/New Part"
 @onready var choices: Panel = $Container/Choices
 @export var attack_options : Array[Attack]
 @export var part_options : Array[Part]
@@ -39,6 +40,10 @@ var buying_which = 0
 func _ready() -> void:
 	GameManager.connect("level_up", show)
 	GameManager.connect("level_up", update_gold)
+	for i in upgrade_button_parent.get_children():
+		i.connect("upgrade_signal", upgrade_pressed)
+	new_attack.connect("upgrade_signal", buy_attack)
+	new_part.connect("upgrade_signal", buy_part)
 	change_panel()
 	
 func update_gold():
@@ -48,60 +53,47 @@ func update_gold():
 	for i in upgrade_buttons:
 		i.check()
 
-func _on_speed_pressed() -> void:
-	if can_buy():
-		stats.stats_dict["move_speed"] += 100
-		increase_cost()
-	
-func _on_damage_pressed() -> void:
-	if can_buy():
-		stats.stats_dict["damage"] += 1
-		increase_cost()
-
-func _on_attack_speed_pressed() -> void:
-	if can_buy():
-		stats.stats_dict["cooldown"] += 0.1
-		increase_cost()
-
-func _on_pick_up_pressed() -> void:
-	if can_buy():
-		player.upgrade_pick_up()
-		increase_cost()
+func upgrade_pressed(upgrade : String, panel : Panel):
+	if can_buy(panel):
+		if upgrade == "speed":
+			stats.stats_dict["move_speed"] += 100
+		elif upgrade == "damage":
+			stats.stats_dict["damage"] += 1
+		elif upgrade == "cooldown":
+			stats.stats_dict["cooldown"] += 0.1
+		elif upgrade == "health":
+			GameManager.max_health += 2
+			GameManager.health += 2
+		elif upgrade == "pick up":
+			player.upgrade_pick_up()
+		increase_cost(panel)
 
 func continue_game():
 	get_tree().paused = false
-	var increment = round(GameManager.score_milestone * 0.25)
-	GameManager.score = 0
-	if increment <= 5:
-		GameManager.score_milestone += 3
-	GameManager.score_milestone += increment
+	#var increment = round(GameManager.score_milestone * 0.25)
+	#GameManager.score = 0
+	#if increment <= 5:
+		#GameManager.score_milestone += 3
+	#GameManager.score_milestone += increment
 	hide()
 
-func can_buy():
-	button = get_viewport().gui_get_focus_owner()
-	if button.maxed:
+func can_buy(selection : Panel):
+	if selection.maxed:
 		return false
-	elif GameManager.gold >= button.cost:
-		GameManager.gold -= button.cost
+	elif GameManager.gold >= selection.cost:
+		GameManager.gold -= selection.cost
 		return true
 	else:
 		return false
 
-func increase_cost():
+func increase_cost(selection : Panel):
 	update_gold()
-	button.cost += 0.2 * button.cost
-	print(button.cost)
-	button.update_text()
+	selection.cost += 0.2 * selection.cost
+	selection.update_text()
 
 func _on_continue_pressed() -> void:
 	continue_game()
 
-
-func _on_bullet_speed_pressed() -> void:
-	if can_buy():
-		GameManager.max_health += 2
-		GameManager.health += 2
-		increase_cost()
 
 func _on_right_pressed() -> void:
 	current_panel += 1
@@ -121,17 +113,18 @@ func change_panel():
 	panels[current_panel].show()
 	panel_label.text = panel_names[current_panel]
 
-func _on_new_attack_pressed() -> void:
-	if can_buy():
+func buy_attack(upgrade : String, panel : Panel) -> void:
+	if can_buy(panel):
 		buying(attack_options)
-		increase_cost()
+		increase_cost(panel)
 	
-func _on_new_part_pressed() -> void:
-	if can_buy():
+func buy_part(upgrade : String, panel : Panel) -> void:
+	if can_buy(panel):
 		buying(part_options)
-		increase_cost()
+		increase_cost(panel)
 
 func buying(options : Array):
+	continue_button.hide()
 	if options == attack_options:
 		buying_which = 1
 	else:
@@ -154,6 +147,7 @@ func buying(options : Array):
 		choice_1.update()
 
 func _on_choice_1_pressed() -> void:
+	continue_button.show()
 	if buying_which == 1:
 		player.attack_list.append(option1)
 		update_attack_boxes()
@@ -173,6 +167,7 @@ func _on_choice_1_pressed() -> void:
 			new_part.maxed_out()
 
 func _on_choice_2_pressed() -> void:
+	continue_button.show()
 	if buying_which == 1:
 		player.attack_list.append(option2)
 		update_attack_boxes()
@@ -197,6 +192,7 @@ func update_attack_boxes():
 		var box = boxes[index]
 		box.part = i.name
 		box.desc = i.desc
+		box.sprite = i.sprite
 		box.update_text()
 		box.disabled = false
 		index += 1

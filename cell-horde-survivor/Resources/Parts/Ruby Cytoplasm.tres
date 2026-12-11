@@ -7,6 +7,7 @@
 script = ExtResource("1_e2p7w")
 name = "Ruby Cytoplasm"
 desc = "Increase all bullet penetration by 1"
+style_key = "ruby"
 adjusts_stats = true
 set_num = 1
 part = "cytoplasm"

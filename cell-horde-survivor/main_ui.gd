@@ -6,7 +6,7 @@ extends CanvasLayer
 @onready var score_label: Label = $"Score label"
 @onready var score_bar: ProgressBar = $"Score Bar"
 
-
+@onready var upgrade: CanvasLayer = $"../Upgrade"
 
 func _ready() -> void:
 	lose_panel.hide()
@@ -22,8 +22,8 @@ func _process(delta: float) -> void:
 func update_text():
 	score_label.text = "Gold: " + str(roundi(GameManager.gold))
 	label.text = "Health: " + str(roundi(GameManager.health))
-	score_bar.max_value = GameManager.score_milestone
-	score_bar.value = GameManager.score
+	#score_bar.max_value = GameManager.score_milestone
+	#score_bar.value = GameManager.score
 	
 
 func _on_restart_button_pressed() -> void:
@@ -38,4 +38,7 @@ func _on_pause_pressed() -> void:
 func _on_continue_button_pressed() -> void:
 	get_tree().paused = false
 	pause_panel.hide()
-	
+
+func _on_upgrade_button_pressed() -> void:
+	GameManager.emit_signal("level_up")
+	get_tree().paused = true

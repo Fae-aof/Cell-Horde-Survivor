@@ -7,6 +7,7 @@
 script = ExtResource("1_f3dl7")
 name = "Gold Cytoplasm"
 desc = "10% chance to heal 1hp when picking up gold"
+style_key = "gold"
 event_based = true
 part = "cytoplasm"
 sprite = ExtResource("2_soaea")
