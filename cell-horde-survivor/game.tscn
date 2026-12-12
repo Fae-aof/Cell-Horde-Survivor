@@ -18,8 +18,11 @@
 [ext_resource type="Texture2D" uid="uid://bbvun3ad0w181" path="res://Pixel Sprites/Flowers.png" id="8_lc2xo"]
 [ext_resource type="PackedScene" uid="uid://d3vtrwgup2ykp" path="res://Prefabs/Enemy.tscn" id="14_boyg6"]
 [ext_resource type="Script" uid="uid://dytdmavpg10m1" path="res://part_manager.gd" id="15_7sc4i"]
+[ext_resource type="Script" uid="uid://deuqt6ssfnuqk" path="res://Resources/Attacks/attack.gd" id="15_f1jbl"]
 [ext_resource type="Script" uid="uid://7blsvit83ibt" path="res://Resources/Parts/Part Sets/set resource.gd" id="16_rvswv"]
+[ext_resource type="Resource" uid="uid://sum2b1m1khyd" path="res://Resources/Attacks/bullet_attack.tres" id="16_vaj68"]
 [ext_resource type="Resource" uid="uid://c0kta8i2jrrdm" path="res://Resources/Parts/Part Sets/Gold Set.tres" id="17_boyg6"]
+[ext_resource type="Resource" uid="uid://br611oq574kis" path="res://Resources/Attacks/Circling Attack.tres" id="17_f1jbl"]
 [ext_resource type="Resource" uid="uid://ci2cx3sndlmi0" path="res://Resources/Parts/Part Sets/Ruby Set.tres" id="18_e36ub"]
 
 [node name="Game" type="Node2D" unique_id=733820128]
@@ -58,6 +61,7 @@ texture = ExtResource("8_lc2xo")
 
 [node name="Player" parent="." unique_id=1275329682 instance=ExtResource("1_80nbo")]
 position = Vector2(640, 360)
+attack_list = Array[ExtResource("15_f1jbl")]([ExtResource("16_vaj68"), ExtResource("17_f1jbl")])
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=49268951]
 position = Vector2(-640, -360)

@@ -33,7 +33,6 @@ func update_sprites():
 	var index = 0
 	for i in part_sprites:
 		if parts[index] != null:
-			print(parts[index])
 			i.texture = parts[index].sprite
 		index += 1
 	index = 0

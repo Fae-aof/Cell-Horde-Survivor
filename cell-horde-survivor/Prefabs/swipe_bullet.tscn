@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://d2ghlo3m8ftbn"]
+
+[ext_resource type="Script" uid="uid://c3mq4h2sr5t6p" path="res://Prefabs/swipe_bullet.gd" id="1_mdbir"]
+[ext_resource type="Texture2D" uid="uid://clw7tnmmykxkp" path="res://Pixel Sprites/bullet circle purple.png" id="2_mdbir"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1vivr"]
+radius = 24.0
+
+[node name="Swinging Bullet" type="Area2D" unique_id=803349958]
+script = ExtResource("1_mdbir")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=199035633]
+position = Vector2(0, -76.4)
+texture = ExtResource("2_mdbir")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=952130328]
+position = Vector2(0, -76)
+shape = SubResource("CircleShape2D_1vivr")
+
+[node name="Sprite2" type="Sprite2D" parent="." unique_id=960763300]
+position = Vector2(0, -134)
+texture = ExtResource("2_mdbir")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1424760927]
+position = Vector2(0, -133.6)
+shape = SubResource("CircleShape2D_1vivr")
+
+[node name="Sprite3" type="Sprite2D" parent="." unique_id=1162948054]
+position = Vector2(0, -191)
+texture = ExtResource("2_mdbir")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=1124364690]
+position = Vector2(0, -190.6)
+shape = SubResource("CircleShape2D_1vivr")
+
+[node name="Sprite4" type="Sprite2D" parent="." unique_id=448830519]
+position = Vector2(0, -249)
+texture = ExtResource("2_mdbir")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="." unique_id=1591666185]
+position = Vector2(0, -248.6)
+shape = SubResource("CircleShape2D_1vivr")
+
+[node name="Sprite5" type="Sprite2D" parent="." unique_id=609349847]
+position = Vector2(0, -308)
+texture = ExtResource("2_mdbir")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="." unique_id=441091483]
+position = Vector2(0, -307.6)
+shape = SubResource("CircleShape2D_1vivr")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

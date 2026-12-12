@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://btm5e28iymh1h"]
+
+[ext_resource type="Texture2D" uid="uid://c18f5e6j3ggy" path="res://Pixel Sprites/bullet shard yellow.png" id="1_an5co"]
+[ext_resource type="Script" uid="uid://bbtjispje8whg" path="res://Prefabs/circling_bullet.gd" id="1_ty7uw"]
+
+[node name="Circling Bullet" type="Area2D" unique_id=803349958]
+script = ExtResource("1_ty7uw")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=199035633]
+position = Vector2(0, -109.4)
+texture = ExtResource("1_an5co")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=914207793]
+position = Vector2(0, -109.4)
+polygon = PackedVector2Array(-2, -26, -11, -18, -11, 19, -2, 26, 2, 26, 11, 19, 11, -18, 2, -26)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Attack" format=3 uid="uid://cs6v3a1ig3hen"]
+
+[ext_resource type="PackedScene" uid="uid://d2ghlo3m8ftbn" path="res://Prefabs/swipe_bullet.tscn" id="1_ce03d"]
+[ext_resource type="Script" uid="uid://deuqt6ssfnuqk" path="res://Resources/Attacks/attack.gd" id="2_7pym0"]
+[ext_resource type="Texture2D" uid="uid://clw7tnmmykxkp" path="res://Pixel Sprites/bullet circle purple.png" id="3_83kd7"]
+
+[resource]
+script = ExtResource("2_7pym0")
+name = "Swinging Attack"
+desc = "Summons a row of swinging orbs"
+circling = true
+scene = ExtResource("1_ce03d")
+cooldown = 2.5
+sprite = ExtResource("3_83kd7")
+count = 1
+metadata/_custom_type_script = "uid://deuqt6ssfnuqk"

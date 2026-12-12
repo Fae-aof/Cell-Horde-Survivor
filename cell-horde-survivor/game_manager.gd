@@ -1,12 +1,12 @@
 extends Node
 
 var wave = 0
-var highest_wave = 7
+var highest_wave = 0
 
 var max_health = 10
 var health = 10
 
-var gold = 100
+var gold = 0
 #var score_milestone = 5
 var score = 0
 

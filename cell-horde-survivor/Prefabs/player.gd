@@ -44,7 +44,22 @@ func get_input():
 		sprite.flip_h = true
 
 func shoot(attack : Attack):	
-	if !attack.auto_aim:
+	if attack.circling:
+		var degrees = 0
+		if attack.count == 1:
+			var bullet = attack.scene.instantiate()
+			bullet.start_rotation = shoot_direction.angle() + 45 * PI / 180
+			add_child(bullet)
+			bullet.global_position = global_position
+		else:
+			for i in attack.count:
+				var bullet = attack.scene.instantiate()
+				bullet.rotation_degrees = degrees
+				degrees += 360/attack.count
+				add_child(bullet)
+				bullet.global_position = global_position
+		pass
+	elif !attack.auto_aim:
 		var bullet = attack.scene.instantiate()
 		bullet.global_position = global_position
 		bullet.damage += stats.stats_dict["damage"]
