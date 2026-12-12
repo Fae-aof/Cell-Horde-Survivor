@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Wave" format=3 uid="uid://b841wnwclirq6"]
+
+[ext_resource type="PackedScene" uid="uid://d3vtrwgup2ykp" path="res://Prefabs/Enemy.tscn" id="1_e1bkd"]
+[ext_resource type="PackedScene" uid="uid://dr36v12imqdss" path="res://Prefabs/Big Enemy.tscn" id="2_07fne"]
+[ext_resource type="PackedScene" uid="uid://cpodjek4vq1bw" path="res://Prefabs/Fast Enemy.tscn" id="3_d180b"]
+[ext_resource type="Script" uid="uid://bucwpodkg7wkv" path="res://Resources/Waves/waves.gd" id="4_qyjkq"]
+
+[resource]
+script = ExtResource("4_qyjkq")
+number = 6
+cooldown = 1.0
+milestone = 30
+enemies = Array[PackedScene]([ExtResource("1_e1bkd"), ExtResource("2_07fne"), ExtResource("1_e1bkd"), ExtResource("3_d180b"), ExtResource("2_07fne")])
+enemy_keys = Array[String](["normal", "big", "normal", "fast", "big"])
+metadata/_custom_type_script = "uid://bucwpodkg7wkv"

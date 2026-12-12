@@ -1,11 +1,14 @@
 extends Node
 
+var wave = 0
+var highest_wave = 7
+
 var max_health = 10
 var health = 10
 
 var gold = 100
 #var score_milestone = 5
-var score = 5
+var score = 0
 
 signal level_up 
 signal update_parts
@@ -26,7 +29,6 @@ func restart():
 	score = 0
 	#score_milestone = 5
 
-#func _process(delta: float) -> void:
-	#if score >= score_milestone:
-		#emit_signal("level_up")
-		#get_tree().paused = true
+func update_highest_wave():
+	highest_wave = max(highest_wave, wave)
+	wave = 0

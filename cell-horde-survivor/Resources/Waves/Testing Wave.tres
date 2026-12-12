@@ -5,7 +5,9 @@
 
 [resource]
 script = ExtResource("2_ued7q")
+number = 7
 cooldown = 0.3
 milestone = 100
 enemies = Array[PackedScene]([ExtResource("1_ikudf")])
+enemy_keys = Array[String](["normal"])
 metadata/_custom_type_script = "uid://bucwpodkg7wkv"

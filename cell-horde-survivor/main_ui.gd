@@ -18,6 +18,7 @@ func _process(delta: float) -> void:
 	update_text()
 	if GameManager.health <= 0:
 		lose_panel.show()
+		GameManager.update_highest_wave()
 		get_tree().paused = true
 
 func update_text():
@@ -32,7 +33,7 @@ func update_wave(wave_num : int):
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false
 	GameManager.restart()
-	get_tree().reload_current_scene()
+	get_tree().change_scene_to_file("res://Start Menu.tscn")
 
 func _on_pause_pressed() -> void:
 	pause_panel.show()

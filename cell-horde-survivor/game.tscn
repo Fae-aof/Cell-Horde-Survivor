@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://dlyami3aahh2i" path="res://Pixel Sprites/Field Big.png" id="6_hve3p"]
 [ext_resource type="Resource" uid="uid://c2813na1y8akw" path="res://Resources/Waves/Wave 5.tres" id="7_7sc4i"]
 [ext_resource type="Texture2D" uid="uid://di4v0hu57ls5o" path="res://Pixel Sprites/Flowers2.png" id="7_iotsf"]
+[ext_resource type="Resource" uid="uid://b841wnwclirq6" path="res://Resources/Waves/Wave 6.tres" id="8_hb5m1"]
 [ext_resource type="Texture2D" uid="uid://bbvun3ad0w181" path="res://Pixel Sprites/Flowers.png" id="8_lc2xo"]
 [ext_resource type="PackedScene" uid="uid://d3vtrwgup2ykp" path="res://Prefabs/Enemy.tscn" id="14_boyg6"]
 [ext_resource type="Script" uid="uid://dytdmavpg10m1" path="res://part_manager.gd" id="15_7sc4i"]
@@ -24,7 +25,7 @@
 [node name="Game" type="Node2D" unique_id=733820128]
 y_sort_enabled = true
 script = ExtResource("1_7jktm")
-wave_list = Array[ExtResource("2_vef74")]([ExtResource("3_e36ub"), ExtResource("3_hve3p"), ExtResource("4_mfdv2"), ExtResource("5_iotsf"), ExtResource("6_215e1"), ExtResource("7_7sc4i")])
+wave_list = Array[ExtResource("2_vef74")]([ExtResource("3_hve3p"), ExtResource("4_mfdv2"), ExtResource("5_iotsf"), ExtResource("6_215e1"), ExtResource("7_7sc4i"), ExtResource("8_hb5m1"), ExtResource("3_e36ub")])
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=2080917731]
 z_index = -2

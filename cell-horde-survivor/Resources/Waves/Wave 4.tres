@@ -11,4 +11,5 @@ number = 4
 cooldown = 1.1
 milestone = 20
 enemies = Array[PackedScene]([ExtResource("1_h1a6g"), ExtResource("2_p26h7"), ExtResource("1_h1a6g"), ExtResource("3_p26h7")])
+enemy_keys = Array[String](["normal", "big", "normal", "fast"])
 metadata/_custom_type_script = "uid://bucwpodkg7wkv"

@@ -15,7 +15,21 @@ var enemy_count = 0
 var milestone = 20
 
 func _ready() -> void:
-	update()
+	var wave
+	if GameManager.wave != 0:
+		for i in GameManager.wave:
+			if wave != null:
+				GameManager.gold += wave.gold_gain
+			wave = wave_list.pop_front()
+	else:
+		wave = wave_list.pop_front()
+	if wave != null:
+		enemy_index = 0
+		main_ui.update_wave(wave.number)
+		GameManager.wave = wave.number
+		milestone = wave.milestone
+		cooldown_value = wave.cooldown
+		enemy_list = wave.enemies
 	spawners = parent_spawner.get_children()
 	
 func _process(delta: float) -> void:
@@ -44,7 +58,9 @@ func spawn_enemy():
 func update():
 	var wave = wave_list.pop_front()
 	if wave != null:
+		enemy_index = 0
 		main_ui.update_wave(wave.number)
+		GameManager.wave = wave.number
 		milestone = wave.milestone
 		cooldown_value = wave.cooldown
 		enemy_list = wave.enemies

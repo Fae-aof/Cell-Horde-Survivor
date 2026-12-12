@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Cell Horde Survivor"
-run/main_scene="uid://x6coix0u17hk"
+run/main_scene="uid://481rarhl6644"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://481rarhl6644"]
+
+[ext_resource type="Script" uid="uid://c7k2kd4tp5f6u" path="res://start_menu.gd" id="1_2y414"]
+[ext_resource type="Texture2D" uid="uid://dlyami3aahh2i" path="res://Pixel Sprites/Field Big.png" id="1_ph78w"]
+[ext_resource type="Texture2D" uid="uid://di4v0hu57ls5o" path="res://Pixel Sprites/Flowers2.png" id="2_2y414"]
+[ext_resource type="Texture2D" uid="uid://bbvun3ad0w181" path="res://Pixel Sprites/Flowers.png" id="3_81s0d"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ph78w"]
+bg_color = Color(0.86, 0.8198667, 0.25800002, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.54, 0.45000005, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Start Menu" type="CanvasLayer" unique_id=224675053]
+script = ExtResource("1_2y414")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=916057687]
+z_index = -2
+repeat_size = Vector2(512, 512)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=653857232]
+position = Vector2(522, 264)
+texture = ExtResource("1_ph78w")
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=2078826459]
+z_index = -1
+repeat_size = Vector2(1024, 1024)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Parallax2D2" unique_id=1780275925]
+position = Vector2(669, 262)
+texture = ExtResource("2_2y414")
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=644736895]
+z_index = -1
+repeat_size = Vector2(1024, 1024)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Parallax2D3" unique_id=639202336]
+position = Vector2(239, 686)
+texture = ExtResource("3_81s0d")
+
+[node name="Label" type="Label" parent="." unique_id=1641331437]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -352.5
+offset_top = -247.0
+offset_right = 352.5
+offset_bottom = -142.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.33333334)
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 20
+theme_override_constants/shadow_outline_size = 6
+theme_override_font_sizes/font_size = 76
+text = "Cell Horde Survivor"
+
+[node name="Highest wave" type="Label" parent="." unique_id=121985355]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -352.5
+offset_top = -117.0
+offset_right = 352.5
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.33333334)
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 12
+theme_override_constants/shadow_outline_size = 4
+theme_override_font_sizes/font_size = 48
+text = "Highest Wave: 0"
+horizontal_alignment = 1
+
+[node name="Continue Game" type="Button" parent="." unique_id=720451389]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -271.0
+offset_top = -5.0
+offset_right = 286.0
+offset_bottom = 109.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.5411765, 0.4509804, 0, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_ph78w")
+text = "Start Game"
+
+[node name="Start Game" type="Button" parent="." unique_id=1692178477]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -234.0
+offset_top = 125.0
+offset_right = 240.0
+offset_bottom = 215.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.5411765, 0.4509804, 0, 1)
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("StyleBoxFlat_ph78w")
+text = "Start From Wave 1"
+
+[connection signal="pressed" from="Continue Game" to="." method="_on_continue_game_pressed"]
+[connection signal="pressed" from="Start Game" to="." method="_on_start_game_pressed"]
