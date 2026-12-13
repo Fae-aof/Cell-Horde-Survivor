@@ -9,7 +9,7 @@ var highest_wave = 0
 var max_health = 10
 var health = 10
 
-var gold = 200
+var gold = 20
 #var score_milestone = 5
 var score = 0
 
