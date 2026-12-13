@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bao726aqlt3tk" path="res://Prefabs/player.gd" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://deuqt6ssfnuqk" path="res://Resources/Attacks/attack.gd" id="2_2nftw"]
-[ext_resource type="Texture2D" uid="uid://pxhsadrun8ow" path="res://Pixel Sprites/Player Slime.png" id="2_onrkg"]
+[ext_resource type="Texture2D" uid="uid://pxhsadrun8ow" path="res://Pixel Sprites/Slimes/Player Slime.png" id="2_onrkg"]
 [ext_resource type="Resource" uid="uid://sum2b1m1khyd" path="res://Resources/Attacks/bullet_attack.tres" id="3_knrd4"]
 [ext_resource type="StyleBox" uid="uid://coqlc7jw7hrac" path="res://Styleboxes/green bar.tres" id="5_knrd4"]
 [ext_resource type="AudioStream" uid="uid://c1pwyskux5qad" path="res://Audio/Pick Up.mp3" id="6_hck1p"]

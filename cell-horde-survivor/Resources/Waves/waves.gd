@@ -9,7 +9,7 @@ class_name Wave
 @export var enemy_keys : Array[String]
 @export var gold_gain : int 
 
-var gold_dict = {"normal" : 1, "big" : 3, "fast" : 2}
+var gold_dict = {"normal" : 1, "big" : 3, "fast" : 2, "shoot" : 3, "buffed" : 2}
 
 func _init() -> void:
 	calculate_gain.call_deferred()

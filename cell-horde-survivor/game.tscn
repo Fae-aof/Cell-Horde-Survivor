@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://cesj701l1duy7" path="res://Prefabs/player.tscn" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://34wv82eni2en" path="res://Main UI.tscn" id="1_feb5d"]
 [ext_resource type="Script" uid="uid://bucwpodkg7wkv" path="res://Resources/Waves/waves.gd" id="2_vef74"]
-[ext_resource type="Resource" uid="uid://lx5m603kqcbf" path="res://Resources/Waves/Testing Wave.tres" id="3_e36ub"]
 [ext_resource type="Resource" uid="uid://co70b2hnn68b2" path="res://Resources/Waves/Wave 1.tres" id="3_hve3p"]
 [ext_resource type="PackedScene" uid="uid://bx7jvy6gcgv1t" path="res://Prefabs/spawner.tscn" id="4_fc0e3"]
 [ext_resource type="Resource" uid="uid://5xbrqkbxwgwx" path="res://Resources/Waves/Wave 2.tres" id="4_mfdv2"]
@@ -16,6 +15,8 @@
 [ext_resource type="Texture2D" uid="uid://di4v0hu57ls5o" path="res://Pixel Sprites/Flowers2.png" id="7_iotsf"]
 [ext_resource type="Resource" uid="uid://b841wnwclirq6" path="res://Resources/Waves/Wave 6.tres" id="8_hb5m1"]
 [ext_resource type="Texture2D" uid="uid://bbvun3ad0w181" path="res://Pixel Sprites/Flowers.png" id="8_lc2xo"]
+[ext_resource type="Resource" uid="uid://co4rxust2l74o" path="res://Resources/Waves/Wave 7.tres" id="9_qhcbd"]
+[ext_resource type="Resource" uid="uid://ddtddwv2c1a3q" path="res://Resources/Waves/Wave 8.tres" id="10_f1jbl"]
 [ext_resource type="PackedScene" uid="uid://d3vtrwgup2ykp" path="res://Prefabs/Enemy.tscn" id="14_boyg6"]
 [ext_resource type="Script" uid="uid://dytdmavpg10m1" path="res://part_manager.gd" id="15_7sc4i"]
 [ext_resource type="Script" uid="uid://7blsvit83ibt" path="res://Resources/Parts/Part Sets/set resource.gd" id="16_rvswv"]
@@ -26,7 +27,7 @@
 [node name="Game" type="Node2D" unique_id=733820128]
 y_sort_enabled = true
 script = ExtResource("1_7jktm")
-wave_list = Array[ExtResource("2_vef74")]([ExtResource("3_hve3p"), ExtResource("4_mfdv2"), ExtResource("5_iotsf"), ExtResource("6_215e1"), ExtResource("7_7sc4i"), ExtResource("8_hb5m1"), ExtResource("3_e36ub")])
+wave_list = Array[ExtResource("2_vef74")]([ExtResource("3_hve3p"), ExtResource("4_mfdv2"), ExtResource("5_iotsf"), ExtResource("6_215e1"), ExtResource("7_7sc4i"), ExtResource("8_hb5m1"), ExtResource("9_qhcbd"), ExtResource("10_f1jbl")])
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=2080917731]
 z_index = -2
@@ -63,34 +64,46 @@ position = Vector2(640, 360)
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=49268951]
 position = Vector2(-640, -360)
 offset = Vector2(640, 360)
-zoom = Vector2(0.665, 0.665)
+zoom = Vector2(0.675, 0.675)
 
 [node name="Parent Spawner" type="Node2D" parent="Player" unique_id=68545549]
 position = Vector2(-640, -360)
 
-[node name="Spawner" parent="Player/Parent Spawner" unique_id=186178033 instance=ExtResource("4_fc0e3")]
-position = Vector2(-473, 152)
+[node name="Left Spawner" parent="Player/Parent Spawner" unique_id=186178033 instance=ExtResource("4_fc0e3")]
+position = Vector2(-401, 232)
 
-[node name="Spawner2" parent="Player/Parent Spawner" unique_id=1957945984 instance=ExtResource("4_fc0e3")]
-position = Vector2(1746, -182)
+[node name="Min" type="Marker2D" parent="Player/Parent Spawner/Left Spawner" unique_id=1387890054]
+position = Vector2(0, -516)
 
-[node name="Spawner3" parent="Player/Parent Spawner" unique_id=936766807 instance=ExtResource("4_fc0e3")]
-position = Vector2(887, 1027)
+[node name="Max" type="Marker2D" parent="Player/Parent Spawner/Left Spawner" unique_id=1607051049]
+position = Vector2(0, 779)
 
-[node name="Spawner4" parent="Player/Parent Spawner" unique_id=1805038045 instance=ExtResource("4_fc0e3")]
-position = Vector2(1761, 835)
+[node name="Right Spawner" parent="Player/Parent Spawner" unique_id=1957945984 instance=ExtResource("4_fc0e3")]
+position = Vector2(1710, -182)
 
-[node name="Spawner5" parent="Player/Parent Spawner" unique_id=1911159449 instance=ExtResource("4_fc0e3")]
-position = Vector2(361, -293)
+[node name="Min" type="Marker2D" parent="Player/Parent Spawner/Right Spawner" unique_id=1163514817]
+position = Vector2(0, -145)
 
-[node name="Spawner6" parent="Player/Parent Spawner" unique_id=1849375544 instance=ExtResource("4_fc0e3")]
-position = Vector2(-310, 1003)
+[node name="Max" type="Marker2D" parent="Player/Parent Spawner/Right Spawner" unique_id=616293567]
+position = Vector2(0, 1150)
 
-[node name="Enemy" parent="." unique_id=851733920 instance=ExtResource("14_boyg6")]
-position = Vector2(-352, 485)
+[node name="Bottom Spawner" parent="Player/Parent Spawner" unique_id=936766807 instance=ExtResource("4_fc0e3")]
+position = Vector2(887, 977)
 
-[node name="Enemy4" parent="." unique_id=1157539354 instance=ExtResource("14_boyg6")]
-position = Vector2(1664, 457)
+[node name="Min" type="Marker2D" parent="Player/Parent Spawner/Bottom Spawner" unique_id=278471652]
+position = Vector2(-1328, 3)
+
+[node name="Max" type="Marker2D" parent="Player/Parent Spawner/Bottom Spawner" unique_id=729811377]
+position = Vector2(864, 40)
+
+[node name="Top Spawner" parent="Player/Parent Spawner" unique_id=1911159449 instance=ExtResource("4_fc0e3")]
+position = Vector2(389, -365)
+
+[node name="Min" type="Marker2D" parent="Player/Parent Spawner/Top Spawner" unique_id=61876077]
+position = Vector2(-824, 122)
+
+[node name="Max" type="Marker2D" parent="Player/Parent Spawner/Top Spawner" unique_id=1405277487]
+position = Vector2(1368, 159)
 
 [node name="Upgrade" parent="." unique_id=1143983752 instance=ExtResource("5_7jktm")]
 visible = false
@@ -99,3 +112,9 @@ visible = false
 position = Vector2(640, 360)
 script = ExtResource("15_7sc4i")
 sets = Array[ExtResource("16_rvswv")]([ExtResource("17_boyg6"), ExtResource("18_e36ub"), ExtResource("22_x5p1p")])
+
+[node name="Enemy" parent="." unique_id=851733920 instance=ExtResource("14_boyg6")]
+position = Vector2(-272, 398)
+
+[node name="Enemy2" parent="." unique_id=782976320 instance=ExtResource("14_boyg6")]
+position = Vector2(1554, 241)

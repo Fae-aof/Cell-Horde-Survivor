@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d2ghlo3m8ftbn"]
 
 [ext_resource type="Script" uid="uid://c3mq4h2sr5t6p" path="res://Prefabs/swipe_bullet.gd" id="1_mdbir"]
-[ext_resource type="Texture2D" uid="uid://clw7tnmmykxkp" path="res://Pixel Sprites/bullet circle purple.png" id="2_mdbir"]
+[ext_resource type="Texture2D" uid="uid://clw7tnmmykxkp" path="res://Pixel Sprites/Bullets/bullet circle purple.png" id="2_mdbir"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1vivr"]
 radius = 15.005332

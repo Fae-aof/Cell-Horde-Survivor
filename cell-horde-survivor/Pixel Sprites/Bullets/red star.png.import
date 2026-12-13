@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccmj8quvqefqw"
-path="res://.godot/imported/bullet blue.png-6dac7eaf2c06eb82c5126528f744d684.ctex"
+uid="uid://orulxvgvfro5"
+path="res://.godot/imported/red star.png-2bfe53e15448c0c5b61a698306fa80ea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Pixel Sprites/bullet blue.png"
-dest_files=["res://.godot/imported/bullet blue.png-6dac7eaf2c06eb82c5126528f744d684.ctex"]
+source_file="res://Pixel Sprites/Bullets/red star.png"
+dest_files=["res://.godot/imported/red star.png-2bfe53e15448c0c5b61a698306fa80ea.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c85gttgw4qig0"
-path="res://.godot/imported/Yellow Slime.png-6bc2f3fa460a290b35a85a5968396f70.ctex"
+uid="uid://clw7tnmmykxkp"
+path="res://.godot/imported/bullet circle purple.png-3e71700df3a748574e1ba63936615759.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Pixel Sprites/Yellow Slime.png"
-dest_files=["res://.godot/imported/Yellow Slime.png-6bc2f3fa460a290b35a85a5968396f70.ctex"]
+source_file="res://Pixel Sprites/Bullets/bullet circle purple.png"
+dest_files=["res://.godot/imported/bullet circle purple.png-3e71700df3a748574e1ba63936615759.ctex"]
 
 [params]
 

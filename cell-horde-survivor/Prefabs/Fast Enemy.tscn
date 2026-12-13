@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cpodjek4vq1bw"]
 
 [ext_resource type="Script" uid="uid://jdd6q102nixf" path="res://Prefabs/enemy.gd" id="1_4oplk"]
-[ext_resource type="Texture2D" uid="uid://c85gttgw4qig0" path="res://Pixel Sprites/Yellow Slime.png" id="2_4oplk"]
+[ext_resource type="Texture2D" uid="uid://c85gttgw4qig0" path="res://Pixel Sprites/Slimes/Yellow Slime.png" id="2_4oplk"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vivr"]
 radius = 29.0

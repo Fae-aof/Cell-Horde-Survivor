@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dr36v12imqdss"]
 
 [ext_resource type="Script" uid="uid://jdd6q102nixf" path="res://Prefabs/enemy.gd" id="1_fjdm6"]
-[ext_resource type="Texture2D" uid="uid://c2vqj8hpqo7mx" path="res://Pixel Sprites/Purple Slime.png" id="2_fjdm6"]
+[ext_resource type="Texture2D" uid="uid://c2vqj8hpqo7mx" path="res://Pixel Sprites/Slimes/Purple Slime.png" id="2_fjdm6"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vivr"]
 radius = 42.0
@@ -9,7 +9,7 @@ height = 118.0
 
 [node name="Enemy" type="Area2D" unique_id=851733920 groups=["enemy"]]
 script = ExtResource("1_fjdm6")
-health = 6
+health = 7
 value = 3
 speed = 70
 attack_damage = 3

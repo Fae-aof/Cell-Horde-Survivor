@@ -14,6 +14,8 @@ var enemy_index = 0
 var enemy_count = 0
 var milestone = 20
 
+var endless = false
+
 func _ready() -> void:
 	var wave
 	if GameManager.wave != 0:
@@ -48,10 +50,9 @@ func spawn_enemy():
 	if enemy_index >= enemy_list.size():
 		enemy_index = 0
 	spawners[number].spawn_enemy(enemy_scene)
-	
 	cooldown = cooldown_value
 	enemy_count += 1
-	if enemy_count >= milestone:
+	if !endless and enemy_count >= milestone:
 		update()
 		enemy_count = 0
 
@@ -64,3 +65,7 @@ func update():
 		milestone = wave.milestone
 		cooldown_value = wave.cooldown
 		enemy_list = wave.enemies
+	else:
+		endless = true
+		main_ui.update_wave(-1)
+		

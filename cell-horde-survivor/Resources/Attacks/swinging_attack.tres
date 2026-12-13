@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://d2ghlo3m8ftbn" path="res://Prefabs/swipe_bullet.tscn" id="1_ce03d"]
 [ext_resource type="Script" uid="uid://deuqt6ssfnuqk" path="res://Resources/Attacks/attack.gd" id="2_7pym0"]
-[ext_resource type="Texture2D" uid="uid://clw7tnmmykxkp" path="res://Pixel Sprites/bullet circle purple.png" id="3_83kd7"]
+[ext_resource type="Texture2D" uid="uid://clw7tnmmykxkp" path="res://Pixel Sprites/Bullets/bullet circle purple.png" id="3_83kd7"]
 
 [resource]
 script = ExtResource("2_7pym0")

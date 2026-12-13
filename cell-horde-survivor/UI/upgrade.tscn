@@ -27,19 +27,23 @@
 [ext_resource type="StyleBox" uid="uid://bvuls1n3ccvvg" path="res://Styleboxes/blue card stylebox.tres" id="15_od5ot"]
 [ext_resource type="PackedScene" uid="uid://cbqhusbga72s8" path="res://UI/attack button.tscn" id="16_pel3l"]
 [ext_resource type="Texture2D" uid="uid://duiqvy16s5dug" path="res://Pixel Sprites/Cell Parts/Ruby (1).png" id="21_8sevy"]
-[ext_resource type="Texture2D" uid="uid://kesr5mxuepnc" path="res://Pixel Sprites/Star.png" id="21_m3ely"]
+[ext_resource type="Texture2D" uid="uid://kesr5mxuepnc" path="res://Pixel Sprites/Bullets/Star.png" id="21_m3ely"]
 [ext_resource type="StyleBox" uid="uid://cad3qd0p8wtnm" path="res://Styleboxes/Gold Button.tres" id="28_qwyuy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57u15"]
 bg_color = Color(0.13725491, 0.13725491, 0.13725491, 0.72156864)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_if7hk"]
-bg_color = Color(0.53459996, 0.81, 0.58049995, 1)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 5
+bg_color = Color(0.43549997, 0.65, 0.4712499, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
 border_color = Color(0.038178664, 0.20383093, 0.06462723, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="Upgrade" type="CanvasLayer" unique_id=1143983752]
 process_mode = 3

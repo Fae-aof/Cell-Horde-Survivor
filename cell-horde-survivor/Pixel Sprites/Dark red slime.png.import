@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://orulxvgvfro5"
-path="res://.godot/imported/red star.png-e3a2fae7d8eb62a918d0bcb39dd8801f.ctex"
+uid="uid://b4cw21jp0wpl0"
+path="res://.godot/imported/Dark red slime.png-16c2de2ba4e377c2c8198f93360d0cda.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Pixel Sprites/red star.png"
-dest_files=["res://.godot/imported/red star.png-e3a2fae7d8eb62a918d0bcb39dd8801f.ctex"]
+source_file="res://Pixel Sprites/Dark red slime.png"
+dest_files=["res://.godot/imported/Dark red slime.png-16c2de2ba4e377c2c8198f93360d0cda.ctex"]
 
 [params]
 

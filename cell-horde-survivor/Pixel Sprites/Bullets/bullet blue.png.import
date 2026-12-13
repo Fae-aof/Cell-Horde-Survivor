@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3e0gbi7jnkjs"
-path="res://.godot/imported/Enemy Slime.png-9ca720eedd0b42c2fcd89fcdcb4357d1.ctex"
+uid="uid://ccmj8quvqefqw"
+path="res://.godot/imported/bullet blue.png-0cbfae1f5247c8dda6d096cee8327b42.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Pixel Sprites/Enemy Slime.png"
-dest_files=["res://.godot/imported/Enemy Slime.png-9ca720eedd0b42c2fcd89fcdcb4357d1.ctex"]
+source_file="res://Pixel Sprites/Bullets/bullet blue.png"
+dest_files=["res://.godot/imported/bullet blue.png-0cbfae1f5247c8dda6d096cee8327b42.ctex"]
 
 [params]
 

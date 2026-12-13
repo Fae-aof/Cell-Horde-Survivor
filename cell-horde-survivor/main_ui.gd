@@ -28,7 +28,10 @@ func update_text():
 	#score_bar.value = GameManager.score
 	
 func update_wave(wave_num : int):
-	wave_label.text = "Wave: " + str(wave_num)
+	if wave_num == -1:
+		wave_label.text = "Endless Mode"
+	else:
+		wave_label.text = "Wave: " + str(wave_num)
 
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false

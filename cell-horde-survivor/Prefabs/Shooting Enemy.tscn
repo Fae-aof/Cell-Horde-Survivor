@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://duvbky2h5a7fx"]
+
+[ext_resource type="Script" uid="uid://b52fudvi642do" path="res://Prefabs/shooting_enemy.gd" id="1_djy4l"]
+[ext_resource type="Texture2D" uid="uid://baagtewv2ju54" path="res://Pixel Sprites/Slimes/Pink Slime.png" id="2_djy4l"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vivr"]
+radius = 29.0
+height = 82.0
+
+[node name="Enemy" type="Area2D" unique_id=851733920 groups=["enemy"]]
+script = ExtResource("1_djy4l")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=182458729]
+texture = ExtResource("2_djy4l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2103367896]
+position = Vector2(0, -2)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_1vivr")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

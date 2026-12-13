@@ -18,12 +18,17 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_area_entered(area: Area2D) -> void:
+	if ruby_set.part_array[1] == true:
+		if area.is_in_group("point"):
+			GameManager.gold_picked_up.emit(area.value)
+			GameManager.gold += area.value 
+			GameManager.score += area.value
+			area.queue_free()
 	if area.is_in_group("enemy"):
 		area.take_damage(damage)
 		if penetration <= 0:
 			speed = 0
 			sprite_2d.hide()
-			monitoring = false
 			explode()
 			var radius = explosion_sprite.instantiate()
 			get_parent().add_child(radius)
@@ -31,12 +36,7 @@ func _on_area_entered(area: Area2D) -> void:
 			await get_tree().create_timer(0.1).timeout
 			queue_free()
 		penetration -= 1
-	if ruby_set.part_array[1] == true:
-		if area.is_in_group("point"):
-			GameManager.gold_picked_up.emit(area.value)
-			GameManager.gold += area.value 
-			GameManager.score += area.value
-			area.queue_free()
+	
 	
 func explode():
 	explosion.monitoring = true
