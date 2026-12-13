@@ -23,6 +23,7 @@
 [ext_resource type="Resource" uid="uid://c0kta8i2jrrdm" path="res://Resources/Parts/Part Sets/Gold Set.tres" id="17_boyg6"]
 [ext_resource type="Resource" uid="uid://ci2cx3sndlmi0" path="res://Resources/Parts/Part Sets/Ruby Set.tres" id="18_e36ub"]
 [ext_resource type="Resource" uid="uid://dn80kfo3jhx2o" path="res://Resources/Parts/Part Sets/Lapis Set.tres" id="22_x5p1p"]
+[ext_resource type="Resource" uid="uid://cfvmvxhasfiqo" path="res://Resources/Parts/Part Sets/Jade Set.tres" id="23_f1jbl"]
 
 [node name="Game" type="Node2D" unique_id=733820128]
 y_sort_enabled = true
@@ -111,7 +112,7 @@ visible = false
 [node name="Part Manager" type="Node2D" parent="." unique_id=993485657]
 position = Vector2(640, 360)
 script = ExtResource("15_7sc4i")
-sets = Array[ExtResource("16_rvswv")]([ExtResource("17_boyg6"), ExtResource("18_e36ub"), ExtResource("22_x5p1p")])
+sets = Array[ExtResource("16_rvswv")]([ExtResource("17_boyg6"), ExtResource("18_e36ub"), ExtResource("22_x5p1p"), ExtResource("23_f1jbl")])
 
 [node name="Enemy" parent="." unique_id=851733920 instance=ExtResource("14_boyg6")]
 position = Vector2(-272, 398)

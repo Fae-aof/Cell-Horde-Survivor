@@ -24,6 +24,8 @@
 [ext_resource type="Resource" uid="uid://cjw0mjtlefgfp" path="res://Resources/Parts/Lapis Mitochondria.tres" id="12_j0vke"]
 [ext_resource type="Resource" uid="uid://cpy2fmck53q0q" path="res://Resources/Parts/Lapis Nucleus.tres" id="13_r2em5"]
 [ext_resource type="PackedScene" uid="uid://tlhwfn3a44a1" path="res://UI/Cell.tscn" id="13_yk6ju"]
+[ext_resource type="Resource" uid="uid://bp4laa1nptlkp" path="res://Resources/Parts/Jade Golgi Body.tres" id="14_tkwwe"]
+[ext_resource type="Resource" uid="uid://b8bf83qoax6cc" path="res://Resources/Parts/Jade Mitochondria.tres" id="15_ga273"]
 [ext_resource type="StyleBox" uid="uid://bvuls1n3ccvvg" path="res://Styleboxes/blue card stylebox.tres" id="15_od5ot"]
 [ext_resource type="PackedScene" uid="uid://cbqhusbga72s8" path="res://UI/attack button.tscn" id="16_pel3l"]
 [ext_resource type="Texture2D" uid="uid://duiqvy16s5dug" path="res://Pixel Sprites/Cell Parts/Ruby (1).png" id="21_8sevy"]
@@ -49,7 +51,7 @@ corner_radius_bottom_left = 4
 process_mode = 3
 script = ExtResource("1_aqegd")
 attack_options = Array[ExtResource("2_3devg")]([ExtResource("3_od5ot"), ExtResource("4_yk6ju"), ExtResource("5_l23og"), ExtResource("6_j0vke")])
-part_options = Array[ExtResource("5_if7hk")]([ExtResource("6_57u15"), ExtResource("7_8sevy"), ExtResource("12_j0vke"), ExtResource("13_r2em5"), ExtResource("8_57u15"), ExtResource("11_r2em5")])
+part_options = Array[ExtResource("5_if7hk")]([ExtResource("6_57u15"), ExtResource("7_8sevy"), ExtResource("12_j0vke"), ExtResource("13_r2em5"), ExtResource("8_57u15"), ExtResource("11_r2em5"), ExtResource("14_tkwwe"), ExtResource("15_ga273")])
 
 [node name="Panel" type="Panel" parent="." unique_id=1844810197]
 anchors_preset = 15

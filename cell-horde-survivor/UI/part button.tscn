@@ -5,6 +5,7 @@
 [ext_resource type="StyleBox" uid="uid://chrxbjqeexfe2" path="res://Styleboxes/Basic Part Stylebox.tres" id="1_i2gr0"]
 [ext_resource type="Script" uid="uid://bhl5tacm13l67" path="res://UI/part_button.gd" id="2_i2gr0"]
 [ext_resource type="StyleBox" uid="uid://bil6h4g6r1a40" path="res://Styleboxes/Lapis Part Stylebox.tres" id="5_iholo"]
+[ext_resource type="StyleBox" uid="uid://tqqchmvep6ve" path="res://Styleboxes/Jade Stylebox.tres" id="6_m3vxk"]
 
 [node name="Upgrade" type="Button" unique_id=750245947]
 custom_minimum_size = Vector2(230, 135)
@@ -20,6 +21,7 @@ style_key = "basic"
 stylebox_dict = Dictionary[String, StyleBox]({
 "basic": ExtResource("1_i2gr0"),
 "gold": ExtResource("1_cpghs"),
+"jade": ExtResource("6_m3vxk"),
 "lapis": ExtResource("5_iholo"),
 "ruby": ExtResource("1_8bd5m")
 })

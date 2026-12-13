@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Part" format=3 uid="uid://b8bf83qoax6cc"]
+
+[ext_resource type="Script" uid="uid://ng8128phnq80" path="res://Resources/Parts/part_resource.gd" id="1_86n7v"]
+[ext_resource type="Texture2D" uid="uid://dj638mc6n2smq" path="res://Pixel Sprites/Cell Parts/Jade (4).png" id="2_fk26p"]
+
+[resource]
+script = ExtResource("1_86n7v")
+name = "Jade Mitochondria"
+desc = "Increases movement speed by 100 when below 25% health"
+style_key = "jade"
+set_num = 3
+sprite = ExtResource("2_fk26p")
+part_index = 3
+metadata/_custom_type_script = "uid://ng8128phnq80"

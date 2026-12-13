@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Part" format=3 uid="uid://bp4laa1nptlkp"]
+
+[ext_resource type="Script" uid="uid://ng8128phnq80" path="res://Resources/Parts/part_resource.gd" id="1_yo54t"]
+[ext_resource type="Texture2D" uid="uid://ce5g8eumdo6f6" path="res://Pixel Sprites/Cell Parts/Jade (5).png" id="2_o6138"]
+
+[resource]
+script = ExtResource("1_yo54t")
+name = "Jade Golgi Body"
+desc = "Decreases cooldown by 0.3 when below 35% health"
+style_key = "jade"
+event_based = true
+set_num = 3
+stat = "cooldown"
+modifier = 0.3
+sprite = ExtResource("2_o6138")
+part_index = 4
+metadata/_custom_type_script = "uid://ng8128phnq80"
