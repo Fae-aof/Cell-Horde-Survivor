@@ -26,8 +26,7 @@ func change_part(index : int, part : Part):
 	parts[index] = part
 	if part.adjusts_stats:
 		adjust_stats(part)
-	if part.event_based:
-		GameManager.update_parts.emit(part.set_num, index)
+	GameManager.update_parts.emit(part.set_num, index)
 
 func update_sprites():
 	var index = 0

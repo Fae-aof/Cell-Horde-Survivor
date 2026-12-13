@@ -10,7 +10,6 @@ class_name Part
 @export var event_based : bool
 
 @export var set_num : int
-@export var part : String
 
 @export var stat : String
 @export var modifier : float

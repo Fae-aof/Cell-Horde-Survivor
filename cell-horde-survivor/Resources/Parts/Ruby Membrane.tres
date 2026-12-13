@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Part" format=3 uid="uid://1c0163gf1qj5"]
+
+[ext_resource type="Script" uid="uid://ng8128phnq80" path="res://Resources/Parts/part_resource.gd" id="1_xur76"]
+[ext_resource type="Texture2D" uid="uid://b6b10ujb1l5gv" path="res://Pixel Sprites/Cell Parts/Ruby (5).png" id="2_p4ako"]
+
+[resource]
+script = ExtResource("1_xur76")
+name = "Ruby Membrane"
+desc = "Bullets pick up items when hitting them"
+style_key = "ruby"
+event_based = true
+set_num = 1
+part = "membrane"
+sprite = ExtResource("2_p4ako")
+part_index = 1
+metadata/_custom_type_script = "uid://ng8128phnq80"

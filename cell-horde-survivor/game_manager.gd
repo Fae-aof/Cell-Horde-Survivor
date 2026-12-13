@@ -6,10 +6,11 @@ var highest_wave = 0
 var max_health = 10
 var health = 10
 
-var gold = 0
+var gold = 200
 #var score_milestone = 5
 var score = 0
 
+signal gold_picked_up
 signal level_up 
 signal update_parts
 

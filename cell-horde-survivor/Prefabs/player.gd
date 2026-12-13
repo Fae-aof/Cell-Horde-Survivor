@@ -6,6 +6,8 @@ extends CharacterBody2D
 
 #stats
 @onready var stats = preload("res://Resources/Stats/player_stats.tres")
+@onready var lapis_set = preload("res://Resources/Parts/Part Sets/Lapis Set.tres")
+@onready var bullet = preload("res://Prefabs/bullet.tscn")
 
 
 #attack management
@@ -21,9 +23,6 @@ extends CharacterBody2D
 var input_direction
 var shoot_direction = Vector2(1, 0)
 var timers = []
-
-#signals
-signal gold_picked_up
 
 func _ready() -> void:
 	update_attack_timers()
@@ -63,9 +62,13 @@ func shoot(attack : Attack):
 		var bullet = attack.scene.instantiate()
 		bullet.global_position = global_position
 		bullet.damage += stats.stats_dict["damage"]
+		bullet.speed += stats.stats_dict["bullet_speed"]
 		bullet.direction = shoot_direction
 		bullet.penetration += stats.stats_dict["penetration"]
 		get_parent().add_child(bullet)
+		if lapis_set.part_array[2]:
+			shoot_backwards()
+		
 	else:
 		var enemy = get_nearest_enemy()
 		if enemy != null:
@@ -75,6 +78,15 @@ func shoot(attack : Attack):
 			bullet.direction = (enemy.global_position - global_position).normalized()
 			bullet.penetration += stats.stats_dict["penetration"]
 			get_parent().add_child(bullet)
+
+func shoot_backwards():
+	var bullet2 = bullet.instantiate()
+	bullet2.global_position = global_position
+	bullet2.damage += stats.stats_dict["damage"]
+	bullet2.speed += stats.stats_dict["bullet_speed"]
+	bullet2.direction = shoot_direction * Vector2(-1, -1)
+	bullet2.penetration += stats.stats_dict["penetration"]
+	get_parent().add_child(bullet2)
 
 func get_nearest_enemy():
 	var all_enemies = get_tree().get_nodes_in_group("enemy")
@@ -112,7 +124,7 @@ func _physics_process(delta: float) -> void:
 func _on_pick_up_area_entered(area: Area2D) -> void:
 	if area.is_in_group("point"):
 		pick_up_sound.play()
-		gold_picked_up.emit(area.value)
+		GameManager.gold_picked_up.emit(area.value)
 		GameManager.gold += area.value 
 		GameManager.score += area.value
 		area.queue_free()

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bbtjispje8whg" path="res://Prefabs/circling_bullet.gd" id="1_ty7uw"]
 
 [node name="Circling Bullet" type="Area2D" unique_id=803349958]
+z_index = 1
 script = ExtResource("1_ty7uw")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=199035633]

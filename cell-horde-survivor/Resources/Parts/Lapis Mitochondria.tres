@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Part" format=3 uid="uid://cjw0mjtlefgfp"]
+
+[ext_resource type="Script" uid="uid://ng8128phnq80" path="res://Resources/Parts/part_resource.gd" id="1_hhe2y"]
+[ext_resource type="Texture2D" uid="uid://dj0gdipkkiyjt" path="res://Pixel Sprites/Cell Parts/Lapis (4).png" id="2_h17pi"]
+
+[resource]
+script = ExtResource("1_hhe2y")
+name = "Lapis Mitochondria"
+desc = "Increase bullet speed by 200"
+style_key = "lapis"
+adjusts_stats = true
+set_num = 2
+part = "mitochondria"
+stat = "bullet_speed"
+modifier = 200.0
+sprite = ExtResource("2_h17pi")
+part_index = 3
+metadata/_custom_type_script = "uid://ng8128phnq80"

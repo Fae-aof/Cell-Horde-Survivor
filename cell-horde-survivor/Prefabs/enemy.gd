@@ -76,7 +76,7 @@ func die():
 		get_parent().add_child(heart)
 		heart.global_position = global_position
 		GameManager.heart_drop = 0
-	if GameManager.magnet_drop >= 5:
+	if GameManager.magnet_drop >= 60:
 		var magnet = magnet_scene.instantiate()
 		get_parent().add_child(magnet)
 		magnet.global_position = global_position

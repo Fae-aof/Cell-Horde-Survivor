@@ -10,19 +10,25 @@
 [ext_resource type="AudioStream" uid="uid://w2ksjvkffmi5" path="res://Audio/Level up Pickup (Rpg).wav" id="4_pbwc4"]
 [ext_resource type="Resource" uid="uid://bjkqfmybw0023" path="res://Resources/Attacks/bomb_attack.tres" id="4_yk6ju"]
 [ext_resource type="Script" uid="uid://ng8128phnq80" path="res://Resources/Parts/part_resource.gd" id="5_if7hk"]
+[ext_resource type="Resource" uid="uid://cs6v3a1ig3hen" path="res://Resources/Attacks/swinging_attack.tres" id="5_l23og"]
 [ext_resource type="Texture2D" uid="uid://c6ij5ps7pvj72" path="res://Pixel Sprites/Coin.png" id="5_vgq0q"]
 [ext_resource type="Resource" uid="uid://dhepy3xt3tcne" path="res://Resources/Parts/Gold Membrane.tres" id="6_57u15"]
+[ext_resource type="Resource" uid="uid://br611oq574kis" path="res://Resources/Attacks/Circling Attack.tres" id="6_j0vke"]
 [ext_resource type="PackedScene" uid="uid://c2fprv6omiehu" path="res://UI/part button.tscn" id="6_vgq0q"]
 [ext_resource type="Resource" uid="uid://pj6q6jy0uiuj" path="res://Resources/Parts/Ruby Cytoplasm.tres" id="7_8sevy"]
 [ext_resource type="Texture2D" uid="uid://ciq1x8n7oic1i" path="res://Pixel Sprites/Arrow.png" id="8_4jwkg"]
 [ext_resource type="Resource" uid="uid://nv7op5l7wn65" path="res://Resources/Parts/Gold Cytoplasm.tres" id="8_57u15"]
 [ext_resource type="Texture2D" uid="uid://b0n2nv34iykei" path="res://Pixel Sprites/ArrowR.png" id="9_82jif"]
+[ext_resource type="Resource" uid="uid://1c0163gf1qj5" path="res://Resources/Parts/Ruby Membrane.tres" id="11_r2em5"]
 [ext_resource type="Script" uid="uid://cnwht20fvrwqr" path="res://UI/Option.gd" id="12_5qmi6"]
+[ext_resource type="Resource" uid="uid://cjw0mjtlefgfp" path="res://Resources/Parts/Lapis Mitochondria.tres" id="12_j0vke"]
+[ext_resource type="Resource" uid="uid://cpy2fmck53q0q" path="res://Resources/Parts/Lapis Nucleus.tres" id="13_r2em5"]
 [ext_resource type="PackedScene" uid="uid://tlhwfn3a44a1" path="res://UI/Cell.tscn" id="13_yk6ju"]
 [ext_resource type="StyleBox" uid="uid://bvuls1n3ccvvg" path="res://Styleboxes/blue card stylebox.tres" id="15_od5ot"]
 [ext_resource type="PackedScene" uid="uid://cbqhusbga72s8" path="res://UI/attack button.tscn" id="16_pel3l"]
 [ext_resource type="Texture2D" uid="uid://duiqvy16s5dug" path="res://Pixel Sprites/Cell Parts/Ruby (1).png" id="21_8sevy"]
 [ext_resource type="Texture2D" uid="uid://kesr5mxuepnc" path="res://Pixel Sprites/Star.png" id="21_m3ely"]
+[ext_resource type="StyleBox" uid="uid://cad3qd0p8wtnm" path="res://Styleboxes/Gold Button.tres" id="28_qwyuy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57u15"]
 bg_color = Color(0.13725491, 0.13725491, 0.13725491, 0.72156864)
@@ -38,8 +44,8 @@ border_color = Color(0.038178664, 0.20383093, 0.06462723, 1)
 [node name="Upgrade" type="CanvasLayer" unique_id=1143983752]
 process_mode = 3
 script = ExtResource("1_aqegd")
-attack_options = Array[ExtResource("2_3devg")]([ExtResource("3_od5ot"), ExtResource("4_yk6ju")])
-part_options = Array[ExtResource("5_if7hk")]([ExtResource("6_57u15"), ExtResource("7_8sevy"), ExtResource("8_57u15")])
+attack_options = Array[ExtResource("2_3devg")]([ExtResource("3_od5ot"), ExtResource("4_yk6ju"), ExtResource("5_l23og"), ExtResource("6_j0vke")])
+part_options = Array[ExtResource("5_if7hk")]([ExtResource("6_57u15"), ExtResource("7_8sevy"), ExtResource("12_j0vke"), ExtResource("13_r2em5"), ExtResource("8_57u15"), ExtResource("11_r2em5")])
 
 [node name="Panel" type="Panel" parent="." unique_id=1844810197]
 anchors_preset = 15
@@ -109,26 +115,31 @@ grow_vertical = 2
 [node name="Lines" type="Node2D" parent="Container/Main Elements/Upgrades" unique_id=1577495484]
 
 [node name="Line" type="Sprite2D" parent="Container/Main Elements/Upgrades/Lines" unique_id=1172643270]
+modulate = Color(0, 0, 0, 1)
 position = Vector2(384, 237)
 scale = Vector2(2.3645833, 1)
 texture = ExtResource("3_82jif")
 
 [node name="Line2" type="Sprite2D" parent="Container/Main Elements/Upgrades/Lines" unique_id=1077949846]
+modulate = Color(0, 0, 0, 1)
 position = Vector2(840.25, 161)
 scale = Vector2(1.0260422, 1)
 texture = ExtResource("3_82jif")
 
 [node name="Line5" type="Sprite2D" parent="Container/Main Elements/Upgrades/Lines" unique_id=189983707]
+modulate = Color(0, 0, 0, 1)
 position = Vector2(397, 434)
 scale = Vector2(2.5260415, 1)
 texture = ExtResource("3_82jif")
 
 [node name="Line3" type="Sprite2D" parent="Container/Main Elements/Upgrades/Lines" unique_id=712810072]
+modulate = Color(0, 0, 0, 1)
 position = Vector2(822.00006, 296)
 scale = Vector2(1.4635413, 1)
 texture = ExtResource("3_82jif")
 
 [node name="Line4" type="Sprite2D" parent="Container/Main Elements/Upgrades/Lines" unique_id=1428946218]
+modulate = Color(0, 0, 0, 1)
 position = Vector2(801.25006, 483)
 scale = Vector2(1.911459, 1)
 texture = ExtResource("3_82jif")
@@ -196,26 +207,31 @@ grow_vertical = 2
 [node name="Lines" type="Node2D" parent="Container/Main Elements/Parts" unique_id=1025759292]
 
 [node name="Line" type="Sprite2D" parent="Container/Main Elements/Parts/Lines" unique_id=1165258421]
+modulate = Color(0, 0, 0, 1)
 position = Vector2(398.5, 221)
 scale = Vector2(2.3020835, 1)
 texture = ExtResource("3_82jif")
 
 [node name="Line2" type="Sprite2D" parent="Container/Main Elements/Parts/Lines" unique_id=267077937]
+modulate = Color(0, 0, 0, 1)
 position = Vector2(328.5, 332)
 scale = Vector2(0.84375006, 1)
 texture = ExtResource("3_82jif")
 
 [node name="Line5" type="Sprite2D" parent="Container/Main Elements/Parts/Lines" unique_id=143325731]
+modulate = Color(0, 0, 0, 1)
 position = Vector2(415, 450)
 scale = Vector2(2.604166, 1)
 texture = ExtResource("3_82jif")
 
 [node name="Line3" type="Sprite2D" parent="Container/Main Elements/Parts/Lines" unique_id=1577933888]
+modulate = Color(0, 0, 0, 1)
 position = Vector2(829.5, 280)
 scale = Vector2(1.5520833, 1)
 texture = ExtResource("3_82jif")
 
 [node name="Line4" type="Sprite2D" parent="Container/Main Elements/Parts/Lines" unique_id=1947895252]
+modulate = Color(0, 0, 0, 1)
 position = Vector2(817.5, 435)
 scale = Vector2(1.927084, 1)
 texture = ExtResource("3_82jif")
@@ -274,7 +290,7 @@ offset_left = 875.0
 offset_top = 37.0
 offset_right = 1130.0
 offset_bottom = 157.0
-cost = 30
+cost = 35
 part = "New Part"
 stat = "get a new cell part"
 
@@ -451,7 +467,7 @@ layout_mode = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
 theme_override_constants/line_spacing = 1
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 32
 text = "Name"
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -459,13 +475,13 @@ autowrap_mode = 2
 [node name="Desc" type="Label" parent="Container/Choices/Choice1/MarginContainer/VBoxContainer" unique_id=1757241021]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 21
 text = "Description:"
 horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Container/Choices/Choice1/MarginContainer/VBoxContainer" unique_id=1732297067]
-position = Vector2(140, 262)
+position = Vector2(140, 287.5)
 scale = Vector2(2.565, 2.565)
 texture = ExtResource("21_m3ely")
 
@@ -505,7 +521,7 @@ layout_mode = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
 theme_override_constants/line_spacing = 1
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 32
 text = "Name"
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -514,15 +530,26 @@ autowrap_mode = 2
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 21
 text = "Description:"
 horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Container/Choices/Choice2/MarginContainer/VBoxContainer" unique_id=1689718593]
-position = Vector2(142, 259)
+position = Vector2(142, 284.5)
 scale = Vector2(0.475, 0.475)
 texture = ExtResource("21_8sevy")
+
+[node name="Pass" type="Button" parent="Container/Choices" unique_id=678799577]
+layout_mode = 0
+offset_left = 406.0
+offset_top = 559.0
+offset_right = 757.0
+offset_bottom = 623.0
+theme_override_colors/font_color = Color(0.3464812, 0.19294643, 0.029046042, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = ExtResource("28_qwyuy")
+text = "Pass (refunds half gold)"
 
 [node name="Upgrade Sound" type="AudioStreamPlayer2D" parent="." unique_id=1229423110]
 stream = ExtResource("4_pbwc4")
@@ -533,5 +560,6 @@ volume_db = 2.0
 [connection signal="pressed" from="Container/Main Elements/Left" to="." method="_on_left_pressed"]
 [connection signal="pressed" from="Container/Choices/Choice1" to="." method="_on_choice_1_pressed"]
 [connection signal="pressed" from="Container/Choices/Choice2" to="." method="_on_choice_2_pressed"]
+[connection signal="pressed" from="Container/Choices/Pass" to="." method="_on_pass_pressed"]
 
 [editable path="Container/Main Elements/Parts/New Part"]

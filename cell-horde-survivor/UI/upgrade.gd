@@ -22,6 +22,7 @@ var button
 
 @onready var new_attack: Panel = $"Container/Main Elements/Attacks/New Attack"
 @onready var new_part: Panel = $"Container/Main Elements/Parts/New Part"
+@onready var pass_button: Button = $Container/Choices/Pass
 @onready var choices: Panel = $Container/Choices
 @export var attack_options : Array[Attack]
 @export var part_options : Array[Part]
@@ -52,6 +53,8 @@ func update_gold():
 	var upgrade_buttons = upgrade_button_parent.get_children()
 	for i in upgrade_buttons:
 		i.check()
+	new_attack.check()
+	new_part.check()
 
 func upgrade_pressed(upgrade : String, panel : Panel):
 	if can_buy(panel):
@@ -121,13 +124,17 @@ func buy_attack(upgrade : String, panel : Panel) -> void:
 func buy_part(upgrade : String, panel : Panel) -> void:
 	if can_buy(panel):
 		buying(part_options)
-		increase_cost(panel)
+		update_gold()
 
 func buying(options : Array):
 	continue_button.hide()
+	print("before")
+	print(part_options)
 	if options == attack_options:
+		pass_button.hide()
 		buying_which = 1
 	else:
+		pass_button.show()
 		buying_which = 2
 	if options.size() > 1:
 		choices.show()
@@ -196,4 +203,20 @@ func update_attack_boxes():
 		box.update_text()
 		box.disabled = false
 		index += 1
-		
+
+func _on_pass_pressed() -> void:
+	continue_button.show()
+	if buying_which == 1:
+		attack_options.append(option1)
+		attack_options.append(option2)
+		var refund = new_attack.cost/2
+		GameManager.gold += floori(refund)
+		update_gold()
+		choices.hide()
+	else: 
+		part_options.append(option1)
+		part_options.append(option2)
+		var refund = new_part.cost/2
+		GameManager.gold += floori(refund)
+		update_gold()
+		choices.hide()

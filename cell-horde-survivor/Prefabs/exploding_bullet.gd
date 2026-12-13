@@ -1,5 +1,7 @@
 extends Area2D
 
+var ruby_set = preload("res://Resources/Parts/Part Sets/Ruby Set.tres")
+
 @onready var explosion: Area2D = $Explosion
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
@@ -29,7 +31,13 @@ func _on_area_entered(area: Area2D) -> void:
 			await get_tree().create_timer(0.1).timeout
 			queue_free()
 		penetration -= 1
-
+	if ruby_set.part_array[1] == true:
+		if area.is_in_group("point"):
+			GameManager.gold_picked_up.emit(area.value)
+			GameManager.gold += area.value 
+			GameManager.score += area.value
+			area.queue_free()
+	
 func explode():
 	explosion.monitoring = true
 	

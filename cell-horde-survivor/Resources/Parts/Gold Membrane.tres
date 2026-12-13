@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_vg8bg")
 name = "Gold Membrane"
-desc = "have a 10% chance to double the value of a coin picked up"
+desc = "Have a 10% to double gold picked up"
 style_key = "gold"
 event_based = true
 modifier = 1.0
