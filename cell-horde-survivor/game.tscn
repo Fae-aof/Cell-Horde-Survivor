@@ -31,6 +31,7 @@
 [ext_resource type="Resource" uid="uid://dn80kfo3jhx2o" path="res://Resources/Parts/Part Sets/Lapis Set.tres" id="22_x5p1p"]
 [ext_resource type="Resource" uid="uid://cfvmvxhasfiqo" path="res://Resources/Parts/Part Sets/Jade Set.tres" id="23_f1jbl"]
 [ext_resource type="Resource" uid="uid://b1on2tiwu0dqf" path="res://Resources/Attacks/poison.tres" id="23_xex6t"]
+[ext_resource type="Resource" uid="uid://dqsjc43nyc5hj" path="res://Resources/Attacks/slowness.tres" id="25_dhpj7"]
 
 [node name="Game" type="Node2D" unique_id=733820128]
 y_sort_enabled = true
@@ -115,7 +116,7 @@ position = Vector2(1368, 159)
 
 [node name="Upgrade" parent="." unique_id=1143983752 instance=ExtResource("5_7jktm")]
 visible = false
-attack_options = Array[ExtResource("18_36jdj")]([ExtResource("19_xfvwf"), ExtResource("20_dhpj7"), ExtResource("21_7knny"), ExtResource("22_082n1"), ExtResource("23_xex6t")])
+attack_options = Array[ExtResource("18_36jdj")]([ExtResource("19_xfvwf"), ExtResource("20_dhpj7"), ExtResource("21_7knny"), ExtResource("22_082n1"), ExtResource("23_xex6t"), ExtResource("25_dhpj7")])
 
 [node name="Part Manager" type="Node2D" parent="." unique_id=993485657]
 position = Vector2(640, 360)

@@ -7,8 +7,9 @@ func _process(delta: float) -> void:
 	lifespan -= delta
 	if lifespan <= 0:
 		for i in enemies_in_range:
-			i.modulate = Color("ffffff")
-			i.poisoned = false
+			if is_instance_valid(i):
+				i.modulate = Color("ffffff")
+				i.poisoned = false
 		queue_free()
 
 func _on_area_entered(area: Area2D) -> void:
