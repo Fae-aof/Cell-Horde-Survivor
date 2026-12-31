@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ba5v73xsxqgu7"]
+
+[ext_resource type="Texture2D" uid="uid://o2om8yggscap" path="res://Pixel Sprites/Red circle.png" id="1_0dvn8"]
+[ext_resource type="Script" uid="uid://dq8eub3w1n8j" path="res://Prefabs/Bullets/ground_effect.gd" id="1_sdat6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1vivr"]
+radius = 98.4124
+
+[node name="Ground Effect" type="Area2D" unique_id=246609386]
+script = ExtResource("1_sdat6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=950966130]
+modulate = Color(0, 1, 0.5686275, 0.6431373)
+scale = Vector2(3.511, 3.511)
+texture = ExtResource("1_0dvn8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=897613373]
+shape = SubResource("CircleShape2D_1vivr")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

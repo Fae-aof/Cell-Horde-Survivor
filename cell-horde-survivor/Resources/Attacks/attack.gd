@@ -6,6 +6,7 @@ class_name Attack
 @export var desc : String
 @export var auto_aim : bool
 @export var circling : bool
+@export var ground : bool
 @export var scene : PackedScene
 @export var cooldown : float
 @export var sprite : Texture

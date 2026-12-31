@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://34wv82eni2en" path="res://Main UI.tscn" id="1_feb5d"]
 [ext_resource type="Script" uid="uid://bucwpodkg7wkv" path="res://Resources/Waves/waves.gd" id="2_vef74"]
 [ext_resource type="Resource" uid="uid://co70b2hnn68b2" path="res://Resources/Waves/Wave 1.tres" id="3_hve3p"]
+[ext_resource type="Resource" uid="uid://lx5m603kqcbf" path="res://Resources/Waves/Testing Wave.tres" id="3_xfvwf"]
 [ext_resource type="PackedScene" uid="uid://bx7jvy6gcgv1t" path="res://Prefabs/spawner.tscn" id="4_fc0e3"]
 [ext_resource type="Resource" uid="uid://5xbrqkbxwgwx" path="res://Resources/Waves/Wave 2.tres" id="4_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://df7iak7vd4wuu" path="res://UI/upgrade.tscn" id="5_7jktm"]
@@ -21,14 +22,20 @@
 [ext_resource type="Script" uid="uid://dytdmavpg10m1" path="res://part_manager.gd" id="15_7sc4i"]
 [ext_resource type="Script" uid="uid://7blsvit83ibt" path="res://Resources/Parts/Part Sets/set resource.gd" id="16_rvswv"]
 [ext_resource type="Resource" uid="uid://c0kta8i2jrrdm" path="res://Resources/Parts/Part Sets/Gold Set.tres" id="17_boyg6"]
+[ext_resource type="Script" uid="uid://deuqt6ssfnuqk" path="res://Resources/Attacks/attack.gd" id="18_36jdj"]
 [ext_resource type="Resource" uid="uid://ci2cx3sndlmi0" path="res://Resources/Parts/Part Sets/Ruby Set.tres" id="18_e36ub"]
+[ext_resource type="Resource" uid="uid://c1gm783cwlyah" path="res://Resources/Attacks/aiming_bullet.tres" id="19_xfvwf"]
+[ext_resource type="Resource" uid="uid://bjkqfmybw0023" path="res://Resources/Attacks/bomb_attack.tres" id="20_dhpj7"]
+[ext_resource type="Resource" uid="uid://cs6v3a1ig3hen" path="res://Resources/Attacks/swinging_attack.tres" id="21_7knny"]
+[ext_resource type="Resource" uid="uid://br611oq574kis" path="res://Resources/Attacks/Circling Attack.tres" id="22_082n1"]
 [ext_resource type="Resource" uid="uid://dn80kfo3jhx2o" path="res://Resources/Parts/Part Sets/Lapis Set.tres" id="22_x5p1p"]
 [ext_resource type="Resource" uid="uid://cfvmvxhasfiqo" path="res://Resources/Parts/Part Sets/Jade Set.tres" id="23_f1jbl"]
+[ext_resource type="Resource" uid="uid://b1on2tiwu0dqf" path="res://Resources/Attacks/poison.tres" id="23_xex6t"]
 
 [node name="Game" type="Node2D" unique_id=733820128]
 y_sort_enabled = true
 script = ExtResource("1_7jktm")
-wave_list = Array[ExtResource("2_vef74")]([ExtResource("3_hve3p"), ExtResource("4_mfdv2"), ExtResource("5_iotsf"), ExtResource("6_215e1"), ExtResource("7_7sc4i"), ExtResource("8_hb5m1"), ExtResource("9_qhcbd"), ExtResource("10_f1jbl")])
+wave_list = Array[ExtResource("2_vef74")]([ExtResource("3_xfvwf"), ExtResource("3_hve3p"), ExtResource("4_mfdv2"), ExtResource("5_iotsf"), ExtResource("6_215e1"), ExtResource("7_7sc4i"), ExtResource("8_hb5m1"), ExtResource("9_qhcbd"), ExtResource("10_f1jbl")])
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=2080917731]
 z_index = -2
@@ -108,6 +115,7 @@ position = Vector2(1368, 159)
 
 [node name="Upgrade" parent="." unique_id=1143983752 instance=ExtResource("5_7jktm")]
 visible = false
+attack_options = Array[ExtResource("18_36jdj")]([ExtResource("19_xfvwf"), ExtResource("20_dhpj7"), ExtResource("21_7knny"), ExtResource("22_082n1"), ExtResource("23_xex6t")])
 
 [node name="Part Manager" type="Node2D" parent="." unique_id=993485657]
 position = Vector2(640, 360)

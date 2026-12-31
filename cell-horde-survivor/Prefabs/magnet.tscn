@@ -7,6 +7,7 @@
 radius = 22.0
 
 [node name="Heart" type="Area2D" unique_id=1396645679 groups=["magnet"]]
+z_index = 2
 script = ExtResource("1_pbot3")
 value = 6
 

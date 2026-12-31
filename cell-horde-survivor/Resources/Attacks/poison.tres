@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Attack" format=3 uid="uid://b1on2tiwu0dqf"]
+
+[ext_resource type="PackedScene" uid="uid://ba5v73xsxqgu7" path="res://Prefabs/Bullets/ground_effect.tscn" id="1_c7at7"]
+[ext_resource type="Script" uid="uid://deuqt6ssfnuqk" path="res://Resources/Attacks/attack.gd" id="2_smeop"]
+
+[resource]
+script = ExtResource("2_smeop")
+name = "Poison"
+desc = "Creates a pool of poison that damages enemies"
+ground = true
+scene = ExtResource("1_c7at7")
+cooldown = 3.0
+metadata/_custom_type_script = "uid://deuqt6ssfnuqk"

@@ -19,9 +19,12 @@ var attacking = false
 @export var attack_cooldown = 1.2
 var timer
 
+var poisoned = false
+
 func _ready() -> void:
 	player = get_tree().get_nodes_in_group("player")
 	player_pos = player[0].global_position
+	z_index = 2
 	
 func _process(delta: float) -> void:
 	player_pos = player[0].global_position
@@ -56,7 +59,7 @@ func attack():
 	GameManager.lose_health(attack_damage)
 	timer = 0
 	
-func take_damage(damage : int):
+func take_damage(damage : float):
 	var hit_play = hit_sound.instantiate()
 	get_parent().add_child(hit_play)
 	health -= damage
@@ -69,6 +72,8 @@ func take_damage(damage : int):
 		tweenB.tween_property(sprite, "modulate:a", 0.2, 0.1)
 		await get_tree().create_timer(0.1).timeout
 		queue_free()
+	elif !poisoned:
+		colour_flash("ff6d61")
 
 func die():
 	var point = point_scene.instantiate()
@@ -87,3 +92,16 @@ func die():
 		get_parent().add_child(magnet)
 		magnet.global_position = global_position
 		GameManager.magnet_drop = 0
+
+func poison(time : float):
+	await get_tree().create_timer(time).timeout
+	if poisoned:
+		take_damage(0.5)
+		colour_flash("00f100")
+		poison(time)
+
+func colour_flash(colour : String):
+	var og_colour = modulate.to_html()
+	modulate = Color(colour)
+	await get_tree().create_timer(0.15).timeout
+	modulate = Color(og_colour)

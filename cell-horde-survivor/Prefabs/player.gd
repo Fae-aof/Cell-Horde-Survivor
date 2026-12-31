@@ -7,11 +7,12 @@ extends CharacterBody2D
 #stats
 @onready var stats = preload("res://Resources/Stats/player_stats.tres")
 @onready var lapis_set = preload("res://Resources/Parts/Part Sets/Lapis Set.tres")
-@onready var bullet = preload("res://Prefabs/bullet.tscn")
+@onready var bullet = preload("res://Prefabs/Bullets/bullet.tscn")
 
 
 #attack management
 @export var attack_list : Array[Attack]
+@onready var ground_markers: Marker2D = $"Ground Markers"
 
 @onready var pick_up_sound: AudioStreamPlayer2D = $"Pick Up Sound"
 @onready var hurt_sound: AudioStreamPlayer2D = $"Hurt Sound"
@@ -35,12 +36,12 @@ func _ready() -> void:
 func get_input():
 	input_direction = Input.get_vector("left", "right", "up", "down")
 	velocity = input_direction * stats.stats_dict["move_speed"]
-	if input_direction != Vector2(0, 0):
-		shoot_direction = input_direction
-	var target_angle = shoot_direction.angle()
-	var shortest_path = arrow.rotation + angle_difference(arrow.rotation, target_angle)
-	var tween = create_tween()
-	tween.tween_property(arrow, "rotation", shortest_path, 0.1)
+	#if input_direction != Vector2(0, 0):
+		#shoot_direction = input_direction
+	#var target_angle = shoot_direction.angle()
+	#var shortest_path = arrow.rotation + angle_difference(arrow.rotation, target_angle)
+	#var tween = create_tween()
+	#tween.tween_property(arrow, "rotation", shortest_path, 0.1)
 	if velocity.x > 0:
 		sprite.flip_h = false
 	elif velocity.x < 0:
@@ -62,6 +63,11 @@ func shoot(attack : Attack):
 				add_child(bullet)
 				bullet.global_position = global_position
 		pass
+	elif attack.ground:
+		var bullet = attack.scene.instantiate()
+		var attack_pos = Vector2(randf_range(-ground_markers.position.x, ground_markers.position.x), randf_range(-ground_markers.position.y, ground_markers.position.y))
+		bullet.global_position = to_global(attack_pos)
+		get_parent().add_child(bullet)
 	elif !attack.auto_aim:
 		var bullet = attack.scene.instantiate()
 		bullet.global_position = global_position
@@ -111,6 +117,8 @@ func get_nearest_enemy():
 func _physics_process(delta: float) -> void:
 	get_input()
 	move_and_slide()
+	arrow.look_at(get_global_mouse_position())
+	shoot_direction = (get_global_mouse_position() - global_position).normalized()
 	health_bar.max_value = GameManager.max_health
 	health_bar.value = GameManager.health
 	for i in timers.size():

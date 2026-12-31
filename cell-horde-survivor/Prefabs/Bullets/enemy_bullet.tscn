@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bufpjukas51jk"]
 
-[ext_resource type="Script" uid="uid://b54dlxqb2spfe" path="res://Prefabs/enemy_bullet.gd" id="1_8jqip"]
+[ext_resource type="Script" uid="uid://b54dlxqb2spfe" path="res://Prefabs/Bullets/enemy_bullet.gd" id="1_8jqip"]
 [ext_resource type="Texture2D" uid="uid://byh4hhiuhckkl" path="res://Pixel Sprites/Bullets/Bullet enemy.png" id="2_ycfru"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1vivr"]

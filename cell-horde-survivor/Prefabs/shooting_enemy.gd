@@ -7,7 +7,7 @@ extends Area2D
 @onready var heart_scene = preload("res://Prefabs/heart.tscn")
 @onready var magnet_scene = preload("res://Prefabs/magnet.tscn")
 
-@onready var enemy_bullet = preload("res://Prefabs/enemy_bullet.tscn")
+@onready var enemy_bullet = preload("res://Prefabs/Bullets/enemy_bullet.tscn")
 
 @export var health = 2
 @export var value = 3

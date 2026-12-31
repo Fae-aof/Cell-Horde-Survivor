@@ -7,6 +7,7 @@
 radius = 22.0
 
 [node name="Heart" type="Area2D" unique_id=1396645679 groups=["heart"]]
+z_index = 2
 script = ExtResource("1_3t8l8")
 value = 6
 
