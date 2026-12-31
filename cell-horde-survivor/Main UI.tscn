@@ -37,7 +37,7 @@ process_mode = 3
 script = ExtResource("1_g36w7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1582226380]
-position = Vector2(57, 46)
+position = Vector2(57, 72)
 texture = ExtResource("2_qo2sg")
 
 [node name="Gold label" type="Label" parent="." unique_id=1593471253]
@@ -45,9 +45,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -536.0
-offset_top = 14.0
+offset_top = 40.0
 offset_right = -328.0
-offset_bottom = 81.0
+offset_bottom = 107.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
@@ -58,9 +58,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = 329.0
-offset_top = 14.0
+offset_top = 40.0
 offset_right = 537.0
-offset_bottom = 81.0
+offset_bottom = 107.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
@@ -72,24 +72,27 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -103.0
-offset_top = 14.0
+offset_top = 40.0
 offset_right = 105.0
-offset_bottom = 81.0
+offset_bottom = 107.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 48
 text = "Wave"
 horizontal_alignment = 1
 
-[node name="Score Bar" type="ProgressBar" parent="." unique_id=1009965452]
-visible = false
-offset_left = 101.0
-offset_top = 16.0
-offset_right = 1143.0
-offset_bottom = 55.0
+[node name="Wave Bar" type="ProgressBar" parent="." unique_id=1009965452]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -521.0
+offset_top = 9.0
+offset_right = 521.0
+offset_bottom = 34.0
+grow_horizontal = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_jswhp")
 theme_override_styles/fill = SubResource("StyleBoxFlat_qsyfl")
-step = 1.0
+step = 0.0
 show_percentage = false
 
 [node name="Pause" type="Button" parent="." unique_id=2074319142]

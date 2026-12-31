@@ -6,8 +6,8 @@ extends Node2D
 
 @export var wave_list : Array[Wave]
 var spawners
-var cooldown = 2
-var cooldown_value = 2
+var timer = 0
+var cooldown
 var enemy_list = []
 var enemy_index = 0
 
@@ -30,13 +30,16 @@ func _ready() -> void:
 		main_ui.update_wave(wave.number)
 		GameManager.wave = wave.number
 		milestone = wave.milestone
-		cooldown_value = wave.cooldown
+		cooldown = wave.cooldown
 		enemy_list = wave.enemies
+		main_ui.wave_bar.value = 0
+		main_ui.wave_bar.max_value = wave.milestone * wave.cooldown
 	spawners = parent_spawner.get_children()
 	
 func _process(delta: float) -> void:
-	cooldown -= delta
-	if cooldown <= 0:
+	timer += delta
+	if timer >= cooldown:
+		timer = 0
 		spawn_enemy()
 	#if GameManager.gold >= GameManager.score_milestone:
 		#main_ui.update_text()
@@ -50,7 +53,6 @@ func spawn_enemy():
 	if enemy_index >= enemy_list.size():
 		enemy_index = 0
 	spawners[number].spawn_enemy(enemy_scene)
-	cooldown = cooldown_value
 	enemy_count += 1
 	if !endless and enemy_count >= milestone:
 		update()
@@ -63,8 +65,10 @@ func update():
 		main_ui.update_wave(wave.number)
 		GameManager.wave = wave.number
 		milestone = wave.milestone
-		cooldown_value = wave.cooldown
+		cooldown = wave.cooldown
 		enemy_list = wave.enemies
+		main_ui.wave_bar.value = 0
+		main_ui.wave_bar.max_value = wave.milestone * wave.cooldown
 	else:
 		endless = true
 		main_ui.update_wave(-1)

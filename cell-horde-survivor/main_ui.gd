@@ -5,7 +5,7 @@ extends CanvasLayer
 @onready var gold_label: Label = $"Gold label"
 @onready var score_label: Label = $"Score label"
 @onready var wave_label: Label = $"Wave label"
-@onready var score_bar: ProgressBar = $"Score Bar"
+@onready var wave_bar: ProgressBar = $"Wave Bar"
 
 @onready var upgrade: CanvasLayer = $"../Upgrade"
 
@@ -20,18 +20,19 @@ func _process(delta: float) -> void:
 		lose_panel.show()
 		GameManager.update_highest_wave()
 		get_tree().paused = true
+	if !get_tree().paused:
+		wave_bar.value += delta
 
 func update_text():
 	gold_label.text = "Gold: " + str(roundi(GameManager.gold))
 	score_label.text = "Score: " + str(roundi(GameManager.score))
-	#score_bar.max_value = GameManager.score_milestone
-	#score_bar.value = GameManager.score
 	
 func update_wave(wave_num : int):
 	if wave_num == -1:
 		wave_label.text = "Endless Mode"
 	else:
 		wave_label.text = "Wave: " + str(wave_num)
+
 
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false

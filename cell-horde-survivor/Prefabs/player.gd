@@ -24,7 +24,11 @@ var input_direction
 var shoot_direction = Vector2(1, 0)
 var timers = []
 
+#cheats
+@export var invincible = false
+
 func _ready() -> void:
+	GameManager.player = self
 	update_attack_timers()
 	
 	
@@ -139,7 +143,6 @@ func _on_pick_up_area_entered(area: Area2D) -> void:
 			var pick_ups = get_tree().get_nodes_in_group(i)
 			for h in pick_ups:
 				h.attracted = true
-			
 
 func upgrade_pick_up():
 	stats.stats_dict["pick_up_range"] += 0.35
@@ -148,3 +151,8 @@ func upgrade_pick_up():
 func update_attack_timers():
 	timers.resize(attack_list.size())
 	timers.fill(0.0)
+
+func lost_health():
+	modulate = Color("ff6d61")
+	await get_tree().create_timer(0.15).timeout
+	modulate = Color("ffffff")

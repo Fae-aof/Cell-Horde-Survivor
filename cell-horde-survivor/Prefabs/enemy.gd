@@ -62,6 +62,12 @@ func take_damage(damage : int):
 	health -= damage
 	if health <= 0:
 		call_deferred("die")
+		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		var tweenA = create_tween()
+		tweenA.tween_property(sprite, "scale", Vector2(1.25, 1.25), 0.1)
+		var tweenB = create_tween()
+		tweenB.tween_property(sprite, "modulate:a", 0.2, 0.1)
+		await get_tree().create_timer(0.1).timeout
 		queue_free()
 
 func die():

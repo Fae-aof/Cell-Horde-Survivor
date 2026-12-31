@@ -28,6 +28,7 @@ border_color = Color(0, 0, 0, 1)
 motion_mode = 1
 script = ExtResource("1_4flbx")
 attack_list = Array[ExtResource("2_2nftw")]([ExtResource("3_knrd4")])
+invincible = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=182458729]
 texture = ExtResource("2_onrkg")

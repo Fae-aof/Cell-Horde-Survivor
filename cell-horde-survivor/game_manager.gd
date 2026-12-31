@@ -1,5 +1,7 @@
 extends Node
 
+var player
+
 var jade_set = preload("res://Resources/Parts/Part Sets/Jade Set.tres")
 var stats = preload("res://Resources/Stats/player_stats.tres")
 
@@ -24,6 +26,10 @@ var jade_mito = false
 var jade_golgi = false
 
 func lose_health(damage : int):
+	if player.invincible:
+		return
+	if player != null:
+		player.lost_health()
 	health -= damage
 	var health_percent = health/max_health
 	if jade_set.part_array[3] and health_percent < 0.25 and !jade_mito:
