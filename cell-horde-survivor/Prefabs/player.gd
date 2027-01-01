@@ -64,10 +64,11 @@ func shoot(attack : Attack):
 				bullet.global_position = global_position
 		pass
 	elif attack.ground:
-		var bullet = attack.scene.instantiate()
-		var attack_pos = Vector2(randf_range(-ground_markers.position.x, ground_markers.position.x), randf_range(-ground_markers.position.y, ground_markers.position.y))
-		bullet.global_position = to_global(attack_pos)
-		get_parent().add_child(bullet)
+		for i in attack.count:
+			var bullet = attack.scene.instantiate()
+			var attack_pos = Vector2(randf_range(-ground_markers.position.x, ground_markers.position.x), randf_range(-ground_markers.position.y, ground_markers.position.y))
+			bullet.global_position = to_global(attack_pos)
+			get_parent().add_child(bullet)
 	elif !attack.auto_aim:
 		var bullet = attack.scene.instantiate()
 		bullet.global_position = global_position

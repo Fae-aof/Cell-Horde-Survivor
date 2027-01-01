@@ -1,21 +1,18 @@
 [gd_scene format=3 uid="uid://c5qeha5j86f6h"]
 
 [ext_resource type="Script" uid="uid://bnwqsdc8dyjw8" path="res://Prefabs/Bullets/ground_slowness.gd" id="1_mx1qs"]
-[ext_resource type="Texture2D" uid="uid://o2om8yggscap" path="res://Pixel Sprites/Red circle.png" id="2_dkulc"]
+[ext_resource type="Texture2D" uid="uid://celkl6bt67da4" path="res://Pixel Sprites/slowness puddle.png" id="2_mx1qs"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1vivr"]
-radius = 98.4124
+radius = 123.911255
 
 [node name="Ground Effect" type="Area2D" unique_id=246609386]
 script = ExtResource("1_mx1qs")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=950966130]
-modulate = Color(0, 0.95941156, 0.9798606, 0.6431373)
-scale = Vector2(3.511, 3.511)
-texture = ExtResource("2_dkulc")
+texture = ExtResource("2_mx1qs")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=897613373]
-visible = false
 shape = SubResource("CircleShape2D_1vivr")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

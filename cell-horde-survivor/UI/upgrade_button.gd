@@ -21,7 +21,6 @@ signal upgrade_signal
 
 func _ready() -> void:
 	if cost_array != null:
-		print(cost_array.costs)
 		numbers = cost_array.costs
 		cost = numbers.pop_front()
 	part_label.text = part
