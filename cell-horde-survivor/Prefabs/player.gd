@@ -3,6 +3,7 @@ extends CharacterBody2D
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var collision: CollisionShape2D = $"Pick Up/CollisionShape2D"
 @onready var health_bar: ProgressBar = $"Health Bar"
+@onready var shadow: Sprite2D = $Shadow
 
 #stats
 @onready var stats = preload("res://Resources/Stats/player_stats.tres")
@@ -35,17 +36,22 @@ func _ready() -> void:
 	
 func get_input():
 	input_direction = Input.get_vector("left", "right", "up", "down")
+	var dir = Input.get_vector("left_aim", "right_aim", "up_aim", "down_aim")
+	if dir != Vector2(0, 0):
+		shoot_direction = dir
 	velocity = input_direction * stats.stats_dict["move_speed"]
 	#if input_direction != Vector2(0, 0):
 		#shoot_direction = input_direction
-	#var target_angle = shoot_direction.angle()
-	#var shortest_path = arrow.rotation + angle_difference(arrow.rotation, target_angle)
-	#var tween = create_tween()
-	#tween.tween_property(arrow, "rotation", shortest_path, 0.1)
+	var target_angle = shoot_direction.angle()
+	var shortest_path = arrow.rotation + angle_difference(arrow.rotation, target_angle)
+	var tween = create_tween()
+	tween.tween_property(arrow, "rotation", shortest_path, 0.1)
 	if velocity.x > 0:
 		sprite.flip_h = false
+		shadow.flip_h = false
 	elif velocity.x < 0:
 		sprite.flip_h = true
+		shadow.flip_h = true
 
 func shoot(attack : Attack):	
 	if attack.circling:
@@ -118,8 +124,8 @@ func get_nearest_enemy():
 func _physics_process(delta: float) -> void:
 	get_input()
 	move_and_slide()
-	arrow.look_at(get_global_mouse_position())
-	shoot_direction = (get_global_mouse_position() - global_position).normalized()
+	#arrow.look_at(get_global_mouse_position())
+	#shoot_direction = (get_global_mouse_position() - global_position).normalized()
 	health_bar.max_value = GameManager.max_health
 	health_bar.value = GameManager.health
 	for i in timers.size():

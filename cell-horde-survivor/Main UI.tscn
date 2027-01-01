@@ -95,6 +95,41 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_qsyfl")
 step = 0.0
 show_percentage = false
 
+[node name="Move Joystick" type="VirtualJoystick" parent="." unique_id=1684535042]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -461.0
+offset_right = 545.0
+grow_vertical = 0
+joystick_mode = 1
+joystick_size = 146.0
+tip_size = 78.0
+deadzone_ratio = 0.3
+action_left = &"left"
+action_right = &"right"
+action_up = &"up"
+action_down = &"down"
+visibility_mode = 1
+
+[node name="Aim Joystick" type="VirtualJoystick" parent="." unique_id=1850837799]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 802.0
+offset_top = -456.0
+offset_right = 1288.0
+offset_bottom = 4.0
+grow_vertical = 0
+joystick_size = 146.0
+tip_size = 78.0
+deadzone_ratio = 0.3
+action_left = &"left_aim"
+action_right = &"right_aim"
+action_up = &"up_aim"
+action_down = &"down_aim"
+visibility_mode = 1
+
 [node name="Pause" type="Button" parent="." unique_id=2074319142]
 anchors_preset = 1
 anchor_left = 1.0

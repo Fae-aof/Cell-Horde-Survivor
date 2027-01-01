@@ -3,6 +3,7 @@ extends Area2D
 @onready var hit_sound = preload("res://Audio/hit_sound.tscn")
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var shadow: Sprite2D = $Shadow
 @onready var point_scene = preload("res://Prefabs/point.tscn")
 @onready var heart_scene = preload("res://Prefabs/heart.tscn")
 @onready var magnet_scene = preload("res://Prefabs/magnet.tscn")
@@ -24,7 +25,8 @@ var poisoned = false
 func _ready() -> void:
 	player = get_tree().get_nodes_in_group("player")
 	player_pos = player[0].global_position
-	z_index = 2
+	sprite.z_index = 3
+	shadow.z_index = 1
 	
 func _process(delta: float) -> void:
 	player_pos = player[0].global_position
@@ -33,8 +35,10 @@ func _process(delta: float) -> void:
 	
 	if target_pos.x > 0:
 		sprite.flip_h = false
+		shadow.flip_h = false
 	elif target_pos.x < 0:
 		sprite.flip_h = true
+		shadow.flip_h = true
 
 	#Attacking
 	if attacking:

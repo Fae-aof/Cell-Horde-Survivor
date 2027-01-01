@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b4cw21jp0wpl0"
-path="res://.godot/imported/Dark red slime.png-16c2de2ba4e377c2c8198f93360d0cda.ctex"
+path="res://.godot/imported/Dark red slime.png-caa208a2a0c9d26e9291446e80141528.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Pixel Sprites/Dark red slime.png"
-dest_files=["res://.godot/imported/Dark red slime.png-16c2de2ba4e377c2c8198f93360d0cda.ctex"]
+source_file="res://Pixel Sprites/Slimes/Dark red slime.png"
+dest_files=["res://.godot/imported/Dark red slime.png-caa208a2a0c9d26e9291446e80141528.ctex"]
 
 [params]
 

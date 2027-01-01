@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://pxhsadrun8ow"
-path="res://.godot/imported/Player Slime.png-0a617668a4b6b826e5c7e0d95af0fdce.ctex"
+uid="uid://dbkot1j1rikdd"
+path="res://.godot/imported/Blue Slime.png-daf1c16c6c8d13bff2d360b7e5852265.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Pixel Sprites/Slimes/Player Slime.png"
-dest_files=["res://.godot/imported/Player Slime.png-0a617668a4b6b826e5c7e0d95af0fdce.ctex"]
+source_file="res://Pixel Sprites/Slimes/Blue Slime.png"
+dest_files=["res://.godot/imported/Blue Slime.png-daf1c16c6c8d13bff2d360b7e5852265.ctex"]
 
 [params]
 

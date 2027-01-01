@@ -1,5 +1,13 @@
 extends Node
 
+#layer notes:
+# 0 - ground effects
+# 1 - shadows
+# 2 - coins/items
+# 3 - enemies
+# 4 - player
+
+
 var player
 
 var jade_set = preload("res://Resources/Parts/Part Sets/Jade Set.tres")
