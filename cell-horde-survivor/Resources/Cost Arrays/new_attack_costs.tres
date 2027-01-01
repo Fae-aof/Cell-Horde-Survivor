@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Cost_Array" format=3 uid="uid://bq6bxb1011a57"]
+
+[ext_resource type="Script" uid="uid://4mgc1xcxqqqq" path="res://Resources/Cost Arrays/cost_array_res.gd" id="1_mdyql"]
+
+[resource]
+script = ExtResource("1_mdyql")
+costs = Array[int]([10, 20, 35, 55])
+metadata/_custom_type_script = "uid://4mgc1xcxqqqq"

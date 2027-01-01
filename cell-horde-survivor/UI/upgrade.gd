@@ -91,8 +91,7 @@ func can_buy(selection : Panel):
 
 func increase_cost(selection : Panel):
 	update_gold()
-	selection.cost += 0.2 * selection.cost
-	selection.update_text()
+	selection.increase_cost()
 
 func _on_continue_pressed() -> void:
 	continue_game()

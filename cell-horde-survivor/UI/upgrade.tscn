@@ -30,7 +30,13 @@
 [ext_resource type="PackedScene" uid="uid://cbqhusbga72s8" path="res://UI/attack button.tscn" id="16_pel3l"]
 [ext_resource type="Texture2D" uid="uid://duiqvy16s5dug" path="res://Pixel Sprites/Cell Parts/Ruby (1).png" id="21_8sevy"]
 [ext_resource type="Texture2D" uid="uid://kesr5mxuepnc" path="res://Pixel Sprites/Bullets/Star.png" id="21_m3ely"]
+[ext_resource type="Resource" uid="uid://cmdje7h6yguv4" path="res://Resources/Cost Arrays/speed_costs.tres" id="22_bwcwa"]
+[ext_resource type="Resource" uid="uid://bx1ppihjvv7fp" path="res://Resources/Cost Arrays/damage_costs.tres" id="23_o1006"]
+[ext_resource type="Resource" uid="uid://b21xxpjrijkan" path="res://Resources/Cost Arrays/attack speed_costs.tres" id="24_tku3w"]
+[ext_resource type="Resource" uid="uid://dtbkdsip7ct7q" path="res://Resources/Cost Arrays/health_costs.tres" id="25_anlcb"]
+[ext_resource type="Resource" uid="uid://bq6ejon48ilo6" path="res://Resources/Cost Arrays/pick_up_costs.tres" id="26_n567q"]
 [ext_resource type="StyleBox" uid="uid://cad3qd0p8wtnm" path="res://Styleboxes/Gold Button.tres" id="28_qwyuy"]
+[ext_resource type="Resource" uid="uid://bq6bxb1011a57" path="res://Resources/Cost Arrays/new_attack_costs.tres" id="30_tku3w"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57u15"]
 bg_color = Color(0.13725491, 0.13725491, 0.13725491, 0.72156864)
@@ -157,7 +163,7 @@ offset_left = 75.0
 offset_top = 145.0
 offset_right = 305.0
 offset_bottom = 300.0
-cost = 7
+cost_array = ExtResource("22_bwcwa")
 part = "Mitochondria"
 stat = "increases speed"
 signal_var = "speed"
@@ -167,7 +173,7 @@ offset_left = 75.0
 offset_top = 383.0
 offset_right = 305.0
 offset_bottom = 538.0
-cost = 10
+cost_array = ExtResource("23_o1006")
 part = "Golgi Body"
 stat = "Increases Damage"
 signal_var = "damage"
@@ -177,7 +183,7 @@ offset_left = 885.0
 offset_top = 245.0
 offset_right = 1115.0
 offset_bottom = 400.0
-cost = 5
+cost_array = ExtResource("24_tku3w")
 part = "Nucleus"
 stat = "increases attack speed"
 signal_var = "cooldown"
@@ -187,7 +193,7 @@ offset_left = 885.0
 offset_top = 437.0
 offset_right = 1115.0
 offset_bottom = 592.0
-cost = 9
+cost_array = ExtResource("25_anlcb")
 part = "Cytoplasm"
 stat = "increases max health"
 signal_var = "health"
@@ -197,7 +203,7 @@ offset_left = 885.0
 offset_top = 66.0
 offset_right = 1115.0
 offset_bottom = 221.0
-cost = 8
+cost_array = ExtResource("26_n567q")
 part = "Membrane"
 stat = "increases pick up range"
 signal_var = "pick up"
@@ -296,9 +302,9 @@ offset_left = 875.0
 offset_top = 37.0
 offset_right = 1130.0
 offset_bottom = 157.0
-cost = 35
 part = "New Part"
 stat = "get a new cell part"
+cost = 30
 
 [node name="Attacks" type="Control" parent="Container/Main Elements" unique_id=1227608133]
 visible = false
@@ -396,7 +402,7 @@ offset_left = 873.0
 offset_top = 54.0
 offset_right = 1128.0
 offset_bottom = 174.0
-cost = 25
+cost_array = ExtResource("30_tku3w")
 part = "Ribosomes"
 stat = "get a new attack"
 
