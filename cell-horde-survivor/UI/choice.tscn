@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dli3uk8xtbpvq"]
+
+[ext_resource type="StyleBox" uid="uid://bvuls1n3ccvvg" path="res://Styleboxes/blue card stylebox.tres" id="1_bvpxc"]
+[ext_resource type="Script" uid="uid://cnwht20fvrwqr" path="res://UI/Option.gd" id="2_54hth"]
+[ext_resource type="Texture2D" uid="uid://kesr5mxuepnc" path="res://Pixel Sprites/Bullets/Star.png" id="3_ejxot"]
+
+[node name="Choice1" type="Button" unique_id=370134715]
+custom_minimum_size = Vector2(334, 470)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -367.0
+offset_top = -250.0
+offset_right = -33.0
+offset_bottom = 220.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = ExtResource("1_bvpxc")
+theme_override_styles/hover = ExtResource("1_bvpxc")
+script = ExtResource("2_54hth")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=78999104]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 35
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=874384899]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1611978398]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
+theme_override_constants/line_spacing = 1
+theme_override_font_sizes/font_size = 32
+text = "Name"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Desc" type="Label" parent="MarginContainer/VBoxContainer" unique_id=934689569]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
+theme_override_font_sizes/font_size = 21
+text = "Description:"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="MarginContainer/VBoxContainer" unique_id=1431424588]
+position = Vector2(140, 287.5)
+scale = Vector2(2.565, 2.565)
+texture = ExtResource("3_ejxot")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

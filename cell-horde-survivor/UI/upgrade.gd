@@ -26,10 +26,11 @@ var button
 @onready var choices: Panel = $Container/Choices
 @export var attack_options : Array[Attack]
 @export var part_options : Array[Part]
-@onready var choice_1: Button = $Container/Choices/Choice1
-@onready var choice_2: Button = $Container/Choices/Choice2
-var option1
-var option2
+@onready var choice_1: Button = $Container/Choices/HBoxContainer/Choice1
+@onready var choice_2: Button = $Container/Choices/HBoxContainer/Choice2
+@onready var choice_3: Button = $Container/Choices/HBoxContainer/Choice3
+var choice_buttons = []
+var options_array = []
 var buying_which = 0
 
 @onready var cell: Node2D = $"Container/Main Elements/Cell"
@@ -39,12 +40,16 @@ var buying_which = 0
 
 
 func _ready() -> void:
+	choice_buttons = [choice_1, choice_2, choice_3]
 	GameManager.connect("level_up", show)
 	GameManager.connect("level_up", update_gold)
 	for i in upgrade_button_parent.get_children():
 		i.connect("upgrade_signal", upgrade_pressed)
 	new_attack.connect("upgrade_signal", buy_attack)
 	new_part.connect("upgrade_signal", buy_part)
+	choice_1.connect("picked", choice_picked)
+	choice_2.connect("picked", choice_picked)
+	choice_3.connect("picked", choice_picked)
 	change_panel()
 	
 func update_gold():
@@ -127,69 +132,91 @@ func buy_part(upgrade : String, panel : Panel) -> void:
 
 func buying(options : Array):
 	continue_button.hide()
-	print("before")
-	print(part_options)
 	if options == attack_options:
 		pass_button.hide()
 		buying_which = 1
 	else:
 		pass_button.show()
 		buying_which = 2
-	if options.size() > 1:
-		choices.show()
-		choice_2.show()
-		options.shuffle()
-		option1 = options.pop_front()
-		option2 = options.pop_front()
-		choice_1.resource = option1
-		choice_2.resource = option2
-		choice_1.update()
-		choice_2.update()
+	options.shuffle()
+	options_array = []
+	choices.show()
+	for i in choice_buttons:
+		i.hide()
+	if buying_which == 1:
+		for i in min(options.size(), 2):
+			if i < 3:
+				var button = choice_buttons[i]
+				button.show()
+				options_array.append(options.pop_front())
+				button.resource = options_array[i]
+				button.update()
 	else:
-		choices.show()
-		choice_2.hide()
-		option1 = options.pop_front()
-		choice_1.resource = option1
-		choice_1.update()
+		for i in min(options.size(), 3):
+			if i < 3:
+				var button = choice_buttons[i]
+				button.show()
+				options_array.append(options.pop_front())
+				button.resource = options_array[i]
+				button.update()
 
-func _on_choice_1_pressed() -> void:
+func choice_picked(resource : Resource):
 	continue_button.show()
 	if buying_which == 1:
-		player.attack_list.append(option1)
+		player.attack_list.append(resource)
+		options_array.erase(resource)
 		update_attack_boxes()
-		if choice_2.visible:
-			attack_options.append(option2)
+		attack_options.append_array(options_array)
 		player.update_attack_timers()
 		choices.hide()
 		if attack_options.size() == 0:
 			new_attack.maxed_out()
 	else: 
-		cell.change_part(option1.part_index, option1)
+		cell.change_part(resource.part_index, resource)
 		cell.update_sprites()
-		if choice_2.visible:
-			part_options.append(option2)
+		options_array.erase(resource)
+		part_options.append_array(options_array)
 		choices.hide()
 		if part_options.size() == 0:
 			new_part.maxed_out()
 
-func _on_choice_2_pressed() -> void:
-	continue_button.show()
-	if buying_which == 1:
-		player.attack_list.append(option2)
-		update_attack_boxes()
-		attack_options.append(option1)
-		player.update_attack_timers()
-		choices.hide()
-		if attack_options.size() == 0:
-			new_attack.maxed_out()
-	else: 
-		cell.change_part(option2.part_index, option2)
-		cell.update_sprites()
-		part_options.append(option1)
-		choices.hide()
-		if part_options.size() == 0:
-			new_part.maxed_out()
-
+#func _on_choice_1_pressed() -> void:
+	#continue_button.show()
+	#if buying_which == 1:
+		#player.attack_list.append(option1)
+		#update_attack_boxes()
+		#if choice_2.visible:
+			#attack_options.append(option2)
+		#player.update_attack_timers()
+		#choices.hide()
+		#if attack_options.size() == 0:
+			#new_attack.maxed_out()
+	#else: 
+		#cell.change_part(option1.part_index, option1)
+		#cell.update_sprites()
+		#if choice_2.visible:
+			#part_options.append(option2)
+		#choices.hide()
+		#if part_options.size() == 0:
+			#new_part.maxed_out()
+#
+#func _on_choice_2_pressed() -> void:
+	#continue_button.show()
+	#if buying_which == 1:
+		#player.attack_list.append(option2)
+		#update_attack_boxes()
+		#attack_options.append(option1)
+		#player.update_attack_timers()
+		#choices.hide()
+		#if attack_options.size() == 0:
+			#new_attack.maxed_out()
+	#else: 
+		#cell.change_part(option2.part_index, option2)
+		#cell.update_sprites()
+		#part_options.append(option1)
+		#choices.hide()
+		#if part_options.size() == 0:
+			#new_part.maxed_out()
 
 func update_attack_boxes():
 	var boxes = attack_boxes.get_children()
@@ -206,15 +233,13 @@ func update_attack_boxes():
 func _on_pass_pressed() -> void:
 	continue_button.show()
 	if buying_which == 1:
-		attack_options.append(option1)
-		attack_options.append(option2)
+		attack_options.append_array(options_array)
 		var refund = new_attack.cost/2
 		GameManager.gold += floori(refund)
 		update_gold()
 		choices.hide()
 	else: 
-		part_options.append(option1)
-		part_options.append(option2)
+		part_options.append_array(options_array)
 		var refund = new_part.cost/2
 		GameManager.gold += floori(refund)
 		update_gold()

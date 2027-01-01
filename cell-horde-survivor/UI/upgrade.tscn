@@ -17,18 +17,11 @@
 [ext_resource type="PackedScene" uid="uid://c2fprv6omiehu" path="res://UI/part button.tscn" id="6_vgq0q"]
 [ext_resource type="Resource" uid="uid://pj6q6jy0uiuj" path="res://Resources/Parts/Ruby Cytoplasm.tres" id="7_8sevy"]
 [ext_resource type="Texture2D" uid="uid://ciq1x8n7oic1i" path="res://Pixel Sprites/Arrow.png" id="8_4jwkg"]
-[ext_resource type="Resource" uid="uid://nv7op5l7wn65" path="res://Resources/Parts/Gold Cytoplasm.tres" id="8_57u15"]
 [ext_resource type="Texture2D" uid="uid://b0n2nv34iykei" path="res://Pixel Sprites/ArrowR.png" id="9_82jif"]
-[ext_resource type="Resource" uid="uid://1c0163gf1qj5" path="res://Resources/Parts/Ruby Membrane.tres" id="11_r2em5"]
-[ext_resource type="Script" uid="uid://cnwht20fvrwqr" path="res://UI/Option.gd" id="12_5qmi6"]
 [ext_resource type="Resource" uid="uid://cjw0mjtlefgfp" path="res://Resources/Parts/Lapis Mitochondria.tres" id="12_j0vke"]
-[ext_resource type="Resource" uid="uid://cpy2fmck53q0q" path="res://Resources/Parts/Lapis Nucleus.tres" id="13_r2em5"]
 [ext_resource type="PackedScene" uid="uid://tlhwfn3a44a1" path="res://UI/Cell.tscn" id="13_yk6ju"]
 [ext_resource type="Resource" uid="uid://bp4laa1nptlkp" path="res://Resources/Parts/Jade Golgi Body.tres" id="14_tkwwe"]
-[ext_resource type="Resource" uid="uid://b8bf83qoax6cc" path="res://Resources/Parts/Jade Mitochondria.tres" id="15_ga273"]
-[ext_resource type="StyleBox" uid="uid://bvuls1n3ccvvg" path="res://Styleboxes/blue card stylebox.tres" id="15_od5ot"]
 [ext_resource type="PackedScene" uid="uid://cbqhusbga72s8" path="res://UI/attack button.tscn" id="16_pel3l"]
-[ext_resource type="Texture2D" uid="uid://duiqvy16s5dug" path="res://Pixel Sprites/Cell Parts/Ruby (1).png" id="21_8sevy"]
 [ext_resource type="Texture2D" uid="uid://kesr5mxuepnc" path="res://Pixel Sprites/Bullets/Star.png" id="21_m3ely"]
 [ext_resource type="Resource" uid="uid://cmdje7h6yguv4" path="res://Resources/Cost Arrays/speed_costs.tres" id="22_bwcwa"]
 [ext_resource type="Resource" uid="uid://bx1ppihjvv7fp" path="res://Resources/Cost Arrays/damage_costs.tres" id="23_o1006"]
@@ -37,6 +30,7 @@
 [ext_resource type="Resource" uid="uid://bq6ejon48ilo6" path="res://Resources/Cost Arrays/pick_up_costs.tres" id="26_n567q"]
 [ext_resource type="StyleBox" uid="uid://cad3qd0p8wtnm" path="res://Styleboxes/Gold Button.tres" id="28_qwyuy"]
 [ext_resource type="Resource" uid="uid://bq6bxb1011a57" path="res://Resources/Cost Arrays/new_attack_costs.tres" id="30_tku3w"]
+[ext_resource type="PackedScene" uid="uid://dli3uk8xtbpvq" path="res://UI/choice.tscn" id="34_dno2m"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57u15"]
 bg_color = Color(0.13725491, 0.13725491, 0.13725491, 0.72156864)
@@ -57,7 +51,7 @@ corner_radius_bottom_left = 4
 process_mode = 3
 script = ExtResource("1_aqegd")
 attack_options = Array[ExtResource("2_3devg")]([ExtResource("3_od5ot"), ExtResource("4_yk6ju"), ExtResource("5_l23og"), ExtResource("6_j0vke")])
-part_options = Array[ExtResource("5_if7hk")]([ExtResource("6_57u15"), ExtResource("7_8sevy"), ExtResource("12_j0vke"), ExtResource("13_r2em5"), ExtResource("8_57u15"), ExtResource("11_r2em5"), ExtResource("14_tkwwe"), ExtResource("15_ga273")])
+part_options = Array[ExtResource("5_if7hk")]([ExtResource("6_57u15"), ExtResource("7_8sevy"), ExtResource("12_j0vke"), ExtResource("14_tkwwe")])
 
 [node name="Panel" type="Panel" parent="." unique_id=1844810197]
 anchors_preset = 15
@@ -443,115 +437,6 @@ visible = false
 layout_mode = 2
 theme_override_styles/panel = ExtResource("2_d02xe")
 
-[node name="Choice1" type="Button" parent="Container/Choices" unique_id=878637375]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -367.0
-offset_top = -250.0
-offset_right = -33.0
-offset_bottom = 220.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/normal = ExtResource("15_od5ot")
-theme_override_styles/hover = ExtResource("15_od5ot")
-script = ExtResource("12_5qmi6")
-
-[node name="MarginContainer" type="MarginContainer" parent="Container/Choices/Choice1" unique_id=1408340855]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 25
-theme_override_constants/margin_top = 35
-theme_override_constants/margin_right = 25
-theme_override_constants/margin_bottom = 25
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Container/Choices/Choice1/MarginContainer" unique_id=998824211]
-layout_mode = 2
-
-[node name="Name" type="Label" parent="Container/Choices/Choice1/MarginContainer/VBoxContainer" unique_id=1410600372]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
-theme_override_constants/line_spacing = 1
-theme_override_font_sizes/font_size = 32
-text = "Name"
-horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="Desc" type="Label" parent="Container/Choices/Choice1/MarginContainer/VBoxContainer" unique_id=1757241021]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
-theme_override_font_sizes/font_size = 21
-text = "Description:"
-horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="Container/Choices/Choice1/MarginContainer/VBoxContainer" unique_id=1732297067]
-position = Vector2(140, 287.5)
-scale = Vector2(2.565, 2.565)
-texture = ExtResource("21_m3ely")
-
-[node name="Choice2" type="Button" parent="Container/Choices" unique_id=64611314]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 33.0
-offset_top = -250.0
-offset_right = 367.0
-offset_bottom = 220.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/normal = ExtResource("15_od5ot")
-theme_override_styles/hover = ExtResource("15_od5ot")
-script = ExtResource("12_5qmi6")
-
-[node name="MarginContainer" type="MarginContainer" parent="Container/Choices/Choice2" unique_id=1608262591]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 25
-theme_override_constants/margin_top = 35
-theme_override_constants/margin_right = 25
-theme_override_constants/margin_bottom = 25
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Container/Choices/Choice2/MarginContainer" unique_id=645422927]
-layout_mode = 2
-
-[node name="Name" type="Label" parent="Container/Choices/Choice2/MarginContainer/VBoxContainer" unique_id=1198097509]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
-theme_override_constants/line_spacing = 1
-theme_override_font_sizes/font_size = 32
-text = "Name"
-horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="Desc" type="Label" parent="Container/Choices/Choice2/MarginContainer/VBoxContainer" unique_id=1852355060]
-layout_mode = 2
-size_flags_vertical = 8
-theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
-theme_override_font_sizes/font_size = 21
-text = "Description:"
-horizontal_alignment = 1
-autowrap_mode = 2
-
-[node name="Sprite2D" type="Sprite2D" parent="Container/Choices/Choice2/MarginContainer/VBoxContainer" unique_id=1689718593]
-position = Vector2(142, 284.5)
-scale = Vector2(0.475, 0.475)
-texture = ExtResource("21_8sevy")
-
 [node name="Pass" type="Button" parent="Container/Choices" unique_id=678799577]
 layout_mode = 0
 offset_left = 406.0
@@ -563,6 +448,30 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = ExtResource("28_qwyuy")
 text = "Pass (refunds half gold)"
 
+[node name="HBoxContainer" type="HBoxContainer" parent="Container/Choices" unique_id=989780656]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Choice1" parent="Container/Choices/HBoxContainer" unique_id=370134715 instance=ExtResource("34_dno2m")]
+layout_mode = 2
+
+[node name="Choice2" parent="Container/Choices/HBoxContainer" unique_id=1141774947 instance=ExtResource("34_dno2m")]
+layout_mode = 2
+
+[node name="Choice3" parent="Container/Choices/HBoxContainer" unique_id=1757602639 instance=ExtResource("34_dno2m")]
+layout_mode = 2
+
 [node name="Upgrade Sound" type="AudioStreamPlayer2D" parent="." unique_id=1229423110]
 stream = ExtResource("4_pbwc4")
 volume_db = 2.0
@@ -570,8 +479,9 @@ volume_db = 2.0
 [connection signal="pressed" from="Container/Main Elements/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Container/Main Elements/Right" to="." method="_on_right_pressed"]
 [connection signal="pressed" from="Container/Main Elements/Left" to="." method="_on_left_pressed"]
-[connection signal="pressed" from="Container/Choices/Choice1" to="." method="_on_choice_1_pressed"]
-[connection signal="pressed" from="Container/Choices/Choice2" to="." method="_on_choice_2_pressed"]
 [connection signal="pressed" from="Container/Choices/Pass" to="." method="_on_pass_pressed"]
+[connection signal="pressed" from="Container/Choices/HBoxContainer/Choice1" to="." method="_on_choice_1_pressed"]
+[connection signal="pressed" from="Container/Choices/HBoxContainer/Choice2" to="." method="_on_choice_1_pressed"]
+[connection signal="pressed" from="Container/Choices/HBoxContainer/Choice3" to="." method="_on_choice_1_pressed"]
 
 [editable path="Container/Main Elements/Parts/New Part"]
