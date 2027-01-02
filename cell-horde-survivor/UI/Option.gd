@@ -48,3 +48,22 @@ func check():
 		await get_tree().create_timer(0.2).timeout
 		position = position - Vector2(0, -500)
 		hide()
+
+
+func _on_cover_mouse_entered() -> void:
+	var tween = create_tween()
+	tween.tween_property(self, "scale", Vector2(1.08, 1.08), 0.1)
+
+func _on_cover_mouse_exited() -> void:
+	var tween = create_tween()
+	tween.tween_property(self, "scale", Vector2(1, 1), 0.1)
+
+
+func _on_mouse_entered() -> void:
+	var tween = create_tween()
+	tween.tween_property(self, "scale", Vector2(1.05, 1.05), 0.1)
+
+
+func _on_mouse_exited() -> void:
+	var tween = create_tween()
+	tween.tween_property(self, "scale", Vector2(1, 1), 0.1)

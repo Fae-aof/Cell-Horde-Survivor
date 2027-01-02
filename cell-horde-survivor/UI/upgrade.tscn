@@ -465,7 +465,7 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 20
 
 [node name="Choice1" parent="Container/Choices/HBoxContainer" unique_id=370134715 instance=ExtResource("34_dno2m")]
 layout_mode = 2

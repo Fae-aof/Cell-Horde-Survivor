@@ -121,6 +121,7 @@ offset_top = -456.0
 offset_right = 1288.0
 offset_bottom = 4.0
 grow_vertical = 0
+joystick_mode = 1
 joystick_size = 146.0
 tip_size = 78.0
 deadzone_ratio = 0.3
