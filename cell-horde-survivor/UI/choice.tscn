@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://cnwht20fvrwqr" path="res://UI/Option.gd" id="2_54hth"]
 [ext_resource type="Texture2D" uid="uid://kesr5mxuepnc" path="res://Pixel Sprites/Bullets/Star.png" id="3_ejxot"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bvpxc"]
+
 [node name="Choice1" type="Button" unique_id=370134715]
 custom_minimum_size = Vector2(334, 470)
 anchors_preset = 8
@@ -58,4 +60,35 @@ position = Vector2(140, 287.5)
 scale = Vector2(2.565, 2.565)
 texture = ExtResource("3_ejxot")
 
+[node name="Cover" type="Button" parent="." unique_id=260955448]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = ExtResource("1_bvpxc")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_bvpxc")
+theme_override_styles/hover = ExtResource("1_bvpxc")
+
+[node name="Hint" type="Label" parent="Cover" unique_id=46614554]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -122.0
+offset_top = -15.0
+offset_right = 122.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.05564072, 0.07556643, 0.25444594, 1)
+theme_override_font_sizes/font_size = 21
+text = "Hint "
+horizontal_alignment = 1
+autowrap_mode = 2
+
 [connection signal="pressed" from="." to="." method="_on_pressed"]
+[connection signal="pressed" from="Cover" to="." method="_on_cover_pressed"]

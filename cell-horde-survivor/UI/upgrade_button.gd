@@ -19,6 +19,7 @@ var constant = false
 
 signal upgrade_signal
 
+
 func _ready() -> void:
 	if cost_array != null:
 		numbers = cost_array.costs

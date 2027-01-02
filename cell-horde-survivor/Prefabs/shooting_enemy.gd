@@ -14,6 +14,7 @@ extends Area2D
 @export var value = 3
 
 @export var speed = 90
+var normal_speed = speed
 var player
 var player_pos
 

@@ -3,8 +3,6 @@
 [ext_resource type="Script" uid="uid://bao726aqlt3tk" path="res://Prefabs/player.gd" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://deuqt6ssfnuqk" path="res://Resources/Attacks/attack.gd" id="2_2nftw"]
 [ext_resource type="Resource" uid="uid://sum2b1m1khyd" path="res://Resources/Attacks/bullet_attack.tres" id="3_knrd4"]
-[ext_resource type="Resource" uid="uid://dqsjc43nyc5hj" path="res://Resources/Attacks/slowness.tres" id="4_08u7w"]
-[ext_resource type="Resource" uid="uid://b1on2tiwu0dqf" path="res://Resources/Attacks/poison.tres" id="5_kgmex"]
 [ext_resource type="StyleBox" uid="uid://coqlc7jw7hrac" path="res://Styleboxes/green bar.tres" id="5_knrd4"]
 [ext_resource type="AudioStream" uid="uid://c1pwyskux5qad" path="res://Audio/Pick Up.mp3" id="6_hck1p"]
 [ext_resource type="Texture2D" uid="uid://dbkot1j1rikdd" path="res://Pixel Sprites/Slimes/Blue Slime.png" id="6_kgmex"]
@@ -31,7 +29,7 @@ border_color = Color(0, 0, 0, 1)
 z_index = 4
 motion_mode = 1
 script = ExtResource("1_4flbx")
-attack_list = Array[ExtResource("2_2nftw")]([ExtResource("3_knrd4"), ExtResource("4_08u7w"), ExtResource("5_kgmex")])
+attack_list = Array[ExtResource("2_2nftw")]([ExtResource("3_knrd4")])
 invincible = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=182458729]

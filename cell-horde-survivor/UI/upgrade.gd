@@ -140,11 +140,13 @@ func buying(options : Array):
 		buying_which = 2
 	options.shuffle()
 	options_array = []
+	var num_of_choices = 0
 	choices.show()
 	for i in choice_buttons:
 		i.hide()
 	if buying_which == 1:
-		for i in min(options.size(), 2):
+		num_of_choices = min(options.size(), 2)
+		for i in num_of_choices:
 			if i < 3:
 				var button = choice_buttons[i]
 				button.show()
@@ -152,13 +154,15 @@ func buying(options : Array):
 				button.resource = options_array[i]
 				button.update()
 	else:
-		for i in min(options.size(), 3):
+		num_of_choices = min(options.size(), 3)
+		for i in num_of_choices:
 			if i < 3:
 				var button = choice_buttons[i]
 				button.show()
 				options_array.append(options.pop_front())
 				button.resource = options_array[i]
 				button.update()
+	GameManager.revealable_cards = max(1, num_of_choices - 1)
 
 func choice_picked(resource : Resource):
 	continue_button.show()

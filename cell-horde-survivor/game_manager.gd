@@ -33,6 +33,9 @@ var magnet_drop = 0
 var jade_mito = false
 var jade_golgi = false
 
+var revealable_cards = 0
+signal card_revealed
+
 func lose_health(damage : int):
 	if player.invincible:
 		return

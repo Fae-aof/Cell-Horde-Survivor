@@ -16,11 +16,11 @@ func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("enemy"):
 		enemies_in_range.append(area)
 		area.modulate = Color("7ce9ff")
-		area.speed = 70
+		area.speed = area.normal_speed / 2
 
 
 func _on_area_exited(area: Area2D) -> void:
 	if area.is_in_group("enemy"):
 		enemies_in_range.erase(area)
 		area.modulate = Color("ffffff")
-		area.speed = 120
+		area.speed = area.normal_speed

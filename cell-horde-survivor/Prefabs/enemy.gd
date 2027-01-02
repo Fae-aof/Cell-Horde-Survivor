@@ -12,6 +12,7 @@ extends Area2D
 @export var value = 1
 
 @export var speed = 120
+var normal_speed = speed
 var player
 var player_pos
 
@@ -24,24 +25,26 @@ var poisoned = false
 
 func _ready() -> void:
 	player = get_tree().get_nodes_in_group("player")
-	player_pos = player[0].global_position
+	player = player[0]
+	player_pos = player.global_position
 	sprite.z_index = 3
 	shadow.z_index = 1
 	
 func _process(delta: float) -> void:
-	player_pos = player[0].global_position
-	var target_pos = (player_pos - global_position).normalized()
-	global_position += target_pos * speed * delta
+	if !attacking:
+		player_pos = player.global_position
+		var target_pos = (player_pos - global_position).normalized()
+		global_position += target_pos * speed * delta
 	
-	if target_pos.x > 0:
-		sprite.flip_h = false
-		shadow.flip_h = false
-	elif target_pos.x < 0:
-		sprite.flip_h = true
-		shadow.flip_h = true
+		if target_pos.x > 0:
+			sprite.flip_h = false
+			shadow.flip_h = false
+		elif target_pos.x < 0:
+			sprite.flip_h = true
+			shadow.flip_h = true
 
 	#Attacking
-	if attacking:
+	else:
 		timer += delta
 		if timer > attack_cooldown:
 			attack()
@@ -50,16 +53,14 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		attacking = true
 		attack()
-		speed = 0
 
 
 func _on_body_exited(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		attacking = false
-		speed = 120
 
 func attack():
-	player[0].hurt_sound.play()
+	player.hurt_sound.play()
 	GameManager.lose_health(attack_damage)
 	timer = 0
 	
