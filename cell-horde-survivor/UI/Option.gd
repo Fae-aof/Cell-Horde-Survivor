@@ -32,7 +32,8 @@ func update():
 	sprite_2d.texture = resource.sprite
 
 func _on_pressed() -> void:
-	picked.emit(resource)
+	if GameManager.revealable_cards <= 0:
+		picked.emit(resource)
 
 func _on_cover_pressed() -> void:
 	cover.hide()

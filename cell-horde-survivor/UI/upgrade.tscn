@@ -476,6 +476,21 @@ layout_mode = 2
 [node name="Choice3" parent="Container/Choices/HBoxContainer" unique_id=1757602639 instance=ExtResource("34_dno2m")]
 layout_mode = 2
 
+[node name="Choice Prompt" type="Label" parent="Container/Choices" unique_id=853636489]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -560.0
+offset_right = 560.0
+offset_bottom = 67.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 52
+text = "Reveal 2 Card(s)"
+horizontal_alignment = 1
+
 [node name="Upgrade Sound" type="AudioStreamPlayer2D" parent="." unique_id=1229423110]
 stream = ExtResource("4_pbwc4")
 volume_db = 2.0

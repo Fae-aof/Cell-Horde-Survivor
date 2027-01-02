@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dgh8406pmeg2d"]
+
+[ext_resource type="Script" uid="uid://jdd6q102nixf" path="res://Prefabs/enemy.gd" id="1_ceo8p"]
+[ext_resource type="Texture2D" uid="uid://b4cw21jp0wpl0" path="res://Pixel Sprites/Slimes/Dark red slime.png" id="2_ceo8p"]
+[ext_resource type="Texture2D" uid="uid://d3v4mc6qxiw0l" path="res://Pixel Sprites/Slimes/Slime Shadow.png" id="3_7ubl7"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vivr"]
+radius = 29.0
+height = 82.0
+
+[node name="Enemy" type="Area2D" unique_id=851733920 groups=["enemy"]]
+script = ExtResource("1_ceo8p")
+health = 75
+value = 70
+speed = 75
+attack_damage = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=182458729]
+scale = Vector2(2, 2)
+texture = ExtResource("2_ceo8p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2103367896]
+visible = false
+position = Vector2(0, -2)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_1vivr")
+
+[node name="Shadow" type="Sprite2D" parent="." unique_id=1469853933]
+z_index = 1
+scale = Vector2(2, 2)
+texture = ExtResource("3_7ubl7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

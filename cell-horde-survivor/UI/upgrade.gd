@@ -29,6 +29,7 @@ var button
 @onready var choice_1: Button = $Container/Choices/HBoxContainer/Choice1
 @onready var choice_2: Button = $Container/Choices/HBoxContainer/Choice2
 @onready var choice_3: Button = $Container/Choices/HBoxContainer/Choice3
+@onready var choice_prompt: Label = $"Container/Choices/Choice Prompt"
 var choice_buttons = []
 var options_array = []
 var buying_which = 0
@@ -50,6 +51,7 @@ func _ready() -> void:
 	choice_1.connect("picked", choice_picked)
 	choice_2.connect("picked", choice_picked)
 	choice_3.connect("picked", choice_picked)
+	GameManager.connect("card_revealed", update_choice_prompt)
 	change_panel()
 	
 func update_gold():
@@ -153,6 +155,8 @@ func buying(options : Array):
 				options_array.append(options.pop_front())
 				button.resource = options_array[i]
 				button.update()
+		GameManager.revealable_cards = 0
+		update_choice_prompt()
 	else:
 		num_of_choices = min(options.size(), 3)
 		for i in num_of_choices:
@@ -162,7 +166,14 @@ func buying(options : Array):
 				options_array.append(options.pop_front())
 				button.resource = options_array[i]
 				button.update()
-	GameManager.revealable_cards = max(1, num_of_choices - 1)
+		GameManager.revealable_cards = max(1, num_of_choices - 1)
+		update_choice_prompt()
+
+func update_choice_prompt():
+	if GameManager.revealable_cards > 0:
+		choice_prompt.text = "Reveal " + str(GameManager.revealable_cards) + " Card(s)"
+	else:
+		choice_prompt.text = "Pick a Card"
 
 func choice_picked(resource : Resource):
 	continue_button.show()
